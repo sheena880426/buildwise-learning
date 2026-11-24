@@ -133,3 +133,34 @@ body[data-theme="night"] .btn-primary{background:var(--mint);color:#fff}
 body[data-theme="night"] .stat-icon{background:var(--soft);color:var(--softink)}
 body[data-theme="night"] .sidebar{border-right-color:var(--line)}
 body[data-theme="night"] .topbar{border-bottom-color:var(--line)}
+
+
+/* V6 accessibility fix: dark canvas text vs pale surfaces.
+   Only brighten text displayed directly on the dark page background;
+   keep text inside pale cards dark. */
+body[data-theme="night"] .page-head h1,
+body[data-theme="night"] .section-row h2,
+body[data-theme="night"] .unit-heading h2,
+body[data-theme="night"] .reader > h1{
+  color:#F9F6FD;
+}
+body[data-theme="night"] .page-head .sub,
+body[data-theme="night"] .section-row > .smallstat,
+body[data-theme="night"] .unit-heading > p,
+body[data-theme="night"] .reader > .lead,
+body[data-theme="night"] .reader > .reader-meta,
+body[data-theme="night"] .crumb{
+  color:#D3C7E4;
+}
+body[data-theme="night"] .page-head .kicker,
+body[data-theme="night"] .reader > .kicker{
+  color:#CDB6E7;
+}
+body[data-theme="night"] .section-row > .plain-link,
+body[data-theme="night"] .crumb button{
+  color:#DFCFF3;
+}
+body[data-theme="night"] .section-row > .plain-link:hover,
+body[data-theme="night"] .crumb button:hover{
+  color:#FFFFFF;
+}
