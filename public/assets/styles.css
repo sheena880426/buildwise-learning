@@ -164,3 +164,14 @@ body[data-theme="night"] .section-row > .plain-link:hover,
 body[data-theme="night"] .crumb button:hover{
   color:#FFFFFF;
 }
+
+
+/* V6: glossary overview sits on the dark violet canvas (not inside a pale card). */
+body[data-theme="night"] .glossary-lead,
+body[data-theme="night"] .glossary-lead > strong{
+  color:#F9F6FD;
+}
+body[data-theme="night"] .glossary-lead .glossary-count,
+body[data-theme="night"] .glossary-collapsed-note{
+  color:#D3C7E4;
+}
