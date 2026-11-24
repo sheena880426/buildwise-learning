@@ -14,6 +14,7 @@ public/
   assets/
     styles.css
     app.js
+  content/                 # 教材資料（manifest.json＋units/*.json）
 docs/                    # 開發文件，不會當成公開網站資產
 scripts/                 # 本機與 GitHub Actions 基礎檢查
 ```
@@ -42,8 +43,8 @@ scripts/                 # 本機與 GitHub Actions 基礎檢查
 - [ ] Cloudflare Builds / Deployments 顯示 success。
 - [ ] 打開 Cloudflare 提供的 `*.workers.dev` 網址，首頁顯示且 CSS 正常。
 - [ ] 點桌面或手機左上角 Logo 返回首頁。
-- [ ] 35 課與流程圖正常打開，手機無橫向溢出。
-- [ ] 115 名詞可按單元篩選並預設收合。
+- [ ] 所有課程與流程圖正常打開，手機無橫向溢出。
+- [ ] 名詞可按單元篩選並預設收合。
 - [ ] 完成一課並刷新網頁，學習進度仍保留在同一瀏覽器。
 - [ ] 「學習進度」可下載 JSON 備份，並成功匯入。
 - [ ] 網路回應包含必要安全標頭（`public/_headers`）。
@@ -58,6 +59,7 @@ scripts/                 # 本機與 GitHub Actions 基礎檢查
 
 - **404／空白頁**：檢查 `wrangler.jsonc` 是否位於根目錄，`assets.directory` 是否為 `./public`，以及 GitHub 是否完整同步。
 - **CSS 或 JS 找不到**：確認 `public/assets/styles.css` 和 `public/assets/app.js` 存在、路徑大小寫正確。
+- **畫面顯示「教材暫時無法載入」**：確認 `public/content/manifest.json` 與其中列出的單元檔都存在，並先執行 `npm test`。
 - **部署失敗**：開啟 Cloudflare Deployments/Builds 的 Log，查詢 Wrangler 錯誤文字。
 - **進度消失**：localStorage 以來源網址及瀏覽器區隔；換網域需先匯出，再匯入備份。
 

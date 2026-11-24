@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "unit": {
+    "id": "container",
+    "number": "03",
+    "title": "Docker、Container 與 Sandbox",
+    "desc": "學會辨識程式執行與隔離環境。",
+    "icon": "▣",
+    "termMark": "▣",
+    "coreTerms": [
+      "Docker",
+      "Image",
+      "Container",
+      "Volume",
+      "VM",
+      "Sandbox",
+      "Port Mapping",
+      "Dockerfile"
+    ],
+    "diagram": {
+      "title": "Docker 讓環境如何一致？",
+      "subtitle": "從建置指令到啟動容器的常見路徑。",
+      "type": "grid",
+      "nodes": [
+        [
+          "☷",
+          "Dockerfile",
+          "描述建置指令"
+        ],
+        [
+          "▣",
+          "Image",
+          "可啟動容器的範本"
+        ],
+        [
+          "▢",
+          "Container",
+          "由 Image 建立的實例"
+        ],
+        [
+          "▤",
+          "Volume",
+          "可選的資料持久化機制"
+        ]
+      ],
+      "note": "Dockerfile → Image → Container 是常見建置路徑；Volume 是可選的儲存配置，不是下一個建置步驟。容器不是強隔離沙盒。"
+    }
+  },
+  "lessons": [
+    {
+      "id": "15",
+      "slug": "lesson-15",
+      "title": "Docker、Dockerfile、Image、Container",
+      "takeaway": "Docker 將應用及依賴包裝成較一致的執行環境。",
+      "analogy": "Dockerfile 像組裝說明書、Image 像組裝好的標準套件、Container 像真正啟動的工作站。",
+      "paragraphs": [
+        "Docker 是開發及管理容器的工具。Dockerfile 定義怎麼建立 Image；Image 包含程式、依賴與基本設定；Container 是從 Image 啟動的執行實例。",
+        "同一個 Image 可以啟動多個 Container。這能降低「在我電腦能跑，在你電腦不能跑」的環境差異，也讓部署更可重現。",
+        "Container 通常共享宿主 Linux Kernel，因此不是一台完整的獨立作業系統；它與 Virtual Machine 的隔離機制和資源成本不同。"
+      ],
+      "example": "將 Python 小型 API 與版本固定的依賴打包為 Image，讓團隊成員在一致的 Container 環境中測試。",
+      "caution": "Docker 不會自動讓程式安全、沒有漏洞或永不故障；Image 來源、權限與設定仍需檢查。",
+      "keypoints": [
+        "Dockerfile → Image → Container 是常見流程。",
+        "Container 偏向包裝與隔離應用。",
+        "Docker 不是每個簡單網站都必須使用的工具。"
+      ],
+      "exercise": "分別解釋 Dockerfile、Image 與 Container，想像你要給朋友一套相同的網站環境。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "Dockerfile、Image、Container 的順序",
+          "text": "Dockerfile 描述如何建置執行環境；執行 build 後產生 Image；依 Image 啟動的實例叫 Container。同一個 Image 可啟動多個容器，便於在不同環境重現相近的套件版本和啟動方式。這降低了環境差異，但不能保證外部 API 或資料庫狀態完全相同。"
+        },
+        {
+          "title": "Image 不是正在執行的程式",
+          "text": "Image 比較像不可直接修改的封裝範本；容器啟動後會有自己的程序、網路與可寫層。你更新 Dockerfile 後，需要重新建置 Image、再以新 Image 建立容器，並不是改了文字檔就讓所有正在執行的容器立即變更。"
+        },
+        {
+          "title": "如何減少映像檔風險",
+          "text": "選擇可信任的基礎映像檔、固定必要的版本、避免安裝多餘工具、採取非 root 執行方式，並定期更新弱點修補。不能把密碼或 API Key 寫進 Dockerfile 的建置步驟，因為敏感資料可能留在建置產物或歷史中。"
+        },
+        {
+          "title": "不是所有專案都需要 Docker",
+          "text": "單純靜態文件網站可直接部署檔案，不一定要增加容器層。若有多個服務、需要一致的執行環境，或團隊常遇到套件版本衝突，再考慮導入 Docker。選工具時應以維護成本和實際需求為準。"
+        }
+      ],
+      "walkthrough": {
+        "title": "研究團隊共享 Python 工具",
+        "context": "一位研究者寫了資料轉換工具，其他人安裝後卻因為套件版本不同而失敗。",
+        "steps": [
+          {
+            "label": "寫 Dockerfile",
+            "text": "固定合適的基底映像、執行環境與必要依賴。"
+          },
+          {
+            "label": "建置 Image",
+            "text": "透過建置程序產生可版本化的執行範本。"
+          },
+          {
+            "label": "建立 Container",
+            "text": "在不同電腦上根據 Image 啟動程式。"
+          },
+          {
+            "label": "測試重現性",
+            "text": "確認相同輸入可以得到一致結果，並記錄依賴更新策略。"
+          }
+        ],
+        "insight": "Docker 能改善環境一致性，但不會自動修正有錯誤的程式或保證跨架構完全一致。"
+      },
+      "quiz": {
+        "q": "Docker Image 和 Container 的關係是？",
+        "options": [
+          "Image 是範本，Container 是執行實例",
+          "完全相同",
+          "Image 是完整獨立 VM"
+        ],
+        "correct": 0,
+        "tip": "Dockerfile → Image → Container 是常見流程。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "▤",
+            "Dockerfile",
+            "描述建置過程"
+          ],
+          [
+            "▣",
+            "Image",
+            "打包範本"
+          ],
+          [
+            "▢",
+            "Container",
+            "執行實例"
+          ]
+        ],
+        "note": "Image 是範本；Container 是從 Image 建立的執行個體。"
+      },
+      "sources": [
+        [
+          "Docker · What is a container?",
+          "https://docs.docker.com/learn/content/what-is-a-container/"
+        ],
+        [
+          "Docker · Image concepts",
+          "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "16",
+      "slug": "lesson-16",
+      "title": "Port Mapping、Volume 與容器資料",
+      "takeaway": "容器可以被重建；重要資料不應只放在容器可寫層。",
+      "analogy": "容器可被拆掉重建，重要資料卻應放在獨立倉庫，並另有備份。",
+      "paragraphs": [
+        "容器內部 Port 和主機 Port 可以不同。在一般現行 Docker bridge 設定下，`-p 127.0.0.1:8080:80` 是將主機回環位址的 TCP 8080 對應到容器 80；`-p 8080:80` 則通常綁到全部網路介面。要留意舊版 Docker（28.0.0 以前）有同區域網路設備可存取 localhost 映射 Port 的已知例外。",
+        "Volume 是獨立於單一容器生命週期的持久化儲存。資料庫或上傳內容通常需要另外設計持久化與備份，而不應只依賴容器內暫存。",
+        "多個 Container 可透過 Docker Network 相互通訊。只有確實需要給電腦外部存取的服務，才應對主機發布 Port。"
+      ],
+      "example": "網站容器透過內部網路連線資料庫，主機只發布供本機測試的 Port；資料庫資料另放 Volume 並備份。",
+      "caution": "「持久化」不等於「已備份」。資料被誤刪或損壞時，Volume 也可能保留了錯誤結果。",
+      "keypoints": [
+        "Port Mapping 是主機與容器的入口對應。",
+        "Volume 是持久化儲存，不是完整備份方案。",
+        "資料庫通常不必直接公開 Port 到網際網路。"
+      ],
+      "exercise": "解釋為什麼 docker stop 不是備份資料的方法。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "主機 Port 不必等於容器 Port",
+          "text": "容器內的網頁伺服器可能監聽 80，而你只想在自己電腦用 8080 連線，就可以設定 `-p 127.0.0.1:8080:80`。若寫成 `-p 8080:80`，依 Docker 設定可能在所有主機網路介面發布；不應以為只要是 Docker 就天然僅本機可見。 對敏感資料還應確認 Docker 版本、實際綁定與網路模式；某些特殊直接路由或防火牆設定可能改變可達性。"
+        },
+        {
+          "title": "Volume、Bind Mount 的差異",
+          "text": "Volume 是 Docker 管理的持久化儲存，適合資料庫等持久性資料；Bind Mount 則直接把主機路徑提供給容器，方便開發時即時同步程式碼。直接掛載整個私人資料夾很危險，因為容器中的程式可能讀寫你不希望它碰到的檔案。"
+        },
+        {
+          "title": "為何停止容器不是備份",
+          "text": "容器停止、重新建立與資料備份是不同問題。即使使用 Volume，資料庫一旦被錯誤修改，Volume 也會忠實保留錯誤結果。真正的備份應保存在可獨立復原的位置，並定期測試還原流程。"
+        },
+        {
+          "title": "多容器如何互相溝通",
+          "text": "Docker Network 可讓同一組服務透過內部網路相互連接。例如網頁應用可連到資料庫容器，但資料庫不必直接向公網發布 Port。這同時降低不必要的暴露面，也讓分工更清楚。"
+        }
+      ],
+      "walkthrough": {
+        "title": "讀書會資料服務",
+        "context": "讀書會的會員清單由資料庫容器提供，網頁需要透過特定 Port 存取。",
+        "steps": [
+          {
+            "label": "建立資料庫容器",
+            "text": "資料庫在容器內使用指定服務 Port。"
+          },
+          {
+            "label": "規劃網路",
+            "text": "只有需要的程式能連線，不必把資料庫 Port 公開到網際網路。"
+          },
+          {
+            "label": "掛載 Volume",
+            "text": "將資料庫資料存到容器外的持久化磁碟區。"
+          },
+          {
+            "label": "更新容器",
+            "text": "先備份並測試還原，再替換容器與升級版本。"
+          }
+        ],
+        "insight": "容器可以重新建立；重要資料要另外規劃持久化、備份和存取權限。"
+      },
+      "quiz": {
+        "q": "Volume 等於完整備份嗎？",
+        "options": [
+          "是",
+          "不是",
+          "只要容器重啟就是"
+        ],
+        "correct": 1,
+        "tip": "資料持久化與備份／還原是不同概念。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "◎",
+            "主機 :8080",
+            "網路請求入口"
+          ],
+          [
+            "▣",
+            "容器 :80",
+            "應用程式監聽"
+          ],
+          [
+            "▤",
+            "Volume",
+            "另行掛載的持久資料"
+          ]
+        ],
+        "note": "前兩個方塊描述 Port Mapping；Volume 是獨立的儲存配置，不是請求經過的下一站，也不等於備份。"
+      },
+      "sources": [
+        [
+          "Docker · Port publishing",
+          "https://docs.docker.com/engine/network/port-publishing/"
+        ],
+        [
+          "Docker · Volumes",
+          "https://docs.docker.com/engine/storage/volumes/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24",
+        "note": "補上 Docker Port 只有在指定綁定時才以本機為目標，且舊版本有已知例外；將 Volume 從錯誤的網路流量箭頭中移開。"
+      }
+    },
+    {
+      "id": "17",
+      "slug": "lesson-17",
+      "title": "Container、VM 與 Sandbox 的差異",
+      "takeaway": "Sandbox 的重點是限制不可信程式的能力。",
+      "analogy": "Container 像共用大樓的獨立辦公室；VM 像自己的整層空間；Sandbox 像有規則的實驗室。",
+      "paragraphs": [
+        "虛擬機器（VM）通常有自己的作業系統核心；Linux Container 通常共享宿主核心，因而通常更輕量。Windows 上的 Docker Desktop 可能先使用 Linux VM 再執行 Linux Container。",
+        "Sandbox（沙盒）是一種安全設計概念：限制程式可讀寫的檔案、可使用的工具、網路和權限。它可以用容器、VM 或其他隔離技術實作。",
+        "因此 Container 不等於 Sandbox；一般 Docker 容器也不應被視為無條件安全的執行場所。"
+      ],
+      "example": "測試陌生來源的工具時，先評估它能讀寫哪些檔案、能連到哪裡，以及是否需要獨立 VM 或 Sandbox。",
+      "caution": "即使在 VM 內，也不能假設共享磁碟與共享帳號完全不會受影響；隔離邊界要看實際配置。",
+      "keypoints": [
+        "Container 專注可攜與部署；Sandbox 專注限制能力。",
+        "VM 可以提供較強的核心隔離。",
+        "安全性取決於分享了什麼資源與權限。"
+      ],
+      "exercise": "列出讓一段不可信程式不能存取的三種資源。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "Container 和 VM 的隔離邊界",
+          "text": "Linux 容器通常共享宿主 Kernel，依賴 namespaces、cgroups 等機制隔離資源；VM 則由虛擬化層提供較獨立的作業系統環境。兩者都可以提供隔離，但機制不同，不能簡化成「容器不安全、VM 一定安全」。實際風險取決於設定、更新與共享資源。"
+        },
+        {
+          "title": "Sandbox 比較像「規則」",
+          "text": "Sandbox 指受限制的執行空間，而不是單一產品。它可以限制可讀檔案、可寫路徑、網路目的地、可用的系統呼叫與執行時間。容器、VM、瀏覽器程序隔離等都可能是實作手段，但不能因為名稱叫 Sandbox 就假設完全無法逃逸。"
+        },
+        {
+          "title": "共享資料才是常見破口",
+          "text": "即使程式被放進 VM，如果你把私人資料夾以讀寫方式分享進去，裡面的程式仍可能修改那些檔案。若再把正式雲端帳號的憑證提供給它，它也可能透過 API 改變外部資料。因此必須同時限制檔案、網路與憑證。"
+        },
+        {
+          "title": "怎麼判斷應用哪種隔離",
+          "text": "可信的內部網站開發可能只要一般容器；執行未知來源的程式、第三方外掛或能主動下指令的 Agent，通常需要更嚴格的隔離與核准。衡量威脅時，先列出「最壞會失去什麼」，再決定隔離層級。"
+        }
+      ],
+      "walkthrough": {
+        "title": "測試不熟悉的資料轉換程式",
+        "context": "下載了一個陌生的 CSV 轉換工具，但不確定它會讀取哪些檔案。",
+        "steps": [
+          {
+            "label": "決定風險等級",
+            "text": "檢查來源、依賴與要處理的資料敏感度。"
+          },
+          {
+            "label": "限制檔案權限",
+            "text": "只提供測試資料夾，必要時採唯讀掛載。"
+          },
+          {
+            "label": "限制外部連線",
+            "text": "不用連網就關閉或限制網路存取。"
+          },
+          {
+            "label": "隔離執行",
+            "text": "需要更強隔離時使用 VM 或專門 Sandbox，而非以為一般容器必然安全。"
+          }
+        ],
+        "insight": "Container 強調可重現與基本隔離；Sandbox 著重把不受信任程式的能力鎖在界線內。"
+      },
+      "quiz": {
+        "q": "Sandbox 最核心的目標是？",
+        "options": [
+          "限制不可信程式能碰哪些資源",
+          "讓所有程式跑最快",
+          "取代所有驗證"
+        ],
+        "correct": 0,
+        "tip": "沙盒是一種安全限制與隔離設計。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "▢",
+            "Container",
+            "通常共享宿主核心"
+          ],
+          [
+            "▣",
+            "VM",
+            "具有獨立來賓核心"
+          ],
+          [
+            "⚿",
+            "Sandbox",
+            "限制可用的資源"
+          ]
+        ],
+        "note": "Container 可以用於沙盒，但容器本身不保證足夠強的隔離。"
+      },
+      "sources": [
+        [
+          "Docker · What is a container?",
+          "https://docs.docker.com/learn/content/what-is-a-container/"
+        ],
+        [
+          "Docker · Sandboxes architecture",
+          "https://docs.docker.com/ai/sandboxes/architecture/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "18",
+      "slug": "lesson-18",
+      "title": "AI Coding Agent 為何需要 Sandbox",
+      "takeaway": "能執行指令的 Agent 需要真實的權限界線。",
+      "analogy": "讓 Agent 實作變更，好比讓機器人進工作間操作工具；能碰的東西必須事先劃定。",
+      "paragraphs": [
+        "AI Coding Agent 可能自行編輯檔案、安裝套件、執行終端機、呼叫 API 或操作 Git。出錯的影響可能從「答案不對」變成「資料真的被改了」。",
+        "Docker Sandboxes（特定產品）使用 microVM 隔離 Agent，可透過工作區掛載方式、網路政策及憑證代理降低主機暴露風險。",
+        "Docker Sandboxes 官方說明顯示：一般 `sbx run` 預設以 direct mount 直接讀寫工作目錄，Agent 修改會立即反映到主機；只有另選隔離副本等方式，才可避免直接修改工作樹。即使有 microVM，仍應限制網路、憑證與工具權限。"
+      ],
+      "example": "讓 Agent 在獨立的 Git 分支修改線上課程網站的測試副本，完成後先審核 Diff，再決定是否合併。",
+      "caution": "沙盒不能代替使用者確認、權限控管、備份或程式測試；不應只因為用了 sandbox 就放寬所有限制。",
+      "keypoints": [
+        "Agent 的危險在於能採取實際操作。",
+        "microVM 可加強隔離，但分享的工作區仍是風險面。",
+        "重要操作應可回復、可追蹤、有批准流程。"
+      ],
+      "exercise": "若讓 Agent 修改網站，列出三個可以給的權限與三個不該給的權限。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "AI Agent 能做的不只有回答",
+          "text": "具備工具的 AI Coding Agent 可能讀取專案、修改程式、安裝套件、執行測試、呼叫 API 或操作 Git。當它犯錯或被惡意內容誘導時，結果可能是真實的檔案變更或雲端操作，不只是聊天答案不準確。"
+        },
+        {
+          "title": "三種必須分開看的權限",
+          "text": "第一是檔案權限：哪些資料夾能讀、能寫？第二是網路權限：能連往哪些網站或內部服務？第三是憑證權限：能以哪個帳號操作哪些資源？只限制其中一項，可能仍留下其他資料外流或破壞路徑。"
+        },
+        {
+          "title": "測試副本比直接改正式內容好",
+          "text": "以 Git 分支或隔離副本讓 Agent 工作，先讓它提交變更，再經過 diff、測試與必要的人工批准。對刪除、支付、分享權限等操作應另外限制工具能力。即使 Sandbox 能限制主機存取，仍不能阻止 Agent 濫用已經授權的雲端 API。 特別注意：Docker Sandboxes 預設的 direct mount 並不自動把工作區複製成安全副本；應按官方文件明確選用 clone 模式。"
+        },
+        {
+          "title": "讓 AI 說明「它實際做了什麼」",
+          "text": "良好的 Agent 工作報告應區分已閱讀、已修改、已測試、已部署與尚未驗證的事項。尤其是資安和可靠性，不能把「推測可以運作」寫成「完整測試通過」。人類仍要對重要變更負最後的驗收責任。"
+        }
+      ],
+      "walkthrough": {
+        "title": "AI Agent 檢查開源程式庫",
+        "context": "請 AI Agent 閱讀一個剛下載的開源專案並執行測試。",
+        "steps": [
+          {
+            "label": "提供副本",
+            "text": "讓 Agent 在獨立工作目錄或隔離副本操作。"
+          },
+          {
+            "label": "限制憑證",
+            "text": "不要自動提供個人雲端帳戶或正式環境的金鑰。"
+          },
+          {
+            "label": "設定允許網域",
+            "text": "如不需下載套件，就限制對外連線。"
+          },
+          {
+            "label": "審核變更",
+            "text": "先查看 Diff、測試紀錄與依賴變化，再決定是否合併回正式專案。"
+          }
+        ],
+        "insight": "AI 即使在 Sandbox 中，也可能修改你主動分享的檔案或濫用授權給它的工具。"
+      },
+      "quiz": {
+        "q": "讓 Agent 修改程式，較好的起點是？",
+        "options": [
+          "直接修改正式資料",
+          "使用隔離副本及最小權限",
+          "提供所有雲端 Token"
+        ],
+        "correct": 1,
+        "tip": "縮小 Agent 能造成的影響。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "◎",
+            "AI Agent",
+            "讀取任務"
+          ],
+          [
+            "⚿",
+            "隔離環境",
+            "限制檔案與網路"
+          ],
+          [
+            "⌘",
+            "工具執行",
+            "依授權操作"
+          ],
+          [
+            "✓",
+            "人工檢查",
+            "批准高風險動作"
+          ]
+        ],
+        "note": "沙盒縮小影響範圍，不能代替最小權限與人工核准。"
+      },
+      "sources": [
+        [
+          "Docker · Sandboxes default security posture",
+          "https://docs.docker.com/ai/sandboxes/security/defaults/"
+        ],
+        [
+          "Docker · Sandboxes usage",
+          "https://docs.docker.com/ai/sandboxes/usage/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24",
+        "note": "明確標出 Docker Sandboxes 的預設工作區是直接讀寫掛載；隔離環境不代表主機工作目錄不受影響。"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "name": "Docker",
+      "desc": "容器建置與執行平台",
+      "zh": "容器管理平台",
+      "lesson": "15",
+      "use": "提供一致的容器環境；不代表不會有漏洞或資料外洩",
+      "mini": [
+        "Dockerfile",
+        "Image",
+        "Container"
+      ]
+    },
+    {
+      "name": "Dockerfile",
+      "desc": "建立 Image 的說明檔",
+      "zh": "映像檔建置指令",
+      "lesson": "15",
+      "use": "描述映像檔如何建立"
+    },
+    {
+      "name": "Image",
+      "desc": "用於啟動容器的範本",
+      "zh": "容器映像檔",
+      "lesson": "15",
+      "use": "啟動容器的範本",
+      "mini": [
+        "建置步驟",
+        "Image",
+        "Container"
+      ]
+    },
+    {
+      "name": "Container",
+      "desc": "隔離執行的應用程式實例",
+      "zh": "容器",
+      "lesson": "15",
+      "use": "映像檔啟動的執行實例",
+      "mini": [
+        "主機核心",
+        "容器 A／B",
+        "應用程式"
+      ]
+    },
+    {
+      "name": "Volume",
+      "desc": "獨立於單一容器生命週期的 Docker 持久化資料儲存",
+      "zh": "持久化磁碟區",
+      "lesson": "16",
+      "use": "容器更新仍可保留資料；需另外備份、測試還原",
+      "mini": [
+        "Container 使用",
+        "Volume 儲存",
+        "容器更新保留"
+      ]
+    },
+    {
+      "name": "VM",
+      "desc": "虛擬電腦",
+      "zh": "虛擬機器",
+      "lesson": "17",
+      "use": "具有獨立客體作業系統的虛擬環境",
+      "mini": [
+        "主機",
+        "Hypervisor",
+        "獨立 VM"
+      ]
+    },
+    {
+      "name": "Sandbox",
+      "desc": "限制程式能力的隔離環境",
+      "zh": "沙盒",
+      "lesson": "17",
+      "use": "限制 Agent 可接觸的資料與工具；仍需確認工作資料夾是否直接掛載",
+      "mini": [
+        "不可信程式",
+        "隔離環境",
+        "受限權限"
+      ]
+    },
+    {
+      "name": "Docker Compose",
+      "zh": "多容器應用管理",
+      "desc": "使用設定檔管理相關容器",
+      "lesson": "16",
+      "use": "一起啟動網站和資料庫"
+    },
+    {
+      "name": "Port Mapping",
+      "zh": "連接埠映射",
+      "desc": "將主機的連接埠對應到容器內連接埠",
+      "lesson": "16",
+      "use": "主機 8080 對應容器 80",
+      "mini": [
+        "主機 :8080",
+        "轉送",
+        "容器 :80"
+      ]
+    },
+    {
+      "name": "Bind Mount",
+      "zh": "資料夾掛載",
+      "desc": "把主機上的指定路徑共享給容器",
+      "lesson": "16",
+      "use": "唯讀提供測試資料夾"
+    },
+    {
+      "name": "Kernel",
+      "zh": "作業系統核心",
+      "desc": "管理程序、記憶體、檔案與硬體等資源",
+      "lesson": "17",
+      "use": "Linux Container 常共享核心"
+    },
+    {
+      "name": "microVM",
+      "zh": "微型虛擬機器",
+      "desc": "針對特定隔離需求最佳化的虛擬化環境",
+      "lesson": "17",
+      "use": "提供與宿主分隔的執行環境"
+    },
+    {
+      "name": "Registry",
+      "zh": "映像檔儲存庫",
+      "desc": "保存與提供容器 Image",
+      "lesson": "15",
+      "use": "下載經核對來源的 Image"
+    }
+  ]
+}

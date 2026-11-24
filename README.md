@@ -17,7 +17,7 @@
 
 ```text
 Browser (HTML / CSS / JavaScript)
-  ├─ 教材內容與名詞索引：前端靜態資料
+  ├─ 教材內容與名詞索引：public/content/ 的 JSON 檔
   ├─ 顯示與互動：瀏覽器內執行
   └─ 學習進度與收藏：localStorage
 
@@ -36,11 +36,13 @@ Cloudflare Workers Static Assets（部署平台）
 │   ├── index.html
 │   ├── assets/
 │   │   ├── styles.css
-│   │   └── app.js
+│   │   └── app.js       # 顯示與互動程式
+│   ├── content/         # 教材內容（一個單元一個 JSON 檔）
 │   ├── favicon.svg
 │   └── _headers
 ├── docs/                  # 維護與部署文件
-├── scripts/               # 基礎靜態檢查
+├── scripts/               # 靜態檢查與已發布課程 ID 清單
+├── templates/             # 新單元模板
 ├── package.json
 ├── .editorconfig
 └── .gitignore
@@ -90,7 +92,7 @@ npm test
 
 ## 開發與後續擴充
 
-目前優先維持輕量靜態架構。當教材持續增加，可考慮將 `public/assets/app.js` 內的課程與名詞資料移至獨立的 Markdown 或 JSON 檔案，再進一步導入內容建置工具，而不必提前新增資料庫或登入服務。
+目前優先維持輕量靜態架構。教材內容已與程式分離，放在 `public/content/`；新增單元或課程的步驟與規則請見 [新增或修改教材](docs/ADDING_CONTENT.md)。
 
 ---
 

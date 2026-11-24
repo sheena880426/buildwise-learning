@@ -1,0 +1,1223 @@
+{
+  "schemaVersion": 1,
+  "unit": {
+    "id": "web",
+    "number": "01",
+    "title": "網路與網站的基本語言",
+    "desc": "先知道網站如何運作、請求如何傳遞。",
+    "icon": "⌘",
+    "termMark": "⌘",
+    "coreTerms": [
+      "Client",
+      "Server",
+      "Frontend",
+      "Backend",
+      "IP",
+      "DNS",
+      "Port",
+      "API"
+    ],
+    "diagram": {
+      "title": "一次網站請求會經過哪些角色？",
+      "subtitle": "把瀏覽器、後端與資料庫放在同一張圖裡。",
+      "type": "flow",
+      "nodes": [
+        [
+          "◎",
+          "瀏覽器",
+          "送出 Request"
+        ],
+        [
+          "☷",
+          "網站後端",
+          "驗證、執行邏輯"
+        ],
+        [
+          "▤",
+          "資料來源",
+          "查詢或更新資料"
+        ],
+        [
+          "↩",
+          "回到瀏覽器",
+          "顯示 Response"
+        ]
+      ],
+      "note": "DNS 可以協助找到服務位址；不是所有請求都需要查資料庫。"
+    }
+  },
+  "lessons": [
+    {
+      "id": "01",
+      "slug": "lesson-01",
+      "title": "網站的一次請求之旅",
+      "takeaway": "瀏覽器送出 Request，伺服器回傳 Response。",
+      "analogy": "像查詢圖書館：讀者提出書名、服務員查目錄、再把查詢結果交還給讀者。",
+      "paragraphs": [
+        "網站不是單純的一張圖片。當你在手機按下「查詢資料」，瀏覽器會向伺服端送出請求（Request）。伺服端可能讀取資料、執行程式或呼叫別的服務，再將結果作為回應（Response）傳回瀏覽器。",
+        "Client 是發出請求的一方，Server 是提供服務的一方。你的筆電可以同時扮演兩者：瀏覽器是 Client，同一台筆電正在執行的 Python 程式是 Server。",
+        "網頁大致流程：瀏覽器 → 網路 → 伺服端 →（需要時）資料庫或外部 API → 瀏覽器顯示結果。"
+      ],
+      "example": "在圖書館網站搜尋《海洋百科》：前端顯示輸入框，後端查詢書目資料，再回傳是否有館藏。",
+      "caution": "看得到畫面，不代表資料正確或所有環節都安全；要知道每一個結果由誰提供。",
+      "keypoints": [
+        "Request 是「我要什麼」；Response 是「收到什麼」。",
+        "Client 和 Server 是角色，不一定是兩台不同機器。",
+        "錯誤可能發生在前端、網路、後端或資料來源。"
+      ],
+      "exercise": "試著畫出「按下查詢」後資料走過的四個位置。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "先分清楚「網頁」和「網站服務」",
+          "text": "瀏覽器第一次開啟某個網址，通常先取得 HTML，再依 HTML 引用的內容下載 CSS、JavaScript、字型與圖片。因此，眼前看起來是一張頁面，Network 裡卻可能出現數十筆請求。某些資料則是在你按下按鈕後，才由 JavaScript 再向 API 請求。"
+        },
+        {
+          "title": "請求穿過哪些環節？",
+          "text": "例如你在公共圖書館網站搜尋書名：瀏覽器產生查詢請求；網路把資料送至網站服務；後端檢查參數並向書目資料庫查詢；最後將符合條件的書籍清單回傳。瀏覽器再負責將資料變成卡片。這些步驟不一定由同一台主機完成。"
+        },
+        {
+          "title": "為什麼要分層思考？",
+          "text": "若搜尋按鈕完全沒反應，可能是前端事件沒有執行；若出現 500，可能是伺服器處理失敗；若顯示空清單，也可能只是資料庫真的沒有符合的結果。不要把「畫面沒有出現預期內容」全部當成同一種錯誤。"
+        },
+        {
+          "title": "自己能觀察到的證據",
+          "text": "用瀏覽器的 Network 面板重新整理一個公開網站，觀察 HTML、圖片和 API 的請求。比較 Request URL、Status、Response 等欄位，再試著區分「伺服器回傳的資料」與「瀏覽器顯示的介面」。不要在不熟悉的網站進行破壞性操作。"
+        }
+      ],
+      "walkthrough": {
+        "title": "電影院場次查詢",
+        "context": "某電影院網站需要在使用者選擇日期後顯示可訂購的場次。",
+        "steps": [
+          {
+            "label": "使用者操作",
+            "text": "在手機選擇「週六」與電影名稱，瀏覽器組成查詢請求。"
+          },
+          {
+            "label": "後端處理",
+            "text": "網站服務驗證日期格式，再向場次資料庫查詢。"
+          },
+          {
+            "label": "資料回傳",
+            "text": "後端回傳場次、時間與剩餘座位等資料。"
+          },
+          {
+            "label": "前端顯示",
+            "text": "瀏覽器把資料整理成場次卡片；若沒有結果，顯示「當日無場次」。"
+          }
+        ],
+        "insight": "同一個畫面背後可能包含數次 Request；先知道每次請求在做什麼，才有辦法追查錯誤。"
+      },
+      "quiz": {
+        "q": "當你按下搜尋後，哪一個角色負責發送 Request？",
+        "options": [
+          "資料庫",
+          "瀏覽器",
+          "DNS"
+        ],
+        "correct": 1,
+        "tip": "瀏覽器是發出請求的 Client。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "◎",
+            "瀏覽器",
+            "提出查詢"
+          ],
+          [
+            "☷",
+            "伺服端",
+            "理解並處理"
+          ],
+          [
+            "▤",
+            "資料",
+            "取得結果"
+          ],
+          [
+            "↩",
+            "瀏覽器",
+            "顯示回應"
+          ]
+        ],
+        "note": "Client 和 Server 是角色，可能位於同一台設備。"
+      },
+      "sources": [
+        [
+          "MDN · How the Web Works",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        ],
+        [
+          "MDN · HTTP Overview",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "02",
+      "slug": "lesson-02",
+      "title": "前端、後端與 HTML／CSS／JavaScript",
+      "takeaway": "前端負責互動，後端負責處理工作。",
+      "analogy": "HTML 像房屋結構、CSS 像室內設計、JavaScript 像可操作的電器；後端像大樓管理中心。",
+      "paragraphs": [
+        "Frontend（前端）是使用者在瀏覽器看到與操作的部分。HTML 決定頁面的內容結構、CSS 控制外觀與排版、JavaScript 讓按鈕與資料互動。",
+        "Backend（後端）會接收請求、檢查權限、查詢資料、呼叫第三方 API。它可以運作在 Python、Node.js、Apps Script 或 Cloudflare Workers 等環境。",
+        "靜態網站是將預先建立的網頁檔案送給瀏覽器；它一樣可以有互動。動態網站則可能由後端依請求產生資料或內容。"
+      ],
+      "example": "在旅遊資訊網站中，HTML 放置景點卡片、CSS 安排手機版版型、JavaScript 操作篩選；後端提供最新景點資料。",
+      "caution": "永遠不要因為「畫面上看不到」就認為前端程式中的資訊是秘密；使用者可檢視前端程式與網路請求。",
+      "keypoints": [
+        "HTML＝結構；CSS＝外觀；JavaScript＝行為。",
+        "前端呈現資料，不能取代可信的後端權限檢查。",
+        "靜態網站仍然可以使用 JavaScript 呼叫 API。"
+      ],
+      "exercise": "找一個熟悉的網站，列出 3 個前端元素與 2 個可能的後端功能。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "HTML 不是畫面的截圖",
+          "text": "HTML 描述標題、段落、表單、按鈕等內容及其語意，瀏覽器會把它解析成 DOM（文件物件模型）。CSS 再決定字體、顏色、寬度、間距與手機版排法；JavaScript 可以讀取或改變 DOM，也能呼叫 API。三者分工不同，但經常一起合作。"
+        },
+        {
+          "title": "前端可做什麼，後端又該做什麼？",
+          "text": "在待辦事項網站中，前端可以即時標記勾選狀態、顯示載入動畫；後端則負責確認目前使用者是否有權修改某筆待辦事項，並把修改安全地寫入資料庫。即使前端隱藏「刪除」按鈕，仍不能取代後端的授權檢查。"
+        },
+        {
+          "title": "靜態網站也能很動態",
+          "text": "「靜態」指的是供應的基礎檔案不需每次由伺服器重新產生，並非只能顯示固定文字。一個靜態發布的頁面，仍然可以用 JavaScript 讀取公開資料、操作圖表或做互動測驗。真正影響架構的是資料來源、授權要求及運算要在哪裡執行。"
+        },
+        {
+          "title": "挑選技術的簡單判斷法",
+          "text": "如果只是作品集和說明文件，先從 HTML/CSS/少量 JavaScript 開始；如果需要登入、個人資料與複雜業務規則，再設計後端。不要只因為 AI 能生成大型框架，就假設每個網站都需要同樣多的技術層。"
+        }
+      ],
+      "walkthrough": {
+        "title": "社區活動報名頁",
+        "context": "一個社區活動網站要收集報名資料，同時讓使用者知道是否報名成功。",
+        "steps": [
+          {
+            "label": "HTML 建立結構",
+            "text": "建立姓名、聯絡方式、活動場次等表單欄位。"
+          },
+          {
+            "label": "CSS 安排版面",
+            "text": "讓手機上輸入欄位不會太窄，錯誤提示清楚可見。"
+          },
+          {
+            "label": "JavaScript 互動",
+            "text": "送出前檢查必要欄位，顯示提交中的狀態。"
+          },
+          {
+            "label": "後端處理",
+            "text": "伺服器再檢查資料與名額，成功才寫入報名紀錄。"
+          }
+        ],
+        "insight": "前端檢查提升體驗，真正的名額、身分與資料正確性仍須由可信任的後端判斷。"
+      },
+      "quiz": {
+        "q": "後端授權檢查應放在哪裡？",
+        "options": [
+          "只在前端隱藏按鈕",
+          "可信的伺服端",
+          "只改 CSS"
+        ],
+        "correct": 1,
+        "tip": "不應相信前端隱藏的介面就是安全邊界。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "▤",
+            "HTML",
+            "內容結構"
+          ],
+          [
+            "✦",
+            "CSS",
+            "外觀與排版"
+          ],
+          [
+            "⌘",
+            "JavaScript",
+            "互動與行為"
+          ]
+        ],
+        "note": "後端提供可信資料與權限檢查；不是所有網站都要自建後端。"
+      },
+      "sources": [
+        [
+          "MDN · HTML",
+          "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        ],
+        [
+          "MDN · CSS",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        ],
+        [
+          "MDN · JavaScript",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "03",
+      "slug": "lesson-03",
+      "title": "伺服器、主機託管、部署與雲端",
+      "takeaway": "Server 是提供服務的角色；Deployment 是發布的過程。",
+      "analogy": "在自己的桌上展示作品是本機測試；在公開展覽空間展示才像正式部署。",
+      "paragraphs": [
+        "伺服器（Server）可以指提供服務的電腦，也可以指在電腦上接收並回應請求的程式。普通筆電能當伺服器，但長期上線會受到關機、網路、效能與維護限制。",
+        "Hosting 是提供網站檔案或程式運行位置的服務；Deployment 是將程式、設定與必要資源發布到環境的動作。Cloud 是透過網路使用遠端運算、網路與儲存資源的模式。",
+        "Serverless「無伺服器」不是沒有伺服器，而是平台管理底層伺服器，開發者主要負責程式和設定。Cloudflare Workers 是例子。"
+      ],
+      "example": "一個個人作品集可直接發佈靜態檔案；若要讓讀者登入與留言，便需要額外的資料儲存與服務。",
+      "caution": "雲端不是自動安全、零成本或永遠可用；平台仍有配額、設定和故障風險。",
+      "keypoints": [
+        "Server 是角色；Hosting 是提供執行位置；Deployment 是發布動作。",
+        "雲端的背後仍是實體設備。",
+        "正式網站通常不宜依賴個人筆電持續開機。"
+      ],
+      "exercise": "解釋為什麼一個已經寫好的 index.html 還不一定是「已經上線的網站」。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "Server 是角色，不是固定外型",
+          "text": "當一個程式持續接受網路請求並提供回應，它就在扮演伺服器的角色。一台普通筆電可同時執行瀏覽器（Client）和本機網頁伺服器（Server）。真正長期營運時，還需要考慮供電、網路、監控、維護與故障處理，並非電腦規格夠好就能放心上線。"
+        },
+        {
+          "title": "區分寫好、測好與上線",
+          "text": "你在資料夾裡建立 index.html，代表程式檔案已存在；本機啟動服務並打開 localhost，是在測試環境提供內容；部署是把適當的檔案、程式與設定發佈到目標環境。Hosting 則是提供那些環境的服務，不等於按下部署按鈕這個動作。"
+        },
+        {
+          "title": "雲端到底替你管理什麼？",
+          "text": "租用虛擬主機時，你可能要自己更新作業系統；使用受管平台時，平台可能代管更多基礎設施；使用 Serverless 時，通常只需提供程式和設定。但平台替你管理伺服器，不代表它替你管理資料授權、錯誤邏輯、成本或所有的安全設定。"
+        },
+        {
+          "title": "何時不需要複雜架構",
+          "text": "如果是個人履歷頁面，靜態主機足夠；若是線上活動報名，需要寫入紀錄和防止重複登記，就要加入後端或表單服務。先列出真正的需求，再選最簡單可維護的平台，會比一開始就組合五六個雲端產品可靠。"
+        }
+      ],
+      "walkthrough": {
+        "title": "攝影作品集上線",
+        "context": "某攝影師在自己筆電上完成作品集，希望客戶隨時都能瀏覽。",
+        "steps": [
+          {
+            "label": "本機開發",
+            "text": "在筆電資料夾中編輯 HTML、CSS 與圖片，先本機預覽。"
+          },
+          {
+            "label": "選擇託管",
+            "text": "把靜態資產發布到提供 HTTPS 的託管平台。"
+          },
+          {
+            "label": "綁定網域",
+            "text": "設定網址並檢查 DNS、憑證與首頁是否正常。"
+          },
+          {
+            "label": "測試公開存取",
+            "text": "關閉自己的筆電，再用手機行動網路確認網站仍可用。"
+          }
+        ],
+        "insight": "若筆電關閉仍能使用，代表網站服務不是只依賴筆電上的本機程式。"
+      },
+      "quiz": {
+        "q": "Serverless 代表什麼？",
+        "options": [
+          "沒有伺服器",
+          "平台管理底層基礎設施",
+          "不需要設定安全權限"
+        ],
+        "correct": 1,
+        "tip": "仍有實體運算環境與配額。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "☷",
+            "開發檔案",
+            "程式碼與設定"
+          ],
+          [
+            "⚙",
+            "部署流程",
+            "發佈到目標環境"
+          ],
+          [
+            "☁",
+            "主機託管",
+            "提供持續服務"
+          ]
+        ],
+        "note": "部署是發布流程，Hosting 是承載與執行服務的環境。"
+      },
+      "sources": [
+        [
+          "MDN · What is a web server?",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"
+        ],
+        [
+          "Cloudflare · Workers documentation",
+          "https://developers.cloudflare.com/workers/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "04",
+      "slug": "lesson-04",
+      "title": "IP、網域、DNS 與 URL",
+      "takeaway": "網域好記，DNS 協助查地址，URL 描述要存取的資源。",
+      "analogy": "網域像店名、IP 像網路地址、DNS 像地址查詢服務。",
+      "paragraphs": [
+        "IP Address 用於網路通訊與路由。家中常見的 192.168.x.x 是私有網路地址；私有 IP 通常不能直接作為網際網路上的公開目的地。",
+        "Domain 是人類容易記住的網域名稱。DNS 將網域名稱解析成合適的網路資訊，例如 IP 位址。URL 則包含通訊協定、主機、選用的 Port、路徑及查詢參數。",
+        "例如 https://example.com/api/search?q=egg：https 是通訊協定、example.com 是主機名稱、/api/search 是路徑、q=egg 是查詢條件。"
+      ],
+      "example": "輸入 `https://example.org/books?q=history`，DNS 協助查找主機的位址，網站則依路徑和參數回傳書目結果。",
+      "caution": "知道一個網址，不代表你有權限存取它；網址與授權是不同概念。",
+      "keypoints": [
+        "IP＝網路位址；Domain＝好記名稱；DNS＝解析名稱。",
+        "URL 的路徑和參數通常用來指向功能或資料。",
+        "私有 IP 與公開 IP 的用途不同。"
+      ],
+      "exercise": "自己拆解一個網址：協定、主機、路徑和查詢參數各是什麼？",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "名稱、位址與資源位置是不同層",
+          "text": "IP 用於封包路由；網域讓人更容易記住；DNS 協助查找相關記錄；URL 進一步指向某個網站上的路徑與查詢參數。`https://example.org/books?sort=new` 中的主機是 example.org，路徑是 /books，sort=new 是查詢條件。URL 內的路徑不保證對應實際磁碟資料夾。"
+        },
+        {
+          "title": "DNS 查詢不只一種記錄",
+          "text": "常見 A 記錄對應 IPv4、AAAA 對應 IPv6，CNAME 用於別名。DNS 紀錄通常有 TTL（快取存留時間），因此修改設定後，並非全世界立刻同步看到結果。能連上舊位址，有時只是設備或遞迴解析器還保留快取。"
+        },
+        {
+          "title": "私有 IP 與公開 IP",
+          "text": "家中 Wi-Fi 常見的 192.168.x.x 或 10.x.x.x 是私有位址，主要用於內部網路。路由器常使用 NAT 分享對外連線，這不代表外部陌生人能直接連到你的內部電腦。若需要遠端存取，還要考慮路由與防火牆等其他條件。"
+        },
+        {
+          "title": "網址安全並不由名字決定",
+          "text": "網址很長、亂碼很多，並不等於服務有登入保護。HTTPS 說明傳輸受 TLS 保護，卻不能保證網站的內容可信，也不能替代權限檢查。遇到登入、付款與下載頁面時，仍要檢查正確的網域及來源。"
+        }
+      ],
+      "walkthrough": {
+        "title": "城市公車時刻表",
+        "context": "市民輸入 bus.example.org，瀏覽器需要先找到應該連線的位置。",
+        "steps": [
+          {
+            "label": "名稱查詢",
+            "text": "瀏覽器或作業系統查詢 DNS，取得網站使用的位址資訊。"
+          },
+          {
+            "label": "建立連線",
+            "text": "瀏覽器根據解析結果連向適當的服務端。"
+          },
+          {
+            "label": "取得內容",
+            "text": "用 HTTPS 要求首頁或動態時刻資料。"
+          },
+          {
+            "label": "瀏覽與變更",
+            "text": "即使網站換主機，只要 DNS 等設定正確，民眾仍能使用同個名稱。"
+          }
+        ],
+        "insight": "網域是好記的名稱，DNS 是解析流程，IP 是路由用地址；三者不要混成同一件事。"
+      },
+      "quiz": {
+        "q": "哪個服務負責將網域解析為網路位址資訊？",
+        "options": [
+          "DNS",
+          "HTML",
+          "Git"
+        ],
+        "correct": 0,
+        "tip": "DNS 負責名稱解析。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "⌕",
+            "輸入網域",
+            "example.com"
+          ],
+          [
+            "☷",
+            "DNS",
+            "查詢位址記錄"
+          ],
+          [
+            "◎",
+            "IP 位址",
+            "找到服務方向"
+          ],
+          [
+            "↗",
+            "建立連線",
+            "向網站送出請求"
+          ]
+        ],
+        "note": "DNS 是名稱解析機制；IP 與 Port 共同協助定位服務。"
+      },
+      "sources": [
+        [
+          "MDN · DNS explained",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+        ],
+        [
+          "MDN · URI reference",
+          "https://developer.mozilla.org/en-US/docs/Web/URI"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "05",
+      "slug": "lesson-05",
+      "title": "Port 與 localhost",
+      "takeaway": "Port 找服務；localhost 指向目前這台設備。",
+      "analogy": "IP 是大樓地址，Port 是大樓內指定的服務窗口。",
+      "paragraphs": [
+        "同一台設備可以同時執行很多網路服務。Port 是數字編號，協助系統辨識要把流量送到哪個服務。80 常見於 HTTP；443 常見於 HTTPS；8000、3000、8787 常被開發工具用作測試。",
+        "localhost 通常指目前設備自己（例如 127.0.0.1）。你在筆電輸入 localhost:8000，連的是筆電自己；朋友手機輸入同一地址，指的卻是朋友的手機。",
+        "一個服務能否從別的設備存取，還取決於綁定的網路介面、路由器、Firewall、防火牆規則及公開方式。"
+      ],
+      "example": "在筆電啟動 `localhost:8000` 的文件預覽服務，手機輸入同樣網址仍是連向手機自身。",
+      "caution": "公開 Port 可能讓外部使用者接觸服務；不要把未經驗證的測試伺服器或私人資料夾直接對外暴露。",
+      "keypoints": [
+        "localhost 是「這台設備自己」。",
+        "一個 IP 可搭配多個 Port 提供不同服務。",
+        "Port 開放範圍與網路防火牆設定需要一起看。"
+      ],
+      "exercise": "用自己的話說明為何 localhost:8000 在筆電能開，在手機不一定能開。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "Port 是服務入口的編號",
+          "text": "一台裝置可以同時提供網頁、檔案同步、資料庫等服務；Port 讓作業系統區分網路資料應交給哪個程序。TCP 與 UDP 各有自己的 Port 空間，不能把某個數字永遠當成唯一功能。常見的 80、443 是約定用途；3000、8000 往往只是開發工具常用的預設。"
+        },
+        {
+          "title": "localhost 為什麼無法直接分享？",
+          "text": "localhost 代表目前使用的設備，常解析到 127.0.0.1 或 ::1。你在筆電打開 localhost:8000，連的是筆電自己；手機輸入同樣網址，連的卻是手機自己。若服務僅綁定 loopback（回環）位址，即使同個 Wi-Fi 上另一台設備知道你的私有 IP，也無法直接存取。"
+        },
+        {
+          "title": "綁定地址比 Port 號碼更重要",
+          "text": "一個服務可以只監聽 127.0.0.1，也可以監聽 0.0.0.0（所有 IPv4 介面）。兩者的外部可達性有重大差異。Docker Port Publishing、雲端防火牆和 Tunnel 都可能改變誰可以接近服務，不能只看畫面上出現哪個 Port。"
+        },
+        {
+          "title": "安全的本機練習",
+          "text": "為了避免誤將檔案暴露給其他設備，本機 Python 範例可用 `python -m http.server 8000 --bind 127.0.0.1`，再用瀏覽器開啟 localhost:8000。請在專門的測試資料夾執行，切勿在放有 .env、私人文件或機密檔案的資料夾公開檔案服務。"
+        }
+      ],
+      "walkthrough": {
+        "title": "一台電腦同時開兩個服務",
+        "context": "開發者同時測試文章網站與簡單的 API。",
+        "steps": [
+          {
+            "label": "啟動文章網站",
+            "text": "前端預覽在 localhost:3000 等候連線。"
+          },
+          {
+            "label": "啟動 API",
+            "text": "另一個服務在 localhost:8000 處理資料請求。"
+          },
+          {
+            "label": "確認目的地",
+            "text": "瀏覽器輸入 :3000 是看網站；程式呼叫 :8000 才會到 API。"
+          },
+          {
+            "label": "排查問題",
+            "text": "若 8000 已被佔用，改用其他可用埠並同步更新呼叫網址。"
+          }
+        ],
+        "insight": "同一台設備能提供多種服務；Port 是指定服務的方式，並不是另一台電腦。"
+      },
+      "quiz": {
+        "q": "手機輸入 localhost，會連向哪台設備？",
+        "options": [
+          "你的筆電",
+          "手機自己",
+          "雲端平台"
+        ],
+        "correct": 1,
+        "tip": "localhost 是目前設備的回環位址。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "▣",
+            "同一台設備",
+            "共同主機與 IP"
+          ],
+          [
+            "⌘",
+            "Port 8000",
+            "測試網站 A"
+          ],
+          [
+            "⚙",
+            "Port 3000",
+            "另一個服務 B"
+          ]
+        ],
+        "note": "Port 8000 與 Port 3000 是並列的入口，不是串接關係；能否對外存取還取決於監聽位址與防火牆。"
+      },
+      "sources": [
+        [
+          "Python · http.server",
+          "https://docs.python.org/3/library/http.server.html"
+        ],
+        [
+          "Docker · Port publishing (監聽位址補充)",
+          "https://docs.docker.com/engine/network/port-publishing/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24",
+        "note": "將同機多 Port 的關係圖改成並列，避免誤以為 8000 必須轉接 3000；重申 Port 屬 TCP/UDP 不同空間。"
+      }
+    },
+    {
+      "id": "06",
+      "slug": "lesson-06",
+      "title": "HTTP、HTTPS 與瀏覽器網路請求",
+      "takeaway": "HTTPS 使用 TLS 保護傳輸；HTTP 狀態碼可協助排錯。",
+      "analogy": "寄明信片像未加密的傳輸；把信放入受保護的信封比較接近 HTTPS。",
+      "paragraphs": [
+        "HTTP 是瀏覽器與網站之間常用的請求／回應協定。HTTPS 在其上使用 TLS，保護資料傳輸時的機密性與完整性，並協助驗證你連到的伺服端。",
+        "HTTP 狀態碼用來表示請求的結果，例如 200 通常代表成功、404 找不到資源、401 通常需要身分驗證、403 拒絕存取、429 請求太頻繁、500 是伺服器錯誤。",
+        "瀏覽器開發者工具的 Network 分頁可以看到請求網址、方法、狀態碼與回應，適合查詢 API 故障。"
+      ],
+      "example": "開啟公開新聞網站後，在 Network 可看到 HTML、圖片和 API 請求；若某個 API 回傳 404，要確認 URL 是否拼錯。",
+      "caution": "HTTPS 不會自動驗證使用者是否有權讀取資料；安全傳輸與權限控管是兩件事。",
+      "keypoints": [
+        "Request / Response 是網站溝通的基礎。",
+        "HTTPS 保護傳輸，但不能代替存取控制。",
+        "狀態碼幫你縮小排查範圍。"
+      ],
+      "exercise": "開啟 F12 → Network，觀察載入網頁時有哪些請求與狀態碼。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "HTTP 的訊息由什麼組成？",
+          "text": "Request 通常包含方法（如 GET、POST）、URL、Headers 和視情況附帶的 Body。Response 則包含狀態碼、Headers 及回應內容。瀏覽器 Network 面板能看到這些資訊，讓你知道到底是發出錯誤的請求、伺服器拒絕、還是回應資料格式不對。"
+        },
+        {
+          "title": "HTTPS 實際提供的保護",
+          "text": "HTTPS 使用 TLS 建立受保護的通道，主要保護傳輸時的機密性與完整性，並協助驗證連線目的地。它不能保證商家誠實，也不能阻止擁有權限的人濫用資料。因此「網址有鎖頭」不能當作網站整體安全的充分證據。"
+        },
+        {
+          "title": "狀態碼是線索，不是完整診斷",
+          "text": "2xx 通常表示成功，4xx 是請求端或存取方面的問題，5xx 通常指伺服端無法完成處理。比如 404 可能是 API 路徑拼錯，也可能是部署版本未包含該路由；500 可能是程式例外、資料庫故障或其他後端問題，要進一步看 Logs。"
+        },
+        {
+          "title": "還有快取與 Cookie",
+          "text": "瀏覽器可能快取 CSS、圖片或 API 結果，所以程式更新後看到舊畫面，未必代表部署失敗。Cookie 可用於維持登入狀態，但需要考慮 Secure、HttpOnly、SameSite 等設定。這些都屬於 HTTP 生態的一部分，了解後會更容易排查「我這台正常、別人卻不正常」。"
+        }
+      ],
+      "walkthrough": {
+        "title": "線上商店的登入頁",
+        "context": "顧客登入購物網站，網站同時需要保護密碼與使用者權限。",
+        "steps": [
+          {
+            "label": "透過 HTTPS",
+            "text": "瀏覽器和網站建立 TLS 保護的傳輸連線。"
+          },
+          {
+            "label": "送出登入資訊",
+            "text": "表單把憑證交由伺服器檢查，不應留在網址查詢字串。"
+          },
+          {
+            "label": "建立會話",
+            "text": "驗證成功後，伺服器建立適當的登入狀態。"
+          },
+          {
+            "label": "授權檢查",
+            "text": "顧客想查別人的訂單時，後端必須拒絕，不能只依賴 HTTPS。"
+          }
+        ],
+        "insight": "HTTPS 保護傳輸路徑，但不能代替身分驗證或操作授權。"
+      },
+      "quiz": {
+        "q": "HTTPS 可以取代 API 的使用者授權嗎？",
+        "options": [
+          "可以",
+          "不可以",
+          "只要使用 443 就可以"
+        ],
+        "correct": 1,
+        "tip": "HTTPS 保護傳輸，授權檢查另行設計。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "◎",
+            "瀏覽器",
+            "HTTPS Request"
+          ],
+          [
+            "⚿",
+            "TLS",
+            "保護傳輸"
+          ],
+          [
+            "☷",
+            "伺服器",
+            "HTTP Response"
+          ]
+        ],
+        "note": "HTTPS 保護傳輸，但不會自動提供使用者授權。"
+      },
+      "sources": [
+        [
+          "MDN · HTTP",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+        ],
+        [
+          "MDN · TLS security",
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "07",
+      "slug": "lesson-07",
+      "title": "API、Endpoint、JSON、GET 與 POST",
+      "takeaway": "API 是系統溝通規則；JSON 是常用資料格式。",
+      "analogy": "API 像點餐規則，Endpoint 像不同窗口，JSON 像格式固定的訂單。",
+      "paragraphs": [
+        "API 定義系統如何向另一個系統提出需求。Endpoint 是提供某項功能的網址入口，例如 /api/search 查詢資料、/api/advice 問 AI。",
+        "JSON 是常見資料交換格式，例如 {\"name\":\"書籍\",\"quantity\":20}。它不是資料庫，只是資料的表示方法。",
+        "GET 常用於取得資料；POST 常用於提交資料或啟動工作。這些方法不直接決定安全性，後端仍要驗證輸入和使用者權限。"
+      ],
+      "example": "書目系統以 `GET /api/books?q=history` 查書，並透過 `POST /api/holds` 建立預約請求。",
+      "caution": "不要在 URL 查詢參數或瀏覽器前端直接傳送私人 API Key，除非該服務特別設計為可公開使用的金鑰模式。",
+      "keypoints": [
+        "API 描述溝通方式；Endpoint 指向單一功能。",
+        "GET 常用於讀取，POST 常用於提交。",
+        "JSON 是資料格式，不是 API 或 Database。"
+      ],
+      "exercise": "設計「搜尋書籍」與「建立借閱預約」的路徑、方法、輸入與回應。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "API 是一份可被遵守的契約",
+          "text": "一個好的 API 會說清楚：要呼叫哪個路徑、使用哪種 HTTP 方法、傳入什麼欄位、成功時回傳什麼，以及失敗時有什麼狀態碼。例如 `GET /api/books?q=history` 可以取得書目清單，而 `POST /api/reservations` 則可提交預約需求。"
+        },
+        {
+          "title": "JSON 是資料，不是指令",
+          "text": "JSON 使用物件、陣列、字串、數字、布林值與 null 表示資料，例如 `{\"title\":\"海洋百科\",\"available\":true}`。後端收到 JSON 後仍要檢查格式與數值，例如頁數不能為負、日期必須有效。不能因為資料格式正確，就認為內容一定可信。"
+        },
+        {
+          "title": "GET、POST 與其他方法",
+          "text": "GET 適合讀取而不造成業務狀態改變；POST 常用於建立資料或啟動處理；PUT、PATCH、DELETE 也有常見語意。真正安全與否不是由方法名稱決定：公開 POST 一樣可能被濫用，登入後也不代表能修改任意紀錄。"
+        },
+        {
+          "title": "整合前先檢查的項目",
+          "text": "閱讀官方 API 文件時先確認驗證方式、請求範例、配額、錯誤碼與資料使用條款。最好先用測試資料呼叫，再寫前端。若某個服務需要私密 Key，應由可信後端保管並呼叫，而不是把 Key 寫進送給所有人的 JavaScript。"
+        }
+      ],
+      "walkthrough": {
+        "title": "電影院訂票 API",
+        "context": "前端要顯示座位並讓顧客建立預約紀錄。",
+        "steps": [
+          {
+            "label": "查詢場次",
+            "text": "GET /api/showtimes 取得場次與場館資訊。"
+          },
+          {
+            "label": "查詢座位",
+            "text": "GET /api/seats?show=... 取得可選座位的目前狀態。"
+          },
+          {
+            "label": "建立訂單",
+            "text": "POST /api/bookings 送交選定座位與必要驗證資料。"
+          },
+          {
+            "label": "回傳結果",
+            "text": "後端檢查座位是否仍可用，回傳成功資訊或明確錯誤。"
+          }
+        ],
+        "insight": "JSON 是資料格式；GET、POST 表達操作意圖；Endpoint 則是功能入口。"
+      },
+      "quiz": {
+        "q": "以下何者是用於交換結構化資料的格式？",
+        "options": [
+          "JSON",
+          "Port",
+          "DNS"
+        ],
+        "correct": 0,
+        "tip": "JSON 是一種資料表示格式。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "◎",
+            "客戶端",
+            "GET /books"
+          ],
+          [
+            "⌘",
+            "API Endpoint",
+            "處理參數"
+          ],
+          [
+            "▤",
+            "JSON",
+            "傳回資料"
+          ]
+        ],
+        "note": "API 是溝通介面；JSON 是常見資料格式，GET/POST 是 HTTP 方法。"
+      },
+      "sources": [
+        [
+          "MDN · HTTP methods",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+        ],
+        [
+          "MDN · JSON",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "08",
+      "slug": "lesson-08",
+      "title": "Webhook 與 CORS",
+      "takeaway": "Webhook 是事件通知；CORS 是瀏覽器跨來源讀取規則。",
+      "analogy": "API 查詢像主動打電話問；Webhook 像對方有消息就按你家的門鈴。",
+      "paragraphs": [
+        "Webhook 是在某個事件發生後，外部系統主動向你提供的 HTTP Endpoint 發送資料。例如付款完成後，支付系統主動通知你的網站。",
+        "CORS 是瀏覽器對跨來源 JavaScript 請求的安全限制。當前端與 API 使用不同網域時，可能遇到 CORS 問題；由後端替前端呼叫外部服務，常可簡化這種整合。",
+        "Webhook 端點因為需要被外部呼叫，必須考慮驗證來源、簽章、重複通知和錯誤重試。"
+      ],
+      "example": "物流系統在包裹送達時，以 Webhook 主動通知訂單網站；網站必須驗證簽章並避免同一通知被處理兩次。",
+      "caution": "CORS 不是授權機制，也不能保證 API 只會被可信使用者呼叫；Webhook 也不能只靠「網址很長」當安全措施。",
+      "keypoints": [
+        "Webhook＝外部主動通知；一般 API 呼叫＝你主動發問。",
+        "CORS 是瀏覽器安全機制，不是後端權限控制。",
+        "Webhook 要驗證來源並處理重複事件。"
+      ],
+      "exercise": "比較「每 5 分鐘查一次付款狀態」與「付款完成收到 Webhook」兩種設計。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "主動查詢與事件通知",
+          "text": "一般 API 呼叫是你的系統主動問對方，例如每五分鐘查一次包裹狀態。Webhook 則是物流平台在「包裹已送達」時主動 POST 一筆事件到你的網址。前者容易理解，但可能有延遲與多餘查詢；後者即時性較好，卻要管理通知真偽、重試與重複送達。"
+        },
+        {
+          "title": "Webhook 不等於可信事件",
+          "text": "任何人若能連到公開端點，就可能嘗試送資料。因此要按照服務商文件驗證簽章或共享祕密，檢查事件內容並保存已處理的事件 ID。網路失敗時對方可能重送，業務邏輯應具備冪等性，避免同一筆付款通知被記帳兩次。"
+        },
+        {
+          "title": "CORS 到底在保護誰？",
+          "text": "CORS 是瀏覽器執行跨來源讀取時遵守的機制。它依來源及回應標頭決定 JavaScript 能否讀取資料，但不會替 API 驗證使用者身分。伺服器對伺服器的呼叫也不會因為瀏覽器 CORS 政策就自然被封鎖。"
+        },
+        {
+          "title": "設計上如何選擇",
+          "text": "若只需要使用者按按鈕時查詢最新資料，一般 API 就足夠；若你需要接收第三方的「狀態變更」事件，Webhook 很合適。正式使用時還要設計端點防護、逾時重試、失敗紀錄與人工補處理流程。"
+        }
+      ],
+      "walkthrough": {
+        "title": "售票平台付款通知",
+        "context": "售票網站必須知道第三方支付系統何時完成付款。",
+        "steps": [
+          {
+            "label": "建立付款流程",
+            "text": "網站把付款要求送給支付服務，等待其處理。"
+          },
+          {
+            "label": "接收 Webhook",
+            "text": "支付平台向設定的後端網址送出事件通知。"
+          },
+          {
+            "label": "驗證來源",
+            "text": "後端檢查簽章、事件 ID 與付款狀態，不能只相信來信內容。"
+          },
+          {
+            "label": "避免重複",
+            "text": "同一事件重送時不重複發票或發出兩張票。"
+          }
+        ],
+        "insight": "Webhook 是事件來找你；CORS 則是瀏覽器讀取跨來源回應時的規則，兩者不同。"
+      },
+      "quiz": {
+        "q": "處理 Webhook 時，重複事件應如何應對？",
+        "options": [
+          "一律再執行一次",
+          "用事件識別與冪等機制去重",
+          "只相信網址很長"
+        ],
+        "correct": 1,
+        "tip": "第三方服務可能重送事件。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "↗",
+            "API 呼叫",
+            "你主動詢問服務"
+          ],
+          [
+            "↘",
+            "Webhook",
+            "事件發生後對方通知"
+          ],
+          [
+            "⚿",
+            "CORS",
+            "瀏覽器跨來源讀取限制"
+          ]
+        ],
+        "note": "接收 Webhook 時要驗證來源，並防止相同事件被重複執行。"
+      },
+      "sources": [
+        [
+          "MDN · CORS",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        ],
+        [
+          "Stripe · Webhooks",
+          "https://docs.stripe.com/webhooks"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "name": "Client",
+      "desc": "發出請求的裝置或程式",
+      "zh": "客戶端",
+      "lesson": "01",
+      "use": "手機上的網頁發出查詢請求",
+      "mini": [
+        "瀏覽器",
+        "Request",
+        "伺服器"
+      ]
+    },
+    {
+      "name": "Server",
+      "desc": "接收並回應請求的服務",
+      "zh": "伺服器",
+      "lesson": "03",
+      "use": "網站服務回傳場次查詢結果",
+      "mini": [
+        "Client",
+        "請求",
+        "Server"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "desc": "使用者操作的介面",
+      "zh": "前端",
+      "lesson": "02",
+      "use": "使用者看到的表單和按鈕",
+      "mini": [
+        "HTML／CSS／JS",
+        "介面",
+        "使用者"
+      ]
+    },
+    {
+      "name": "Backend",
+      "desc": "伺服端執行的處理邏輯",
+      "zh": "後端",
+      "lesson": "02",
+      "use": "後端重新檢查活動報名名額",
+      "mini": [
+        "前端",
+        "API",
+        "後端"
+      ]
+    },
+    {
+      "name": "Database",
+      "desc": "儲存與管理資料的系統",
+      "zh": "資料庫",
+      "lesson": "01",
+      "use": "保存場次、報名或文章資料",
+      "mini": [
+        "應用程式",
+        "查詢",
+        "資料庫"
+      ]
+    },
+    {
+      "name": "IP",
+      "desc": "網路通訊使用的位址",
+      "zh": "IP 位址",
+      "lesson": "04",
+      "use": "網站伺服器使用的網路地址"
+    },
+    {
+      "name": "Domain",
+      "desc": "容易辨識的網域名稱",
+      "zh": "網域",
+      "lesson": "04",
+      "use": "example.org 這類網站名稱"
+    },
+    {
+      "name": "DNS",
+      "desc": "將網域名稱解析成網路資訊",
+      "zh": "網域名稱系統",
+      "lesson": "04",
+      "use": "將 example.org 解析成連線所需位址",
+      "mini": [
+        "網域",
+        "DNS 查詢",
+        "IP 位址"
+      ]
+    },
+    {
+      "name": "Port",
+      "desc": "在指定 IP 與 TCP／UDP 協定下辨識服務的通訊端點編號",
+      "zh": "連接埠",
+      "lesson": "05",
+      "use": "localhost:8000 的 8000",
+      "mini": [
+        "設備 IP",
+        "Port 8000",
+        "指定服務"
+      ]
+    },
+    {
+      "name": "localhost",
+      "desc": "指向目前設備自己",
+      "zh": "本機回環名稱",
+      "lesson": "05",
+      "use": "自己電腦的本機測試網址",
+      "mini": [
+        "目前電腦",
+        "127.0.0.1",
+        "本機服務"
+      ]
+    },
+    {
+      "name": "URL",
+      "desc": "描述網路資源位置的地址",
+      "zh": "統一資源定位符",
+      "lesson": "04",
+      "use": "https://example.org/articles?id=5",
+      "mini": [
+        "協定",
+        "網域與 Port",
+        "路徑與參數"
+      ]
+    },
+    {
+      "name": "HTTP/HTTPS",
+      "desc": "網頁通訊協定；HTTPS 使用 TLS",
+      "zh": "網頁傳輸協定",
+      "lesson": "06",
+      "use": "登入表單透過 HTTPS 傳送",
+      "mini": [
+        "瀏覽器",
+        "HTTPS／TLS",
+        "服務端"
+      ]
+    },
+    {
+      "name": "API",
+      "desc": "系統對系統的溝通介面",
+      "zh": "應用程式介面",
+      "lesson": "07",
+      "use": "查詢場次的 /api/showtimes",
+      "mini": [
+        "系統 A",
+        "API 請求",
+        "系統 B"
+      ]
+    },
+    {
+      "name": "Endpoint",
+      "desc": "供外部呼叫特定 API 操作的地址與介面，常與 HTTP 方法一起使用",
+      "zh": "API 功能端點",
+      "lesson": "07",
+      "use": "/api/bookings",
+      "mini": [
+        "/api/books",
+        "路由處理",
+        "資料回應"
+      ]
+    },
+    {
+      "name": "JSON",
+      "desc": "常用的結構化資料格式",
+      "zh": "資料交換格式",
+      "lesson": "07",
+      "use": "回傳 {\"available\":true}",
+      "mini": [
+        "資料物件",
+        "JSON 格式",
+        "其他系統"
+      ]
+    },
+    {
+      "name": "Webhook",
+      "desc": "事件發生後主動送出的通知",
+      "zh": "事件回呼通知",
+      "lesson": "08",
+      "use": "付款完成時支付平台主動通知",
+      "mini": [
+        "事件發生",
+        "Webhook",
+        "接收端"
+      ]
+    },
+    {
+      "name": "CORS",
+      "desc": "瀏覽器對跨來源資源讀取的限制機制，不能作為身分驗證",
+      "zh": "跨來源資源共用",
+      "lesson": "08",
+      "use": "瀏覽器讀取其他網域 API 的限制",
+      "mini": [
+        "跨來源請求",
+        "瀏覽器檢查",
+        "讀取回應"
+      ]
+    },
+    {
+      "name": "Request",
+      "zh": "請求",
+      "desc": "瀏覽器向服務端提出取得資料或執行動作的要求",
+      "lesson": "01",
+      "use": "使用者輸入關鍵字後送出搜尋"
+    },
+    {
+      "name": "Response",
+      "zh": "回應",
+      "desc": "服務端對請求回傳的結果",
+      "lesson": "01",
+      "use": "回傳場次資訊或錯誤訊息"
+    },
+    {
+      "name": "HTML",
+      "zh": "超文字標記語言",
+      "desc": "描述網頁的內容與語意結構",
+      "lesson": "02",
+      "use": "建立標題、表單和按鈕"
+    },
+    {
+      "name": "CSS",
+      "zh": "樣式表",
+      "desc": "控制網頁版面與視覺樣式",
+      "lesson": "02",
+      "use": "讓手機上表單可讀易操作"
+    },
+    {
+      "name": "JavaScript",
+      "zh": "JavaScript 程式語言",
+      "desc": "為網頁加入互動及資料處理",
+      "lesson": "02",
+      "use": "送出活動報名前檢查欄位"
+    },
+    {
+      "name": "Static Site",
+      "zh": "靜態網站",
+      "desc": "提供預先建立的網頁檔案",
+      "lesson": "02",
+      "use": "公開簡介、文章或作品集"
+    },
+    {
+      "name": "Dynamic Site",
+      "zh": "動態網站",
+      "desc": "依資料或後端運算產生內容",
+      "lesson": "02",
+      "use": "登入後顯示個人訂單"
+    },
+    {
+      "name": "TLS",
+      "zh": "傳輸層安全協定",
+      "desc": "提供連線加密與伺服器身分驗證等保護",
+      "lesson": "06",
+      "use": "HTTPS 使用 TLS 保護資料傳送"
+    },
+    {
+      "name": "Status Code",
+      "zh": "HTTP 狀態碼",
+      "desc": "描述請求處理結果的數字",
+      "lesson": "14",
+      "use": "404 表示找不到資源"
+    },
+    {
+      "name": "GET",
+      "zh": "HTTP GET 方法",
+      "desc": "通常用於讀取資源且不應造成資料狀態改變",
+      "lesson": "07",
+      "use": "GET /api/events"
+    },
+    {
+      "name": "POST",
+      "zh": "HTTP POST 方法",
+      "desc": "將資料交給服務端處理",
+      "lesson": "07",
+      "use": "POST /api/bookings"
+    },
+    {
+      "name": "Query Parameter",
+      "zh": "查詢參數",
+      "desc": "網址問號後附加的鍵值資訊",
+      "lesson": "04",
+      "use": "?page=2 表示第二頁"
+    },
+    {
+      "name": "Cookie",
+      "zh": "Cookie",
+      "desc": "瀏覽器保存並隨條件傳送的網站小資料",
+      "lesson": "06",
+      "use": "保存會話識別資訊"
+    },
+    {
+      "name": "Session",
+      "zh": "會話",
+      "desc": "網站在多次請求之間維持的使用者狀態",
+      "lesson": "06",
+      "use": "登入後保持已驗證狀態"
+    },
+    {
+      "name": "Origin",
+      "zh": "來源",
+      "desc": "瀏覽器安全模型中協定、主機和埠的組合",
+      "lesson": "08",
+      "use": "https://a.example.org 和 https://b.example.org 是不同來源"
+    }
+  ]
+}

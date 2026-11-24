@@ -8,8 +8,9 @@ GitHub Repository
 ├── public/            → 唯一要公開提供的靜態網站內容
 │   ├── index.html
 │   ├── _headers       → 回應安全標頭
-│   └── assets/        → CSS、JavaScript 與教材資料
-└── docs/, scripts/    → 維護文件及測試，不屬於網站資產
+│   ├── assets/        → CSS 與 JavaScript（顯示程式）
+│   └── content/       → 教材資料（manifest.json＋每單元一個 JSON）
+└── docs/, scripts/, templates/ → 維護文件、測試與模板，不屬於網站資產
 
 Git Push → Cloudflare Workers Builds → Wrangler Deploy → *.workers.dev
                                                     |
@@ -25,7 +26,7 @@ Git Push → Cloudflare Workers Builds → Wrangler Deploy → *.workers.dev
 
 1. 訪客瀏覽器請求 HTML、CSS、JavaScript。
 2. Cloudflare 直接傳回靜態資產，不需要執行 Worker 運算邏輯。
-3. 前端 JS 渲染教材、篩選名詞、顯示架構圖與進行測驗。
+3. 前端 JS 讀取 `content/manifest.json` 與各單元 JSON，組合後渲染教材、篩選名詞、顯示架構圖與進行測驗。教材檔使用 `cache: no-cache`，更新後訪客會拿到新版。
 4. 課程完成狀態與收藏存在瀏覽器 `localStorage`；備份可以手動匯出或還原。
 
 ## 為什麼沒有後端
@@ -35,6 +36,6 @@ Git Push → Cloudflare Workers Builds → Wrangler Deploy → *.workers.dev
 
 ## 擴充與安全
 
-現階段為保留單檔離線原型的簡潔度，35 篇課程資料仍在 `public/assets/app.js`。內容變大後可拆成 Markdown/JSON，再用建置工具處理。
+教材資料放在 `public/content/`，與顯示程式分離，新增單元只需新增 JSON 檔（見 [新增或修改教材](ADDING_CONTENT.md)）。`npm test` 會檢查教材格式、課程 ID 是否重複或被改名，以及是否誤放憑證。
 
 只有 `public/` 被發布為靜態網站；不要把私人資料、密鑰或文件放入該目錄。Cloudflare 的 `_headers` 可套用靜態資產回應安全標頭，但不代表已通過全面安全審查。

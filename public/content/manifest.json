@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "version": "V3",
+    "lastUpdated": "2026-11-23",
+    "status": "互動原型：所有章節已擴充"
+  },
+  "review": {
+    "date": "2026-11-24",
+    "scope": {
+      "lessons": 35,
+      "terms": 115,
+      "unitDiagrams": 6,
+      "lessonDiagrams": 35
+    },
+    "note": "scope 是當次查核實際涵蓋的數量（歷史紀錄），新增內容後不要直接改大；重新查核後再更新 date 與 scope。"
+  },
+  "units": [
+    "units/01-web.json",
+    "units/02-deploy.json",
+    "units/03-container.json",
+    "units/04-security.json",
+    "units/05-engineering.json",
+    "units/06-practice.json"
+  ]
+}

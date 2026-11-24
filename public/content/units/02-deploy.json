@@ -1,0 +1,827 @@
+{
+  "schemaVersion": 1,
+  "unit": {
+    "id": "deploy",
+    "number": "02",
+    "title": "部署、Cloudflare 與 API",
+    "desc": "理解本機、公開通道、雲端服務的差異。",
+    "icon": "☁",
+    "termMark": "☁",
+    "coreTerms": [
+      "Deployment",
+      "Hosting",
+      "Tunnel",
+      "Worker",
+      "Serverless",
+      "CDN",
+      "Quota",
+      "Reverse Proxy"
+    ],
+    "diagram": {
+      "title": "本機、Tunnel、雲端部署的差異",
+      "subtitle": "對照服務真正運行在哪裡。",
+      "type": "grid",
+      "nodes": [
+        [
+          "⌘",
+          "Localhost",
+          "服務跑在自己的電腦"
+        ],
+        [
+          "↗",
+          "Tunnel",
+          "外面透過通道連回本機"
+        ],
+        [
+          "☁",
+          "Cloud deployment",
+          "服務運行在雲端平台"
+        ]
+      ],
+      "note": "Tunnel 是把流量轉回本機，不是把程式自動搬上雲端。"
+    }
+  },
+  "lessons": [
+    {
+      "id": "09",
+      "slug": "lesson-09",
+      "title": "Google Sites、Apps Script、Cloudflare 怎麼選",
+      "takeaway": "依功能與資料流選工具，不是平台越多越好。",
+      "analogy": "Sites 像公告欄、Apps Script 像辦公室自動化助手、Worker 像雲端服務台。",
+      "paragraphs": [
+        "Google Sites 適合簡易展示與內容網站；Google Apps Script 適合操作 Google Sheets、寄信、提供簡單 Web App 或 API；Cloudflare Workers 可執行後端程式，靜態資產則可透過 Cloudflare 網路提供。",
+        "它們不是完全相同的產品，能互相搭配。你可保留既有 Google Sheets 與 Apps Script，再新增 Worker 統一前端 API 入口。",
+        "選工具時看誰需要更新資料、是否需要登入與授權、是否必須隱藏金鑰、用量與未來維護能力。"
+      ],
+      "example": "活動介紹頁可使用簡單網站平台；處理 Google 表單結果可使用 Apps Script；較複雜的公開 API 可考慮 Worker。",
+      "caution": "不要因為聽到「專業架構」就立刻把簡單系統拆成多個資料庫與服務；每增加一層就多一個故障點。",
+      "keypoints": [
+        "Sites 主要用於內容展示。",
+        "Apps Script 擅長 Google 生態系統自動化。",
+        "Worker 適合 API 代理與邊緣運算。"
+      ],
+      "exercise": "畫出一個公開活動介紹網站：內容放哪、是否需要後端，以及誰能修改資訊。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "先對照需求，而不是平台名稱",
+          "text": "Google Sites 主打內容展示與協作編輯；Apps Script 擅長連結 Google Workspace 並執行輕量自動化；Cloudflare Workers 適合處理 HTTP 請求與後端程式。三者定位不同，不應拿「都能做出網址」當作選擇的唯一標準。"
+        },
+        {
+          "title": "三種常見情境",
+          "text": "若要做公開的活動介紹頁，簡單內容網站通常最省力；若要依表單回覆自動寄信，Apps Script 可能很合適；若要提供公開 API 並且妥善處理伺服端密鑰，可以評估 Worker。若有登入、複雜關聯資料或高交易量，也應重新評估資料庫及其他後端方案。"
+        },
+        {
+          "title": "跨平台整合的成本",
+          "text": "把不同服務串在一起時，每一個 API 都可能有各自的權限、配額、故障模式與部署步驟。多一層 Proxy 有時能集中控管金鑰與授權，但也增加了維運點。先畫出資料流，確認每個服務的存在理由，再決定是否要增加平台。"
+        },
+        {
+          "title": "判斷表可以很簡單",
+          "text": "對每項功能問四個問題：內容是公開還是私有？資料是否需要持久化？是否需要登入及權限？是否必須連接第三方服務？這四題通常比直接問「哪個平台比較厲害」更能引導正確的架構選擇。"
+        }
+      ],
+      "walkthrough": {
+        "title": "志工招募網站",
+        "context": "小型志工團體想發布活動、收集報名並寄出確認信。",
+        "steps": [
+          {
+            "label": "先分需求",
+            "text": "單純公告資訊可以使用內容網站；互動表單需要儲存與處理。"
+          },
+          {
+            "label": "選擇服務",
+            "text": "既有 Google 工作流程可考慮 Apps Script；自訂 API 可考慮 Worker。"
+          },
+          {
+            "label": "確認資料歸屬",
+            "text": "規劃哪些資料留在表單、試算表或資料庫。"
+          },
+          {
+            "label": "權限與成本",
+            "text": "評估使用者權限、平台額度與未來維護成本。"
+          }
+        ],
+        "insight": "工具沒有絕對最好；應根據「要執行什麼工作」而非熱門程度選擇。"
+      },
+      "quiz": {
+        "q": "只是公開活動介紹頁，應優先考慮什麼？",
+        "options": [
+          "最複雜的微服務",
+          "符合需求的簡單內容平台",
+          "一定要三個資料庫"
+        ],
+        "correct": 1,
+        "tip": "先選最簡單能維護的方案。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "▣",
+            "內容展示",
+            "現成建站工具"
+          ],
+          [
+            "▤",
+            "Google 整合",
+            "Apps Script"
+          ],
+          [
+            "☁",
+            "API 與後端",
+            "Cloudflare Workers"
+          ]
+        ],
+        "note": "選平台看需求，不應只因為某技術熱門就採用。"
+      },
+      "sources": [
+        [
+          "Google · Create a site",
+          "https://support.google.com/sites/answer/98081"
+        ],
+        [
+          "Google · Apps Script Web Apps",
+          "https://developers.google.com/apps-script/guides/web"
+        ],
+        [
+          "Cloudflare · Workers",
+          "https://developers.cloudflare.com/workers/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "10",
+      "slug": "lesson-10",
+      "title": "本機 Python Server 與 Cloudflare Tunnel",
+      "takeaway": "Tunnel 可以暫時公開本機服務，但不是把網站搬到雲端。",
+      "analogy": "Tunnel 像臨時把私人工作室接到公共接待台；工作室本身並沒有搬家。",
+      "paragraphs": [
+        "先在「只放公開測試檔案」的資料夾執行 `python -m http.server 8000 --bind 127.0.0.1`；再開另一個終端機執行 `cloudflared tunnel --url http://localhost:8000`。Quick Tunnel 可提供短期測試網址；拿到網址的人可能存取你公開的服務。",
+        "本機伺服器負責提供網頁；cloudflared 負責維持對外通道。兩個程式只要其中一個停止，外部存取就可能失效。Quick Tunnel 網址也不適合作為正式長期服務網址。",
+        "Cloudflare Tunnel 由本機主動建立連線，通常不必在家用路由器上設定入站 Port Forwarding。"
+      ],
+      "example": "在專門測試資料夾啟動本機文件網站，透過 Quick Tunnel 短暫讓另一台設備測試公開網址。",
+      "caution": "Python http.server 不適合作為正式公開網站。切勿從有私密文件、.env 或金鑰的資料夾啟動並公開檔案服務。",
+      "keypoints": [
+        "Server 與 Tunnel 是兩個不同的執行程序。",
+        "Tunnel 不等於真正部署。",
+        "Quick Tunnel 適合短時間測試。"
+      ],
+      "exercise": "想一想停止本機 Server 和停止 Tunnel，各會對外部使用者造成什麼結果？",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "兩個程式，各做一件事",
+          "text": "本機 Web Server 負責把網站回給請求者；cloudflared 則建立一條由本機主動連往 Cloudflare 的通道，將公開網址的請求轉送回本機。Quick Tunnel 通常可供短期測試，但本機主機仍須持續運作，這和把應用部署到雲端是兩件不同的事。"
+        },
+        {
+          "title": "正確理解兩個視窗",
+          "text": "若本機伺服器停止，通道即使還在也沒有原本的服務可回應；若 cloudflared 停止，localhost 仍可能正常，但公開網址會失效。兩個視窗中任何一個關閉，都要確認是哪個程序中斷，再重新啟動需要的部分。"
+        },
+        {
+          "title": "為什麼不必在路由器上開 Port？",
+          "text": "Cloudflare Tunnel 由本機主動建立連線，因此常不需要設定路由器的入站 Port Forwarding。不過「沒有打開家用路由器 Port」不等於公開服務已受到驗證與授權保護。Quick Tunnel 預設是測試用途，拿到網址的人可能就能存取該服務。"
+        },
+        {
+          "title": "測試時的防護邊界",
+          "text": "只公開專用測試資料夾與非敏感內容，不在個人主目錄啟動檔案分享。測試結束就停止 Tunnel；若需要穩定網址、登入驗證和長期使用，應另行規劃正式部署或受管理的 Tunnel 設定。"
+        }
+      ],
+      "walkthrough": {
+        "title": "設計稿臨時展示",
+        "context": "設計師需要讓異地同事臨時打開自己電腦上的網頁預覽。",
+        "steps": [
+          {
+            "label": "只放公開測試檔",
+            "text": "在專用資料夾準備沒有秘密或個資的預覽頁。"
+          },
+          {
+            "label": "啟動本機服務",
+            "text": "從專用資料夾執行 `python -m http.server 8000 --bind 127.0.0.1`，限制伺服器只監聽本機回環位址。"
+          },
+          {
+            "label": "建立短期 Tunnel",
+            "text": "由本機程式連向通道服務，取得暫時可分享的 HTTPS 網址。"
+          },
+          {
+            "label": "完成後關閉",
+            "text": "展示結束就停止 Tunnel，不把快速通道當正式網站。"
+          }
+        ],
+        "insight": "Tunnel 是把請求帶回本機，不是把網站檔案搬到雲端。"
+      },
+      "quiz": {
+        "q": "關閉 Quick Tunnel 後，本機 localhost 通常會怎樣？",
+        "options": [
+          "也一定關掉",
+          "只要本機伺服器仍在就可用",
+          "自動部署到雲端"
+        ],
+        "correct": 1,
+        "tip": "本機服務和通道是兩個程序。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "◎",
+            "外部裝置",
+            "開啟公開網址"
+          ],
+          [
+            "☁",
+            "Cloudflare",
+            "接收請求"
+          ],
+          [
+            "↔",
+            "cloudflared",
+            "連回本機"
+          ],
+          [
+            "⌘",
+            "localhost",
+            "本機服務回應"
+          ]
+        ],
+        "note": "關掉 Tunnel 後公開通道中斷，但本機服務可能仍在運行。"
+      },
+      "sources": [
+        [
+          "Cloudflare · Quick Tunnels",
+          "https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/"
+        ],
+        [
+          "Python · http.server",
+          "https://docs.python.org/3/library/http.server.html"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24",
+        "note": "修正 Python 測試伺服器範例，顯式限制綁定 127.0.0.1；區分本機可用與 Tunnel 公開風險。"
+      }
+    },
+    {
+      "id": "11",
+      "slug": "lesson-11",
+      "title": "Cloudflare Workers、靜態資產與部署",
+      "takeaway": "部署後的網站不需要你自己的電腦一直開著。",
+      "analogy": "靜態託管像公開展覽牆；Worker 像會處理請求、按規則提供資料的服務台。",
+      "paragraphs": [
+        "靜態網頁通常包含 index.html、CSS、JavaScript 及圖片；適合以靜態資產方式部署。需要在伺服端處理 API 的功能，可用 Cloudflare Worker。",
+        "Worker 常見的入口函式是 fetch(request, env)。request 代表收到的請求，env 提供設定與綁定；它可以回傳網頁、JSON 或轉送請求到其他 API。",
+        "部署時應分清楚「只是上傳前端檔案」與「部署可執行的後端程式」，以及哪些設定只存在雲端而不是本機。"
+      ],
+      "example": "公開的課程介紹可用靜態頁面；會員進度查詢則由後端 API 確認身分並讀取儲存資料。",
+      "caution": "使用 Workers Free 的免費配額時，也要關注其他服務的額度。配額與產品政策會改，正式上線前再查官方說明。",
+      "keypoints": [
+        "靜態檔案是前端資產，Worker 可以承擔後端功能。",
+        "Serverless 依然會有執行與資源限制。",
+        "網站可存取不代表所有 API 已配置成功。"
+      ],
+      "exercise": "列出你專案裡應在前端執行的 2 項工作，和應在 Worker 執行的 2 項工作。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "靜態資產與 Worker 邏輯",
+          "text": "靜態資產是已經建好的 HTML、CSS、JS、圖檔等，通常可由全球內容傳遞網路提供。Worker 則可以執行程式碼來判斷路由、檢查輸入、取得 Secrets、呼叫其他服務並回傳 JSON。兩者可以組合，但不代表每一個小網站都必須寫 Worker。"
+        },
+        {
+          "title": "程式在哪裡接到請求？",
+          "text": "在 Workers 常見的模組式程式碼裡，`fetch(request, env, ctx)` 是處理 HTTP 請求的入口。request 包含網址、方法與標頭；env 是環境設定與綁定；程式需回傳 Response。若使用資料庫或外部 API，也要處理失敗、逾時與錯誤狀態。"
+        },
+        {
+          "title": "部署前後可能不同",
+          "text": "本機開發環境與正式網域在設定、Secrets、資料庫及快取上可能不同。因此要分別測試，而不是只依賴 `npm run dev` 的結果。對外服務最好保留上一次已知可用的版本，必要時進行回復；但程式回版不會自動回復已更動的正式資料。"
+        },
+        {
+          "title": "費用不是只有 Worker",
+          "text": "網站可能另外使用第三方 API、資料庫、儲存空間與圖像服務。每個服務都有自己的費率和限額。正式部署前應檢查最新官方配額、預期請求量，以及費用異常時的限制與通知機制。"
+        }
+      ],
+      "walkthrough": {
+        "title": "博物館常見問答網站",
+        "context": "博物館的常見問題頁面平常不需資料庫，但想增加一個簡單的查詢 API。",
+        "steps": [
+          {
+            "label": "靜態資產",
+            "text": "HTML、CSS、圖片可由雲端靜態託管直接提供。"
+          },
+          {
+            "label": "加入後端功能",
+            "text": "使用 Worker 接受 /api/questions 查詢。"
+          },
+          {
+            "label": "處理設定",
+            "text": "把非敏感環境設定與敏感 Secrets 分開管理。"
+          },
+          {
+            "label": "部署驗證",
+            "text": "檢查靜態頁面、API 路徑和錯誤回應是否都正常。"
+          }
+        ],
+        "insight": "靜態資產與後端函式能在同一服務架構合作，但兩者的執行方式不同。"
+      },
+      "quiz": {
+        "q": "Worker 的 env 常用於取得什麼？",
+        "options": [
+          "環境設定與綁定",
+          "螢幕解析度",
+          "DNS 根伺服器密碼"
+        ],
+        "correct": 0,
+        "tip": "不同平台的具體介面仍以文件為準。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "▤",
+            "程式與靜態資產",
+            "準備部署內容"
+          ],
+          [
+            "☁",
+            "Workers",
+            "提供邊緣執行環境"
+          ],
+          [
+            "◎",
+            "使用者",
+            "取得網站或 API 回應"
+          ]
+        ],
+        "note": "部署靜態網站和執行 Worker 後端是不同的用途。"
+      },
+      "sources": [
+        [
+          "Cloudflare · Static Assets",
+          "https://developers.cloudflare.com/workers/static-assets/"
+        ],
+        [
+          "Cloudflare · Workers limits",
+          "https://developers.cloudflare.com/workers/platform/limits/"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "12",
+      "slug": "lesson-12",
+      "title": "一個線上預約網站的完整資料流",
+      "takeaway": "網站的每個模組各自負責一件事。",
+      "analogy": "前台接受預約，服務台核對名額，資料庫登記席位，通知服務寄出確認信。",
+      "paragraphs": [
+        "線上預約網站通常包含前端、後端、資料庫與通知服務。前端呈現可預約時段，後端檢查名額與使用者權限，資料庫保存確認的預約。",
+        "只讀取可用時段與正式建立預約不同。前者以取得資料為主；後者會改變業務狀態，需處理同時操作、重複提交與資料一致性。",
+        "寄送確認信或呼叫外部支付服務只是其中一段資料流。後端應定義什麼時候預約才算成功，並妥善處理通知失敗或付款事件重送。"
+      ],
+      "example": "線上瑜伽課程預約：使用者查可用時段、預約席位，後端檢查名額、儲存結果，再發送確認通知。",
+      "caution": "即使網址不容易猜，也不代表 API 有權限保護；正式寫入應有伺服端授權、資料驗證與交易控制。",
+      "keypoints": [
+        "讀取流程與寫入流程需要不同的可靠性設計。",
+        "後端必須確認權限與資料一致性。",
+        "跨服務整合需要處理失敗、重試與重複事件。"
+      ],
+      "exercise": "畫出「查詢可預約時段」和「確認預約」兩條流程，指出哪些步驟會修改資料。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "一個線上預約系統的四層分工",
+          "text": "使用者在瀏覽器選擇課程與時間；前端將需求傳給後端；後端檢查使用者身分、時段是否仍可預約，再將預約寫入資料庫；如果需要寄確認信，後端再呼叫郵件服務。畫出這條資料流，比先挑 React 或資料庫產品更有助於避免設計缺口。"
+        },
+        {
+          "title": "讀取流程與寫入流程不同",
+          "text": "「查看可預約時段」通常只是讀取；「確認預約」則會改變資料狀態。寫入流程必須特別處理兩人搶同一時段、按鈕連點、付款成功但通知失敗等情況。不能只靠前端顯示「已被預約」就認為資料庫不會被重複占用。"
+        },
+        {
+          "title": "第三方服務應該放在哪層？",
+          "text": "通知信、地圖或支付系統可以透過 API 整合。若需使用私密憑證，通常應由後端呼叫；前端只需取得對使用者有用的結果。對於有風險的付款或帳戶變更，後端還應驗證 Webhook 簽章與交易狀態，而不是只相信瀏覽器送來的「付款成功」。"
+        },
+        {
+          "title": "故障時不必全部停擺",
+          "text": "假設確認信服務暫時故障，但預約資料已安全寫入：系統可以保留預約並顯示「預約成功、通知稍後寄出」，由背景工作重試寄信。重要的是先明確哪個步驟決定業務是否成功，再設計其他步驟的降級與補救。"
+        }
+      ],
+      "walkthrough": {
+        "title": "運動場地預約系統",
+        "context": "使用者點選明天晚上七點的羽球場地，系統要確保不被重複訂位。",
+        "steps": [
+          {
+            "label": "前端選時間",
+            "text": "介面顯示已開放的場地與可選時段。"
+          },
+          {
+            "label": "後端再檢查",
+            "text": "提交時重新驗證場地、時間與會員權限。"
+          },
+          {
+            "label": "資料庫寫入",
+            "text": "在可保證一致性的交易機制中建立預約，避免競爭衝突。"
+          },
+          {
+            "label": "結果顯示",
+            "text": "成功才顯示預約確認碼；失敗須給使用者可理解的原因。"
+          }
+        ],
+        "insight": "畫出資料流可看見哪一步負責檢查、寫入與防止同時預約。"
+      },
+      "quiz": {
+        "q": "預約時，為什麼不能只依賴前端顯示的剩餘席位？",
+        "options": [
+          "須由可信後端配合資料庫約束或並發控制確認名額",
+          "為了改版好看",
+          "因為 CSS 不能計算"
+        ],
+        "correct": 0,
+        "tip": "前端剩餘名額可能過時；正確性還需要後端及資料庫的並發控制。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "◎",
+            "預約表單",
+            "送出日期"
+          ],
+          [
+            "⚿",
+            "後端驗證",
+            "檢查權限與名額"
+          ],
+          [
+            "▤",
+            "資料庫",
+            "建立預約"
+          ],
+          [
+            "↩",
+            "結果",
+            "確認成功或失敗"
+          ]
+        ],
+        "note": "避免多人同時取得同一席位，應由可信後端維護一致性。"
+      },
+      "sources": [
+        [
+          "Google · Apps Script Web Apps",
+          "https://developers.google.com/apps-script/guides/web"
+        ],
+        [
+          "PostgreSQL · Transaction Isolation",
+          "https://www.postgresql.org/docs/current/transaction-iso.html"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "id": "13",
+      "slug": "lesson-13",
+      "title": "Secrets、配額與錯誤排查",
+      "takeaway": "隱藏金鑰是起點；安全仍依賴授權與用量控制。",
+      "analogy": "Secret 像受控的鑰匙櫃，配額像每個時段的使用上限；兩者都需要管理規則。",
+      "paragraphs": [
+        "第三方 API Key 應保存在後端安全設定（例如 Cloudflare Secrets），而不是打包進公開前端。前端使用遮蔽的密碼輸入欄，也不表示使用者輸入的 Key 不會被程式讀到。",
+        "額度有不同層次：Cloudflare Workers 的請求額度、Apps Script 配額和 Gemini API 的額度／費用。這些限制互不等同，任一層都可能造成服務受阻。",
+        "設定 DAILY_CAP=30 只是提供數字；真正限制必須有可靠的後端計數、辨識與拒絕機制。Workers 免費 CPU 時間也不等於呼叫 Gemini 的全部等待時間。"
+      ],
+      "example": "文章摘要網站能展示文章但摘要失敗：先看 `/api/summary` 的狀態碼，再檢查 Key、模型、額度和 Logs。",
+      "caution": "在 F12 搜尋不到 AIza 只能作為初步檢查；還需檢查 Network、回應、Logs 與後端授權。",
+      "keypoints": [
+        "Secrets 存敏感值；一般變數存非機密設定。",
+        "每日數字不等於真正的速率限制。",
+        "跨平台整合需要逐層排查。"
+      ],
+      "exercise": "說明「F12 找不到金鑰」為什麼不足以宣告網站安全。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "Secret 與一般變數的分工",
+          "text": "APP_NAME、公開模型名稱等非敏感設定可以放一般環境變數；API Key、資料庫密碼或 Token 應放平台提供的 Secrets 管理機制。Secrets 可避免把值直接寫進原始碼，但擁有相關執行權限的程式仍可能讀到它，所以權限與 Logs 同樣重要。"
+        },
+        {
+          "title": "配額不只有「每天幾次」",
+          "text": "常見限制包含每分鐘請求量、每日請求數、CPU 時間、外部服務 Token 用量與計費預算。若只寫 `DAILY_CAP=30` 卻沒有可靠的計數與拒絕邏輯，實際上不會自動封鎖第 31 次請求。多個 Worker 實例也不能只靠單一程序記憶體計數。 依 2026-11-24 查閱的 Cloudflare 官方文件，Workers Free 為每日 100,000 次請求、每次 HTTP 請求 10 毫秒 CPU 時間；等待外部網路 `fetch()` 的時間不算 CPU 時間。這是隨時可能變更的服務政策，不等於第三方 API 也免費。"
+        },
+        {
+          "title": "用失敗點排查 API",
+          "text": "假設文字摘要網站能顯示文章，卻無法產生摘要：先確認前端是否真的呼叫了 `/api/summary`；查看狀態碼；再查 Worker 的 Logs、Secret 是否存在、第三方 API 的模型名稱和配額。依序縮小範圍，比反覆換 Key 有效率。"
+        },
+        {
+          "title": "金鑰如果洩漏怎麼辦？",
+          "text": "不要只把它從程式碼刪掉。應先在服務商後台撤銷或輪替憑證，接著檢查 Git 歷史、部署紀錄與使用紀錄，再修正防止重複暴露的流程。公開前端及公開 Repo 都不適合保存私密服務金鑰。"
+        }
+      ],
+      "walkthrough": {
+        "title": "講座問答 AI",
+        "context": "一個講座網站提供 AI 問答，但不希望開放無限次請求。",
+        "steps": [
+          {
+            "label": "前端提問",
+            "text": "使用者輸入問題，由網站呼叫自己的後端。"
+          },
+          {
+            "label": "後端保管 Key",
+            "text": "Worker 讀取 Secret 後代為呼叫外部 AI API。"
+          },
+          {
+            "label": "核對額度",
+            "text": "在可靠的共用儲存中計數，對未登入使用者也設必要防濫用措施。"
+          },
+          {
+            "label": "錯誤分流",
+            "text": "429、驗證失敗與模型錯誤顯示不同訊息，並記錄可查的日誌。"
+          }
+        ],
+        "insight": "設定 DAILY_CAP 字樣本身不會自動限制用量；要有實際計數與拒絕邏輯。"
+      },
+      "quiz": {
+        "q": "只設定 DAILY_CAP=30 會自動達到配額限制嗎？",
+        "options": [
+          "會",
+          "不會，還需可靠計數與拒絕",
+          "只對免費帳號會"
+        ],
+        "correct": 1,
+        "tip": "設定值本身不會實作配額控制。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "▣",
+            "Secrets",
+            "保存金鑰"
+          ],
+          [
+            "⌘",
+            "Worker",
+            "使用憑證呼叫 API"
+          ],
+          [
+            "◴",
+            "Quota",
+            "限制可使用資源"
+          ]
+        ],
+        "note": "單純寫一個 DAILY_CAP 設定值，不等於真的做了可靠的配額控管。"
+      },
+      "sources": [
+        [
+          "Cloudflare · Secrets",
+          "https://developers.cloudflare.com/workers/configuration/secrets/"
+        ],
+        [
+          "Cloudflare · Workers limits",
+          "https://developers.cloudflare.com/workers/platform/limits/"
+        ],
+        [
+          "Google · Apps Script quotas",
+          "https://developers.google.com/apps-script/guides/services/quotas"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24",
+        "note": "核對並加註 2026-11-24 的 Workers Free 額度及 CPU 計時方式；不將變數 DAILY_CAP 誤當成有效配額控管。"
+      }
+    },
+    {
+      "id": "14",
+      "slug": "lesson-14",
+      "title": "狀態碼與分層 Debugging",
+      "takeaway": "錯誤應沿請求路徑逐步定位，不要盲目重改程式。",
+      "analogy": "排查網路故障就像追查包裹，先確認它停在哪個轉運站。",
+      "paragraphs": [
+        "常見 HTTP 狀態碼：200 成功；400 請求資料不符；401 身分驗證需求；403 存取被拒；404 不存在；429 請求過於頻繁；500 伺服器錯誤；502 代理取得的上游回應無效。",
+        "先問本機服務能否開，再問 Tunnel／公開網址是否正常，再檢查 Worker API 是否回傳資料，最後檢查 Apps Script、Sheets 和 Gemini。",
+        "瀏覽器的 Console 適合前端錯誤；Network 用來看請求和回應；Worker Logs／上游服務記錄用來追查後端錯誤。"
+      ],
+      "example": "書目列表能載入但搜尋失敗：先查看搜尋請求的狀態碼和回應，再從後端 Logs 找出是否是查詢錯誤。",
+      "caution": "給 AI 除錯資料前，要移除 API Key、個資、Cookie 和 Access Token。",
+      "keypoints": [
+        "先重現問題，再紀錄預期與實際結果。",
+        "觀察 Network 狀態碼而不是猜測。",
+        "一次只調整相關範圍，修好後跑回歸測試。"
+      ],
+      "exercise": "寫一則好的錯誤回報：重現步驟、預期結果、實際結果、狀態碼、受影響功能。",
+      "level": "入門",
+      "minutes": 11,
+      "extra": [
+        {
+          "title": "先問「哪一層正常」",
+          "text": "例如線上書目網站首頁可以打開，搜尋卻出現錯誤。既然首頁正常，便不必一開始就懷疑整個網域 DNS 壞掉；應先看搜尋 API 的 Request 與 Response，再往後端 Logs 和資料庫查詢前進。一次排查一層，可以減少不必要的改動。"
+        },
+        {
+          "title": "幾個常見狀態碼",
+          "text": "200 常見於成功，400 表示請求不符合條件，401 常與身分驗證有關，403 表示拒絕存取，404 找不到資源，429 代表請求受到頻率限制，500 是伺服端處理失敗，502 表示閘道或代理的上游回應有問題。真實原因仍要看服務紀錄。"
+        },
+        {
+          "title": "錯誤回報如何寫才有用",
+          "text": "至少包含：在哪個環境發生、如何重現、預期畫面、實際畫面、錯誤時間、狀態碼與相關但已遮蔽敏感資料的 Logs。不要只說「按鈕壞了」，因為一樣的症狀可能來自網路、前端或後端完全不同的故障。"
+        },
+        {
+          "title": "修復後要做回歸測試",
+          "text": "如果只改 API 路由，應確認新路由恢復正常，同時檢查原本登入、資料列表和錯誤提示沒有受影響。比起一次重寫整個前後端，範圍清楚的小修正更容易驗證，也更容易使用 Git 回退。"
+        }
+      ],
+      "walkthrough": {
+        "title": "閱讀網站搜尋失效",
+        "context": "閱讀網站首頁正常，但按搜尋時一直看到「查詢失敗」。",
+        "steps": [
+          {
+            "label": "打開 Network",
+            "text": "確認請求是否真的送到 /api/search。"
+          },
+          {
+            "label": "看狀態碼",
+            "text": "404 可能是網址或路由錯誤，500 則偏向伺服端處理失敗。"
+          },
+          {
+            "label": "看回應內容",
+            "text": "在不洩漏敏感資訊的前提下記錄錯誤 ID 與原因。"
+          },
+          {
+            "label": "逐層定位",
+            "text": "若 API 正常但顯示空白，再檢查前端資料解析和畫面渲染。"
+          }
+        ],
+        "insight": "先蒐集證據再修改程式，通常比一口氣重寫前端有效。"
+      },
+      "quiz": {
+        "q": "首頁正常但搜尋回 500，應先查哪一層？",
+        "options": [
+          "搜尋 API 與後端紀錄",
+          "重新購買網域",
+          "刪除整個網站"
+        ],
+        "correct": 0,
+        "tip": "先用 Network 確認出錯端點。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "◎",
+            "重現問題",
+            "觀察現象"
+          ],
+          [
+            "⌕",
+            "Network / Logs",
+            "找出失敗位置"
+          ],
+          [
+            "⚙",
+            "修正根因",
+            "最小範圍改動"
+          ],
+          [
+            "✓",
+            "回歸測試",
+            "確認未破壞舊功能"
+          ]
+        ],
+        "note": "不要只看畫面錯誤訊息，也要留意 API 回應和伺服端紀錄。"
+      },
+      "sources": [
+        [
+          "MDN · HTTP status codes",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        ],
+        [
+          "Chrome DevTools · Network",
+          "https://developer.chrome.com/docs/devtools/network/overview"
+        ]
+      ],
+      "review": {
+        "date": "2026-11-24"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "name": "Hosting",
+      "desc": "提供網站運作環境",
+      "zh": "主機託管",
+      "lesson": "03",
+      "use": "讓作品網站在雲端長期提供",
+      "mini": [
+        "程式內容",
+        "託管環境",
+        "對外服務"
+      ]
+    },
+    {
+      "name": "Deployment",
+      "desc": "發布程式到執行環境",
+      "zh": "部署",
+      "lesson": "03",
+      "use": "將新版本發布到託管環境",
+      "mini": [
+        "原始碼",
+        "建置／部署",
+        "線上服務"
+      ]
+    },
+    {
+      "name": "Serverless",
+      "desc": "平台管理底層運算環境",
+      "zh": "無伺服器運算",
+      "lesson": "03",
+      "use": "平台代管執行基礎設施"
+    },
+    {
+      "name": "Worker",
+      "desc": "Cloudflare 的伺服端程式執行單位",
+      "zh": "邊緣後端程式",
+      "lesson": "11",
+      "use": "回應 /api/questions",
+      "mini": [
+        "HTTP 請求",
+        "Worker",
+        "回應／API"
+      ]
+    },
+    {
+      "name": "Tunnel",
+      "desc": "將指定服務透過通道提供外部存取",
+      "zh": "對外通道",
+      "lesson": "10",
+      "use": "用臨時網址展示本機網頁",
+      "mini": [
+        "外部裝置",
+        "Cloudflare",
+        "localhost"
+      ]
+    },
+    {
+      "name": "Reverse Proxy",
+      "zh": "反向代理",
+      "desc": "代表後端服務接收外部請求並轉發",
+      "lesson": "12",
+      "use": "API 入口將請求轉給服務",
+      "mini": [
+        "使用者",
+        "反向代理",
+        "後端服務"
+      ]
+    },
+    {
+      "name": "CDN",
+      "zh": "內容傳遞網路",
+      "desc": "從分散節點提供可快取內容",
+      "lesson": "11",
+      "use": "加速常見圖片與靜態資產",
+      "mini": [
+        "原始站",
+        "CDN 節點",
+        "使用者"
+      ]
+    },
+    {
+      "name": "Cache",
+      "zh": "快取",
+      "desc": "暫存可重用的資料以減少重複工作",
+      "lesson": "11",
+      "use": "常用首頁資源被快取"
+    },
+    {
+      "name": "Environment Variable",
+      "zh": "環境變數",
+      "desc": "程式執行時取得的設定值",
+      "lesson": "13",
+      "use": "設定 API_BASE_URL",
+      "mini": [
+        "環境設定",
+        "執行程式",
+        "行為差異"
+      ]
+    },
+    {
+      "name": "Quota",
+      "zh": "配額",
+      "desc": "服務允許使用的量或資源上限",
+      "lesson": "13",
+      "use": "每天允許的 API 請求數"
+    },
+    {
+      "name": "CPU Time",
+      "zh": "CPU 運算時間",
+      "desc": "程式實際使用 CPU 運算的時間；不等於等待網路的總耗時",
+      "lesson": "13",
+      "use": "等待外部 API 不等同持續運算"
+    }
+  ]
+}
