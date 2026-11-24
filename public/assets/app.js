@@ -68,9 +68,9 @@ function lessonSources(c){return (CHAPTER_SOURCES[c.id]||[]).map(x=>`<a href="${
 function paletteCard(t){return `<button class="theme-card ${state.theme===t.id?'selected':''}" data-theme="${t.id}" aria-pressed="${state.theme===t.id}"><span class="theme-mock" style="background:${t.bg};border-color:${t.line}"><span style="background:${t.hero}"></span><i style="background:${t.card}"><b style="background:${t.accent}"></b><em style="background:${t.ink}"></em><em style="background:${t.line}"></em></i></span><span class="theme-card-title">${esc(t.name)} ${state.theme===t.id?'✓':''}</span><span class="theme-card-desc">${esc(t.note)}</span></button>`}
 const THEMES=[
 {id:'ocean',name:'01 霧藍專注',note:'清爽理性・長時間閱讀',bg:'#f2f6fc',card:'#ffffff',ink:'#1d3050',line:'#dce5f2',hero:'#17345d',accent:'#3c6fc4'},
-{id:'sage',name:'02 鼠尾草綠',note:'沉穩森林綠・柔和低明度',bg:'#f2f5f0',card:'#fcfdfb',ink:'#24372e',line:'#d8e2d9',hero:'#284939',accent:'#286046'},
+{id:'sage',name:'02 鼠尾草綠',note:'沉穩森林綠・柔和低明度',bg:'#f2f5f0',card:'#fcfdfb',ink:'#22352c',line:'#d6e0d7',hero:'#244334',accent:'#24593f'},
 {id:'sand',name:'03 暖砂陶土',note:'溫暖紙感・沉浸式閱讀',bg:'#faf6ef',card:'#fffdf9',ink:'#42322a',line:'#eadfd2',hero:'#694b3e',accent:'#b36243'},
-{id:'night',name:'04 夜幕紫灰',note:'霧感紫灰・低彩度舒適閱讀',bg:'#282a36',card:'#343541',ink:'#f0edf3',line:'#4a4a5d',hero:'#4b465b',accent:'#aaa0bb'}];
+{id:'night',name:'04 夜幕紫灰',note:'霧感紫灰・低彩度舒適閱讀',bg:'#282a36',card:'#404252',ink:'#f0edf3',line:'#5a5c6d',hero:'#4a465b',accent:'#b8accb'}];
 function themeGrid(){return `<section class="palette-section"><div class="section-row"><h2>選擇你的閱讀配色</h2><span class="smallstat">點選即可立即切換全站</span></div><div class="theme-grid">${THEMES.map(paletteCard).join('')}</div></section>`}
 function refreshPalette(){const panel=document.getElementById('palette-options');if(panel)panel.innerHTML=THEMES.map(t=>`<button class="palette-item ${state.theme===t.id?'chosen':''}" data-theme="${t.id}"><span class="palette-dots"><i style="background:${t.bg}"></i><i style="background:${t.accent}"></i><i style="background:${t.hero}"></i></span><span><strong>${esc(t.name)}</strong><small>${esc(t.note)}</small></span><span>${state.theme===t.id?'✓':''}</span></button>`).join('')}
 function setTheme(id){if(!THEMES.some(x=>x.id===id))return;state.theme=id;persist();render()}
