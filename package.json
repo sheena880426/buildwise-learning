@@ -1,0 +1,10 @@
+{
+  "name": "buildwise-learning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buildwise static learning library",
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "license": "UNLICENSED"
+}
