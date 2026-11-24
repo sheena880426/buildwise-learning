@@ -2,7 +2,7 @@
 
 以繁體中文製作、適合手機閱讀的互動式自學網站。透過生活比喻、架構圖、實際案例與小測驗，幫助沒有程式背景的學習者理解網站、部署、Docker、資訊安全與 Vibe Coding。
 
-> 專案狀態：已整理成可部署到 **Cloudflare Pages** 的純靜態網站；**尚未在本次提交中確認正式公開網址**。正式上線後可補上 Live Demo 連結。
+> 專案狀態：已整理成可部署到 **Cloudflare Workers Static Assets** 的純靜態網站；**尚未在本次提交中確認正式公開網址**。正式上線後可補上 Live Demo 連結。
 
 ## 功能
 
@@ -21,7 +21,7 @@ Browser (HTML / CSS / JavaScript)
   ├─ 顯示與互動：瀏覽器內執行
   └─ 學習進度與收藏：localStorage
 
-Cloudflare Pages（選用）
+Cloudflare Workers Static Assets（選用）
   └─ 提供靜態檔案與 HTTPS 網站網址
 ```
 
@@ -31,18 +31,16 @@ Cloudflare Pages（選用）
 
 ```text
 .
-├── index.html             # 首頁與應用程式入口
-├── assets/
-│   ├── styles.css         # 排版與配色
-│   └── app.js             # 教材資料、圖解、互動與學習進度
-├── favicon.svg
-├── _headers               # Cloudflare Pages 靜態 HTTP 安全標頭
-├── docs/
-│   ├── ARCHITECTURE.md    # 架構說明及擴充建議
-│   ├── DEPLOYMENT.md      # GitHub → Cloudflare Pages 指南
-│   └── CONTENT_QUALITY.md # 教材查核及維護說明
-├── scripts/
-│   └── check.mjs          # 零依賴的靜態檢查
+├── wrangler.jsonc          # Workers Static Assets 設定
+├── public/                # 靜態網站發布目錄
+│   ├── index.html
+│   ├── assets/
+│   │   ├── styles.css
+│   │   └── app.js
+│   ├── favicon.svg
+│   └── _headers
+├── docs/                  # 維護與部署文件
+├── scripts/               # 基礎靜態檢查
 ├── package.json
 ├── .editorconfig
 └── .gitignore
@@ -53,16 +51,16 @@ Cloudflare Pages（選用）
 下載 Repository 後，於專案根目錄執行：
 
 ```bash
-python -m http.server 8000 --bind 127.0.0.1
+npx wrangler dev
 ```
 
-在瀏覽器打開 `http://localhost:8000`。停止服務可按 `Ctrl+C`。
+在瀏覽器打開 `Wrangler 終端機顯示的本機網址（通常是 http://localhost:8787）`。停止服務可按 `Ctrl+C`。
 
 > 不建議直接用 `file://` 當成正式測試方式：不同瀏覽器對檔案來源的存取與 localStorage 行為可能不同。
 
 ## 檢查程式
 
-使用 Node.js 執行基本靜態檢查，**不需要 npm install**：
+使用 Node.js 執行基礎靜態檢查。部署 Wrangler 需要安裝專案的 npm 依賴，且需要能連線到 Cloudflare。：
 
 ```bash
 npm test
@@ -70,13 +68,12 @@ npm test
 
 這只檢查檔案結構、資料筆數、JavaScript 語法與必要標記，不能取代手機瀏覽器實測、內容查核或資訊安全審查。
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare Workers Static Assets
 
-1. 在 Cloudflare Dashboard 開啟 **Workers & Pages → Create application → Pages**。
-2. 選擇 **Connect to Git**，並連接此 GitHub Repository。
-3. 設定 **Framework preset: None**、**Production branch: main**。
-4. 若畫面要求 Build command，可填 `exit 0`；**Build output directory** 填 `.`（根目錄）。
-5. 部署後，以 Cloudflare 顯示的 `*.pages.dev` 網址進行手機與桌面驗收。
+1. 在 Cloudflare Workers & Pages 選 **Workers → Connect to Git**。
+2. 連接此 Repository，選擇 `main` 作為正式分支。
+3. Build command 留空、Deploy command 填 `npx wrangler deploy`。
+4. Wrangler 使用根目錄 `wrangler.jsonc`，發布 `public/` 裡的檔案。
 
 完整說明見 [部署指南](docs/DEPLOYMENT.md)。
 
