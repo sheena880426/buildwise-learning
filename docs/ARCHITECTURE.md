@@ -1,49 +1,40 @@
-# 技術架構與設計取捨
+# Buildwise 系統架構
 
-## 目前架構
-
-Buildwise 是一個以繁體中文教材為核心的單頁式靜態應用（SPA）。
+## 專案採用 Workers Static Assets
 
 ```text
-             Cloudflare Pages（靜態檔案）
-                        |
-                        v
-                使用者的瀏覽器
-                /      |       \
-          index.html  styles.css  app.js
-                                /       \
-                   課程／名詞／圖解     UI 互動
-                                         |
-                                    localStorage
-                                  （個人學習進度）
+GitHub Repository
+├── wrangler.jsonc    → 指定 assets.directory = "./public"
+├── public/            → 唯一要公開提供的靜態網站內容
+│   ├── index.html
+│   ├── _headers       → 回應安全標頭
+│   └── assets/        → CSS、JavaScript 與教材資料
+└── docs/, scripts/    → 維護文件及測試，不屬於網站資產
+
+Git Push → Cloudflare Workers Builds → Wrangler Deploy → *.workers.dev
+                                                    |
+                                                    v
+                                                 瀏覽器
+                                                    |
+                                                 localStorage
 ```
 
-- `index.html`：HTML 容器與頂部、側邊、底部導覽結構。
-- `assets/styles.css`：響應式排版、色彩主題、圖解、名詞收合效果。
-- `assets/app.js`：35 篇課程、115 個術語、圖解資料、課程導覽、搜尋、小測驗、進度／收藏與手動備份。
-- `_headers`：僅對 Cloudflare Pages 上供應的資產設定 HTTP 回應安全標頭。
+**這個 Worker 目前沒有後端 JavaScript 腳本**：Wrangler 只發布靜態資產，不需要自行撰寫 fetch handler 或 API。
 
-目前所有教材內容嵌在 `app.js`，這是為了保留原型的純靜態、免建置特性。長期而言，它不是最容易協作編輯的內容管理方式。
+## 網站資料流
 
-## 進度儲存
+1. 訪客瀏覽器請求 HTML、CSS、JavaScript。
+2. Cloudflare 直接傳回靜態資產，不需要執行 Worker 運算邏輯。
+3. 前端 JS 渲染教材、篩選名詞、顯示架構圖與進行測驗。
+4. 課程完成狀態與收藏存在瀏覽器 `localStorage`；備份可以手動匯出或還原。
 
-使用者的完成紀錄與收藏寫在本機瀏覽器的 `localStorage`。不同網域（即使是同一個網站）、裝置、瀏覽器或無痕模式之間**不會自動同步**。
+## 為什麼沒有後端
 
-「學習進度」頁提供 JSON 匯出／匯入功能，匯入時會先檢查格式、版本與可用課程 ID，並經使用者確認才覆蓋本機紀錄。
+學習網站目前不需要登入、跨裝置同步或 API，採靜態架構可降低維護成本與攻擊面。
+若未來增加帳號或 AI API，應額外設計存取權限、密鑰保護、請求限制與資料庫，而不是把密鑰直接寫入前端。
 
-## 為什麼不使用資料庫？
+## 擴充與安全
 
-現在沒有跨裝置同步、多人帳號或後端個人化資料的必要，因此不用建立身分驗證、資料庫與 API。這是降低維護與成本的刻意選擇，並非宣稱靜態網站適合所有需求。
+現階段為保留單檔離線原型的簡潔度，35 篇課程資料仍在 `public/assets/app.js`。內容變大後可拆成 Markdown/JSON，再用建置工具處理。
 
-## 教材擴充計畫
-
-若教材超過目前 35 篇、開始多人維護，建議：
-
-1. 把課程與專有名詞抽成獨立 JSON 或 Markdown。
-2. 增加 schema 檢查（ID 不重複、關聯課程存在、參考來源格式正確）。
-3. 以生成式靜態網站工具自動製作分類與搜尋索引，保留 Cloudflare Pages 託管。
-4. 如需雲端進度，再另外設計登入、資料存取權限與資料庫，不先行引入。
-
-## 安全邊界
-
-靜態網站上的 JavaScript 與教材對訪客公開可見，**不可放私密 API Key、帳號密碼或個資**。CSP、基本安全標頭有助於降低部分風險，但不能替代依賴檢查、使用者資料保護或應用程式安全測試。
+只有 `public/` 被發布為靜態網站；不要把私人資料、密鑰或文件放入該目錄。Cloudflare 的 `_headers` 可套用靜態資產回應安全標頭，但不代表已通過全面安全審查。
