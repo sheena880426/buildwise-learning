@@ -21,7 +21,7 @@ Browser (HTML / CSS / JavaScript)
   ├─ 顯示與互動：瀏覽器內執行
   └─ 學習進度與收藏：localStorage
 
-Cloudflare Workers Static Assets（選用）
+Cloudflare Workers Static Assets（部署平台）
   └─ 提供靜態檔案與 HTTPS 網站網址
 ```
 
@@ -54,13 +54,13 @@ Cloudflare Workers Static Assets（選用）
 npx wrangler dev
 ```
 
-在瀏覽器打開 `Wrangler 終端機顯示的本機網址（通常是 http://localhost:8787）`。停止服務可按 `Ctrl+C`。
+在瀏覽器打開 Wrangler 終端機顯示的本機網址（通常是 `http://localhost:8787`）。停止服務可按 `Ctrl+C`。
 
 > 不建議直接用 `file://` 當成正式測試方式：不同瀏覽器對檔案來源的存取與 localStorage 行為可能不同。
 
 ## 檢查程式
 
-使用 Node.js 執行基礎靜態檢查。部署 Wrangler 需要安裝專案的 npm 依賴，且需要能連線到 Cloudflare。：
+使用 Node.js 執行基礎靜態檢查。部署 Wrangler 需要安裝專案的 npm 依賴，且需要能連線到 Cloudflare。
 
 ```bash
 npm test
@@ -82,7 +82,7 @@ npm test
 - 請勿將 API Key、密碼、私人資料、`.env` 或其他敏感檔案提交至 Git。
 - 網站教材公開可讀；**不包含登入和存取權限控制**。
 - 完成狀態與收藏留在使用者自己的瀏覽器，無雲端同步。
-- `_headers` 提供部分瀏覽器安全標頭，但**不代表已完成安全稽核**。
+- `public/_headers` 提供部分瀏覽器安全標頭，但**不代表已完成安全稽核**。
 
 ## 教材品質與限制
 
@@ -90,7 +90,7 @@ npm test
 
 ## 開發與後續擴充
 
-目前優先維持輕量靜態架構。當教材持續增加，可考慮將 `assets/app.js` 內的課程與名詞資料移至獨立的 Markdown 或 JSON 檔案，再進一步導入內容建置工具，而不必提前新增資料庫或登入服務。
+目前優先維持輕量靜態架構。當教材持續增加，可考慮將 `public/assets/app.js` 內的課程與名詞資料移至獨立的 Markdown 或 JSON 檔案，再進一步導入內容建置工具，而不必提前新增資料庫或登入服務。
 
 ---
 
