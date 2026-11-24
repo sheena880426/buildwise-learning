@@ -1,52 +1,67 @@
-# Cloudflare Pages + GitHub 部署指南
+# Workers Static Assets + GitHub 部署指南（Buildwise）
 
-此 Repository 已包含可直接部署的靜態資產；**不需要 npm install、框架建置或後端 Worker**。
+此 Repository 使用 **Cloudflare Workers Static Assets**，不是 Legacy Pages。沒有後端程式、登入或資料庫；網站內容皆存放在 `public/`。
 
-## 首次連接
+## 目前結構
 
-1. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
-2. 開啟 **Workers & Pages → Create application → Pages**（介面名稱可能隨產品更新）。
-3. 選擇 **Connect to Git**，授權 Cloudflare 存取此 Repository。
-4. 選擇 GitHub Repository：`sheena880426/buildwise-learning`。
-5. 設定：
-   - **Production branch**：`main`
-   - **Framework preset**：`None`
-   - **Build command**：若非必填就留空；如 UI 要求，可使用 `exit 0`
-   - **Build output directory**：`.`（Repository 根目錄）
-6. 按照 Cloudflare 畫面完成 Deploy。
+```text
+wrangler.jsonc           # Worker 名稱、靜態資產目錄
+package.json             # npm test / Wrangler 本地依賴
+public/
+  index.html
+  favicon.svg
+  _headers               # Cloudflare 靜態安全回應標頭
+  assets/
+    styles.css
+    app.js
+docs/                    # 開發文件，不會當成公開網站資產
+scripts/                 # 本機與 GitHub Actions 基礎檢查
+```
 
-> Repository 目前是 **Private**。Cloudflare Git 整合需要授權對它的讀取權限；Repository 不必為了部署變成公開。
+## GitHub 連接 Cloudflare
 
-## 更新流程
+1. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/)，進入 **Workers & Pages → Create application → Import a repository**（或 Workers → Connect to Git）。
+2. 選擇 GitHub Repository：`sheena880426/buildwise-learning`。本 Repository 為 Private，授權 GitHub 整合即可，不必改為 Public。
+3. 設定：
+   - **Project name**：`buildwise-learning`
+   - **Production branch**：`main`（若介面有此欄）
+   - **Root directory**：Repository 根目錄（`/`，通常留預設）
+   - **Build command (Optional)**：留空
+   - **Deploy command**：`npx wrangler deploy`
+   - **Preview command**：`npx wrangler preview`
+   - **Enable Preview builds**：建議開啟
+   - **Protect with Cloudflare Access**：若要公開作為作品集，維持關閉
+4. 按 **Deploy**。Cloudflare 依根目錄的 `wrangler.jsonc` 自動部署 `public/` 內的靜態檔案。
 
-修改檔案 → Commit → Push 到 `main` → Cloudflare Pages 觸發部署。
+> 不要填 `npm run build`、`dist` 或 `public` 當作 Cloudflare 的 Build command。Wrangler 已經從設定檔讀取 assets.directory。
+>
+> 無需新增 Worker 的 `main` 程式入口，因為這個專案只部署靜態網站。
 
-建議：先在 feature branch 修改，再開 Pull Request；合併前使用 Pages 的預覽部署確認是否正常。
+## 上線後確認
 
-## 上線後檢查
+- [ ] Cloudflare Builds / Deployments 顯示 success。
+- [ ] 打開 Cloudflare 提供的 `*.workers.dev` 網址，首頁顯示且 CSS 正常。
+- [ ] 點桌面或手機左上角 Logo 返回首頁。
+- [ ] 35 課與流程圖正常打開，手機無橫向溢出。
+- [ ] 115 名詞可按單元篩選並預設收合。
+- [ ] 完成一課並刷新網頁，學習進度仍保留在同一瀏覽器。
+- [ ] 「學習進度」可下載 JSON 備份，並成功匯入。
+- [ ] 網路回應包含必要安全標頭（`public/_headers`）。
+- [ ] 透過私人瀏覽模式確認網站不需登入即可公開瀏覽（若希望公開）。
 
-- [ ] 首頁正常載入且 CSS/JavaScript 沒有 404
-- [ ] Logo 在桌面、手機上都能回首頁
-- [ ] 35 篇課程可開啟；流程圖不溢出手機螢幕
-- [ ] 115 個名詞預設收合；可按單元篩選
-- [ ] 完成課程、重新整理頁面後進度仍存在
-- [ ] 匯出 JSON、再匯入至同一網站可正常還原
-- [ ] 使用無痕模式或另一瀏覽器，可正常載入初始空進度
-- [ ] HTTP 安全標頭生效（`_headers` 檔只在 Cloudflare Pages 靜態部署時生效）
-- [ ] 手機透過行動網路可存取正式網址
+## GitHub 更新
+
+修改程式、提交 Commit 並 Push 到 `main` → Cloudflare Workers Builds 自動部署。
+建議先開 Pull Request，確認 GitHub Actions 與 Preview，再合併正式主分支。
 
 ## 常見問題
 
-**網站正常但沒樣式**：檢查 `assets/styles.css` 路徑與大小寫。
+- **404／空白頁**：檢查 `wrangler.jsonc` 是否位於根目錄，`assets.directory` 是否為 `./public`，以及 GitHub 是否完整同步。
+- **CSS 或 JS 找不到**：確認 `public/assets/styles.css` 和 `public/assets/app.js` 存在、路徑大小寫正確。
+- **部署失敗**：開啟 Cloudflare Deployments/Builds 的 Log，查詢 Wrangler 錯誤文字。
+- **進度消失**：localStorage 以來源網址及瀏覽器區隔；換網域需先匯出，再匯入備份。
 
-**首頁空白**：開啟瀏覽器開發者工具 Console/Network，檢查 `assets/app.js` 是否載入以及是否有執行錯誤。
-
-**學習進度不見**：先確認是否換瀏覽器、網域、無痕模式或清除網站資料。若事先有下載備份，可用「學習進度」頁匯入。
-
-**不小心部署壞版**：到 Cloudflare Pages → Deployments 查看之前的部署並 Rollback。不要直接刪掉 Repository。
-
-## 已知限制
-
-- 本專案沒有登入與雲端同步。
-- 如果從 `pages.dev` 搬到自訂網域，兩者的 localStorage 不會互通。
-- 提交到 GitHub 不等於已經部署；需等 Cloudflare 顯示部署成功，再核對公開網址。
+官方參考：
+- [Workers 靜態網站設定](https://developers.cloudflare.com/workers/static-assets/binding/)
+- [Workers Builds 設定](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+- [Workers 靜態標頭](https://developers.cloudflare.com/workers/static-assets/headers/)
