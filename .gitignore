@@ -1,0 +1,25 @@
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local configuration and sensitive material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Dependencies and outputs (not needed for this static site)
+node_modules/
+dist/
+coverage/
+.wrangler/
+.dev.vars
+.dev.vars.*
+*.log
+
+# Local progress backups / personal files
+buildwise-progress-*.json
