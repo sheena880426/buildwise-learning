@@ -231,7 +231,7 @@
         "tip": "先選最簡單能維護的方案。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "▣",

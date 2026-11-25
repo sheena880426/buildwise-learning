@@ -228,7 +228,7 @@
         "tip": "資料持久化與備份／還原是不同概念。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "◎",
@@ -332,7 +332,7 @@
         "tip": "沙盒是一種安全限制與隔離設計。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "▢",

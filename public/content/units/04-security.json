@@ -112,7 +112,7 @@
         "tip": "完整性防止未授權修改資料。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "⚿",
@@ -537,7 +537,7 @@
         "tip": "持久化不等於可恢復性。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "⚿",

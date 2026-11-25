@@ -117,7 +117,7 @@
         "tip": "主鍵幫助辨識紀錄與建立關聯。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "▤",
@@ -339,7 +339,7 @@
         "tip": "回歸測試聚焦既有功能仍然正確。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "✓",

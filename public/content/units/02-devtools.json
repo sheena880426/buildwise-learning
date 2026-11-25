@@ -111,7 +111,7 @@
         "tip": "終端機在開啟時讀取工具的位置清單（PATH），先開視窗才安裝的工具，要重開後才找得到。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "01",
@@ -236,7 +236,7 @@
         "tip": "`ls` 是工具，`-a` 是選項，讓它連隱藏檔案一起列出。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "01",
@@ -344,7 +344,7 @@
         "tip": "具體內容由專案的 script 定義。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "⌘",
@@ -461,7 +461,7 @@
         "tip": "`package.json` 和 `package-lock.json` 應該存進 Git，讓別人裝到相同的套件；含機密的 `.env` 必須排除。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "01",

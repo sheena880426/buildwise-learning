@@ -226,7 +226,7 @@
         "tip": "不應相信前端隱藏的介面就是安全邊界。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "▤",
@@ -547,7 +547,7 @@
         "tip": "localhost 是目前設備的回環位址。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "▣",
@@ -867,7 +867,7 @@
         "tip": "第三方服務可能重送事件。"
       },
       "diagram": {
-        "type": "flow",
+        "type": "grid",
         "nodes": [
           [
             "↗",
