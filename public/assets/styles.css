@@ -189,3 +189,6 @@ body[data-theme="night"] .glossary-collapsed-note{
 .viz-relations span{color:var(--muted);padding:0 .5em}
 body[data-theme="night"] .reader>.actions .btn-outline,
 body[data-theme="night"] .reader>.actions .font-controls span{color:#DFCFF3}
+
+.article-pager-top{margin:0 0 16px}
+.article-pager .pager{min-width:0;max-width:50%;overflow-wrap:anywhere}
