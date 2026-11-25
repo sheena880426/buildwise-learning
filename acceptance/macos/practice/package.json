@@ -1,0 +1,8 @@
+{
+  "name": "buildwise-acceptance-practice",
+  "private": true,
+  "scripts": {
+    "dev": "node server.cjs",
+    "test": "node verify.cjs"
+  }
+}

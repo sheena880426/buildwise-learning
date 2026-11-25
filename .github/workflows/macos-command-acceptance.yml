@@ -1,0 +1,54 @@
+name: macOS command acceptance
+
+on:
+  push:
+    branches:
+      - codex-macos-acceptance-2026-11-25
+    paths:
+      - .github/workflows/macos-command-acceptance.yml
+      - acceptance/macos/**
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+        working-directory: acceptance/macos
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Run macOS.command
+        run: |
+          printf 'macOS version: '
+          sw_vers -productVersion
+          printf 'Architecture: '
+          uname -m
+          ./macOS.command
+      - name: Record report in workflow log
+        if: always()
+        run: |
+          shopt -s nullglob
+          for report in Buildwise-macOS-*.txt; do
+            printf 'REPORT_FILE=%s\n' "$report"
+            printf 'REPORT_BASE64='
+            base64 -i "$report" | tr -d '\n'
+            printf '\n'
+          done
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: buildwise-macos-acceptance
+          path: acceptance/macos/Buildwise-macOS-*.txt
+          if-no-files-found: error
