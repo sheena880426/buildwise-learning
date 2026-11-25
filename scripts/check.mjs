@@ -52,9 +52,15 @@ for (const n of ['35', '115']) {
 // ---------- 2. 教材資料 ----------
 function checkDiagram(d, where) {
   if (!d || typeof d !== 'object') return fail(`${where}：缺少 diagram（概念圖）`);
-  assert(isText(d.type), `${where}.diagram：缺少 type（例如 flow 或 grid）`);
-  assert(Array.isArray(d.nodes) && d.nodes.length >= 2 && d.nodes.every(n => isTextArray(n, 3)),
-    `${where}.diagram：nodes 至少 2 個，每個節點格式為 ["符號", "名稱", "說明"]`);
+  assert(['flow','grid'].includes(d.type), `${where}.diagram：缺少 type（例如 flow 或 grid）`);
+  assert(Array.isArray(d.nodes) && d.nodes.length >= 2 && d.nodes.every(n => Array.isArray(n) && n.length === 3 && isText(n[0]) && isText(n[1]) && typeof n[2] === 'string'),
+    `${where}.diagram：nodes 至少 2 個，每個節點格式為 ["符號", "名稱", "說明（可留空）"]`);
+  if (d.relations !== undefined) {
+    const names = new Set((d.nodes ?? []).map(node => node?.[1]));
+    assert(d.type === 'grid' && Array.isArray(d.relations) && d.relations.length > 0 &&
+      d.relations.every(row => isTextArray(row, 3) && row.length === 3 && names.has(row[0]) && names.has(row[2])),
+      `${where}.diagram：relations 須連接既有節點，格式為 ["起點", "關係", "終點"]`);
+  }
 }
 
 function checkLesson(l, where) {
@@ -62,14 +68,16 @@ function checkLesson(l, where) {
   for (const k of req) assert(isText(l[k]), `${where}：缺少或空白的欄位 ${k}`);
   assert(LESSON_ID.test(l.id ?? ''), `${where}：課程 id 必須是 2–3 位數字字串，例如 "36"`);
   assert(l.slug === `lesson-${l.id}`, `${where}：slug 應為 "lesson-${l.id}"`);
-  assert(Number.isInteger(l.minutes) && l.minutes > 0, `${where}：minutes（預估閱讀分鐘）須為正整數`);
+  assert(l.minutes === undefined || (Number.isInteger(l.minutes) && l.minutes > 0), `${where}：minutes（預估閱讀分鐘）須為正整數`);
   assert(isTextArray(l.paragraphs), `${where}：paragraphs 至少要有 1 段文字`);
   assert(isTextArray(l.keypoints), `${where}：keypoints 至少要有 1 點`);
   assert(Array.isArray(l.extra) && l.extra.every(x => isText(x?.title) && isText(x?.text)),
     `${where}：extra（深入解說）每段需要 title 與 text`);
+  assert(l.deepIntro === undefined || isText(l.deepIntro), `${where}：deepIntro 若存在不可空白`);
   const w = l.walkthrough;
-  assert(w && isText(w.title) && isText(w.context) && isText(w.insight) && Array.isArray(w.steps) && w.steps.length >= 1 &&
-    w.steps.every(s => isText(s?.label) && isText(s?.text)), `${where}：walkthrough（實際案例）需要 title、context、steps、insight`);
+  assert(w && isText(w.title) && typeof w.context === 'string' && isText(w.insight) && Array.isArray(w.steps) &&
+    (isText(w.context) || w.steps.length > 0) &&
+    w.steps.every(s => typeof s?.label === 'string' && isText(s?.text)), `${where}：walkthrough（實際案例）需要標題、案例洞察，以及有效的案例敘事或步驟`);
   const q = l.quiz;
   assert(q && isText(q.q) && isTextArray(q.options, 2) && Number.isInteger(q.correct) && q.correct >= 0 &&
     q.correct < (q.options?.length ?? 0) && isText(q.tip), `${where}：quiz 需要 q、至少 2 個 options、有效的 correct 索引與 tip`);
@@ -78,6 +86,7 @@ function checkLesson(l, where) {
     `${where}：sources 至少 1 個官方來源，格式為 ["名稱", "https://..."]`);
   if (l.review !== undefined) {
     assert(isDate(l.review?.date), `${where}.review：date 格式須為 YYYY-MM-DD`);
+    assert(l.review.changed === undefined || typeof l.review.changed === 'boolean', `${where}.review：changed 若存在須為布林值`);
     assert(l.review.note === undefined || isText(l.review.note), `${where}.review：note 若存在不可空白`);
   }
 }

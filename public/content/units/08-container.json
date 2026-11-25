@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "unit": {
     "id": "container",
-    "number": "03",
-    "title": "Docker、Container 與 Sandbox",
-    "desc": "學會辨識程式執行與隔離環境。",
+    "number": "08",
+    "title": "Docker、容器與隔離環境",
+    "desc": "分清建置說明、映像和程序，再看隔離邊界與資料壽命。",
     "icon": "▣",
     "termMark": "▣",
     "coreTerms": [
@@ -13,50 +13,43 @@
       "Container",
       "Volume",
       "VM",
-      "Sandbox",
-      "Port Mapping",
-      "Dockerfile"
+      "Sandbox"
     ],
     "diagram": {
-      "title": "Docker 讓環境如何一致？",
-      "subtitle": "從建置指令到啟動容器的常見路徑。",
-      "type": "grid",
+      "title": "Docker、容器與隔離環境｜總覽圖",
+      "subtitle": "分清建置說明、映像和程序，再看隔離邊界與資料壽命。",
+      "type": "flow",
       "nodes": [
         [
-          "☷",
-          "Dockerfile",
-          "描述建置指令"
+          "01",
+          "建置說明",
+          ""
         ],
         [
-          "▣",
-          "Image",
-          "可啟動容器的範本"
+          "02",
+          "映像",
+          ""
         ],
         [
-          "▢",
-          "Container",
-          "由 Image 建立的實例"
-        ],
-        [
-          "▤",
-          "Volume",
-          "可選的資料持久化機制"
+          "03",
+          "容器",
+          ""
         ]
       ],
-      "note": "Dockerfile → Image → Container 是常見建置路徑；Volume 是可選的儲存配置，不是下一個建置步驟。容器不是強隔離沙盒。"
+      "note": "資料卷另行保存"
     }
   },
   "lessons": [
     {
       "id": "15",
       "slug": "lesson-15",
-      "title": "Docker、Dockerfile、Image、Container",
+      "title": "Dockerfile、Image 和 Container",
       "takeaway": "Docker 將應用及依賴包裝成較一致的執行環境。",
       "analogy": "Dockerfile 像組裝說明書、Image 像組裝好的標準套件、Container 像真正啟動的工作站。",
       "paragraphs": [
         "Docker 是開發及管理容器的工具。Dockerfile 定義怎麼建立 Image；Image 包含程式、依賴與基本設定；Container 是從 Image 啟動的執行實例。",
         "同一個 Image 可以啟動多個 Container。這能降低「在我電腦能跑，在你電腦不能跑」的環境差異，也讓部署更可重現。",
-        "Container 通常共享宿主 Linux Kernel，因此不是一台完整的獨立作業系統；它與 Virtual Machine 的隔離機制和資源成本不同。"
+        "Linux 容器共享執行它的 Linux 核心。在 Docker Desktop 的 Windows 或 Mac 上跑 Linux 容器時，這個核心通常來自 Desktop 使用的 Linux 虛擬環境。虛擬機可有自己的來賓核心，兩者的隔離方式不同。"
       ],
       "example": "將 Python 小型 API 與版本固定的依賴打包為 Image，讓團隊成員在一致的 Container 環境中測試。",
       "caution": "Docker 不會自動讓程式安全、沒有漏洞或永不故障；Image 來源、權限與設定仍需檢查。",
@@ -67,8 +60,11 @@
       ],
       "exercise": "分別解釋 Dockerfile、Image 與 Container，想像你要給朋友一套相同的網站環境。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
+        {
+          "title": "同一張容器圖，兩種電腦",
+          "text": "Windows 和 Mac 都可以使用 Docker Desktop。Mac 安裝檔依 Apple 晶片或 Intel 處理器區分；讀容器範例時，先分清本機檔案、映像和執行中的容器，再看映像是否支援對應架構。 例如 Apple 晶片的 arm64 和 Intel 的 amd64 需要對應的映像版本，或依受支援的模擬機制執行。"
+        },
         {
           "title": "Dockerfile、Image、Container 的順序",
           "text": "Dockerfile 描述如何建置執行環境；執行 build 後產生 Image；依 Image 啟動的實例叫 Container。同一個 Image 可啟動多個容器，便於在不同環境重現相近的套件版本和啟動方式。這降低了環境差異，但不能保證外部 API 或資料庫狀態完全相同。"
@@ -148,16 +144,31 @@
         [
           "Docker · Image concepts",
           "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+        ],
+        [
+          "Docker · [Mac 安裝與晶片版本](https://docs.docker.com/desktop/setup/install/mac-install/)",
+          "https://docs.docker.com/desktop/setup/install/mac-install/"
+        ],
+        [
+          "Docker Docs · 多平台映像",
+          "https://docs.docker.com/build/building/multi-platform/"
+        ],
+        [
+          "Docker Docs · Windows Desktop",
+          "https://docs.docker.com/desktop/setup/install/windows-install/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24"
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "補 Linux 容器共享的是執行它的 Linux 核心，並區分 Windows／Mac 主機及 arm64／amd64 映像。"
       }
     },
     {
       "id": "16",
       "slug": "lesson-16",
-      "title": "Port Mapping、Volume 與容器資料",
+      "title": "容器的連接埠與資料放在哪裡？",
       "takeaway": "容器可以被重建；重要資料不應只放在容器可寫層。",
       "analogy": "容器可被拆掉重建，重要資料卻應放在獨立倉庫，並另有備份。",
       "paragraphs": [
@@ -172,10 +183,13 @@
         "Volume 是持久化儲存，不是完整備份方案。",
         "資料庫通常不必直接公開 Port 到網際網路。"
       ],
-      "exercise": "解釋為什麼 docker stop 不是備份資料的方法。",
+      "exercise": "解釋為什麼 停止容器 不是備份資料的方法。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
+        {
+          "title": "路徑是誰的？",
+          "text": "範例若把本機資料夾掛進容器，Windows 的來源可能是 C:\\Projects\\photos，Mac 的來源可能是 /Users/mei/Projects/photos；容器內目的地都可以是 /app/photos。具名資料卷則由 Docker 管理，不要求兩台電腦有相同的本機路徑。"
+        },
         {
           "title": "主機 Port 不必等於容器 Port",
           "text": "容器內的網頁伺服器可能監聽 80，而你只想在自己電腦用 8080 連線，就可以設定 `-p 127.0.0.1:8080:80`。若寫成 `-p 8080:80`，依 Docker 設定可能在所有主機網路介面發布；不應以為只要是 Docker 就天然僅本機可見。 對敏感資料還應確認 Docker 版本、實際綁定與網路模式；某些特殊直接路由或防火牆設定可能改變可達性。"
@@ -257,15 +271,17 @@
           "https://docs.docker.com/engine/storage/volumes/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "補上 Docker Port 只有在指定綁定時才以本機為目標，且舊版本有已知例外；將 Volume 從錯誤的網路流量箭頭中移開。"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "確認 Docker 對未指定主機位址與回環位址的發布行為，保留 28.0.0 前的例外，以及 volume 與備份的區別。"
       }
     },
     {
       "id": "17",
       "slug": "lesson-17",
-      "title": "Container、VM 與 Sandbox 的差異",
+      "title": "Container、虛擬機與 Sandbox",
       "takeaway": "Sandbox 的重點是限制不可信程式的能力。",
       "analogy": "Container 像共用大樓的獨立辦公室；VM 像自己的整層空間；Sandbox 像有規則的實驗室。",
       "paragraphs": [
@@ -282,7 +298,6 @@
       ],
       "exercise": "列出讓一段不可信程式不能存取的三種資源。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "Container 和 VM 的隔離邊界",
@@ -365,20 +380,23 @@
           "https://docs.docker.com/ai/sandboxes/architecture/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 VM、容器、沙盒的隔離層次，共用掛載與授權仍影響實際界線。"
       }
     },
     {
       "id": "18",
       "slug": "lesson-18",
-      "title": "AI Coding Agent 為何需要 Sandbox",
+      "title": "為什麼 AI Coding Agent 需要 Sandbox？",
       "takeaway": "能執行指令的 Agent 需要真實的權限界線。",
       "analogy": "讓 Agent 實作變更，好比讓機器人進工作間操作工具；能碰的東西必須事先劃定。",
       "paragraphs": [
         "AI Coding Agent 可能自行編輯檔案、安裝套件、執行終端機、呼叫 API 或操作 Git。出錯的影響可能從「答案不對」變成「資料真的被改了」。",
         "Docker Sandboxes（特定產品）使用 microVM 隔離 Agent，可透過工作區掛載方式、網路政策及憑證代理降低主機暴露風險。",
-        "Docker Sandboxes 官方說明顯示：一般 `sbx run` 預設以 direct mount 直接讀寫工作目錄，Agent 修改會立即反映到主機；只有另選隔離副本等方式，才可避免直接修改工作樹。即使有 microVM，仍應限制網路、憑證與工具權限。"
+        "按 2026-11-25 查閱的 Docker 文件，`sbx run` 一般直接掛載指定的工作目錄；未指定路徑時使用目前目錄。直接掛載的寫入會反映到主機。需要將修改和主工作區分開時，可依文件使用 `--clone` 等合適方式，再檢查額外工作區、網路及憑證的權限。"
       ],
       "example": "讓 Agent 在獨立的 Git 分支修改線上課程網站的測試副本，完成後先審核 Diff，再決定是否合併。",
       "caution": "沙盒不能代替使用者確認、權限控管、備份或程式測試；不應只因為用了 sandbox 就放寬所有限制。",
@@ -389,7 +407,6 @@
       ],
       "exercise": "若讓 Agent 修改網站，列出三個可以給的權限與三個不該給的權限。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "AI Agent 能做的不只有回答",
@@ -401,7 +418,7 @@
         },
         {
           "title": "測試副本比直接改正式內容好",
-          "text": "以 Git 分支或隔離副本讓 Agent 工作，先讓它提交變更，再經過 diff、測試與必要的人工批准。對刪除、支付、分享權限等操作應另外限制工具能力。即使 Sandbox 能限制主機存取，仍不能阻止 Agent 濫用已經授權的雲端 API。 特別注意：Docker Sandboxes 預設的 direct mount 並不自動把工作區複製成安全副本；應按官方文件明確選用 clone 模式。"
+          "text": "以 Git 分支或隔離副本讓 Agent 工作，先讓它提交變更，再經過 diff、測試與必要的人工批准。對刪除、支付、分享權限等操作應另外限制工具能力。即使 Sandbox 能限制主機存取，仍不能阻止 Agent 濫用已經授權的雲端 API。 特別注意：Docker Sandboxes 預設的 direct mount 並不自動把工作區複製成安全副本；應按官方文件明確選用 clone 模式。 Docker Sandboxes 的 `--clone` 適用於 Git 主工作區，主機原始碼會以唯讀方式掛入，Agent 在獨立 clone 上修改。額外工作區仍是直接掛載，需逐一檢查是否可寫。"
         },
         {
           "title": "讓 AI 說明「它實際做了什麼」",
@@ -475,11 +492,17 @@
         [
           "Docker · Sandboxes usage",
           "https://docs.docker.com/ai/sandboxes/usage/"
+        ],
+        [
+          "Docker Docs · Sandboxes 工作區架構",
+          "https://docs.docker.com/ai/sandboxes/architecture/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "明確標出 Docker Sandboxes 的預設工作區是直接讀寫掛載；隔離環境不代表主機工作目錄不受影響。"
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 Docker 沙盒的 microVM 與主機工作區掛載，補 --clone 的 Git 適用條件與額外掛載界線。"
       }
     }
   ],

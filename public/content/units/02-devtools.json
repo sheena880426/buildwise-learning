@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "unit": {
+    "id": "devtools",
+    "number": "02",
+    "title": "看懂終端機與專案檔案",
+    "desc": "先辨認電腦、位置和工具，再讀程式留下的輸出。",
+    "icon": "⌨",
+    "termMark": "⌨",
+    "coreTerms": [
+      "TypeScript",
+      "PATH",
+      "Terminal",
+      "Dependency",
+      "Process"
+    ],
+    "diagram": {
+      "title": "看懂終端機與專案檔案｜總覽圖",
+      "subtitle": "先辨認電腦、位置和工具，再讀程式留下的輸出。",
+      "type": "flow",
+      "nodes": [
+        [
+          "01",
+          "目前位置",
+          ""
+        ],
+        [
+          "02",
+          "工具與設定",
+          ""
+        ],
+        [
+          "03",
+          "程序輸出",
+          ""
+        ]
+      ],
+      "note": ""
+    }
+  },
+  "lessons": [
+    {
+      "id": "36",
+      "slug": "lesson-36",
+      "title": "準備開發環境：電腦裡要先有哪些工具？",
+      "takeaway": "先確認工具裝好、指令找得到，後面的課才不會卡在第一步。",
+      "analogy": "像開始做菜前先檢查廚具：鍋子、刀、爐火都在，才照食譜一步步做。食譜寫「開中火」，前提是你家真的有爐子。",
+      "paragraphs": [
+        "【Windows（PowerShell）／Mac（Terminal＋zsh）】 跟著教材或 AI 做網站時，常會遇到「請執行 `npm install`」「用 Python 啟動本機網站」這類說明。這些指令要能運作，電腦裡得先安裝對應的工具。本教材會用到四樣：瀏覽器（示範用 Chrome）、程式編輯器（例如 VS Code）、Node.js（官方安裝程式通常包含 npm；獨立執行檔可能只含 Node.js）、Git；部分課程的例子也會用到 Python。",
+        "安裝完成後，最直接的確認方式是在終端機輸入「查詢版本」的指令。有印出版本號碼，代表電腦找得到這個工具；出現「找不到指令」之類的訊息，代表還沒裝好，或裝好了但終端機還不知道它在哪裡。",
+        "Windows 和 Mac 的安裝方式不同，連指令名稱都可能不一樣。例如 Python 在 Windows 通常用 `python` 或 `py`，在 Mac 則用 `python3`。教材裡的指令都會標明系統，照自己電腦的那一行輸入即可。"
+      ],
+      "example": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 AI 說「請用 Node.js 18 以上版本執行這個專案」，你先輸入 `node -v` 看自己的版本，再決定要不要更新，而不是直接執行後再猜為什麼失敗。",
+      "caution": "- 只從官方網站或系統內建的商店下載安裝程式。搜尋結果裡的廣告連結，可能是假冒的下載頁。\n- npm 官方較建議用 nvm 這類「版本管理工具」安裝 Node.js，因為直接用安裝程式，日後可能遇到全域安裝套件時的權限錯誤。初學者先用官方安裝程式即可，遇到這類錯誤時再考慮改用。",
+      "keypoints": [
+        "指令能不能執行，取決於工具有沒有裝好、終端機找不找得到它。",
+        "用「查詢版本」的指令確認安裝結果。",
+        "Windows 和 Mac 的指令可能不同，照自己的系統輸入。"
+      ],
+      "exercise": "同一個視窗能顯示 Git 的版本，卻找不到 Node.js。這兩項結果各能證明什麼？",
+      "level": "入門",
+      "extra": [
+        {
+          "title": "四樣工具各負責什麼",
+          "text": "瀏覽器負責打開網站，並用開發者工具查看請求與錯誤；程式編輯器讓你閱讀和修改專案檔案；Node.js 讓 JavaScript 能在瀏覽器以外執行，npm 是通常隨官方 Node.js 安裝程式提供的套件管理工具；Git 記錄專案的修改歷史。Python 在本教材只用於少數例子，例如第 14 課啟動一個簡單的本機網站。"
+        },
+        {
+          "title": "怎麼確認安裝成功",
+          "text": "以下指令在 Windows（PowerShell）和 Mac（Terminal）都可以使用：\n\n```text\nnode -v\nnpm -v\ngit --version\n```\n\nPython 的指令兩邊不同：\n\n**Windows（PowerShell，已裝 Python 3 與 py 啟動器）**\n\n```powershell\npy -3 --version\n```\n\n**Mac（Terminal＋zsh）**\n\n```zsh\npython3 --version\n```\n\n每一行都應該印出一個版本號碼。版本號碼的格式依工具而不同，例如 Node.js 會以 `v` 開頭。若同一台 Windows 電腦提示 PowerShell 不允許執行腳本，與「找不到 Node.js」是不同問題，先讀錯誤類型再判斷。\n\n若 Windows PowerShell 5.1 把 `npm` 解析成 `npm.ps1` 而執行原則阻擋它，可在已安裝同一套 npm 的前提下用 `npm.cmd -v` 確認版本。這項驗證不需要調整執行原則。"
+        },
+        {
+          "title": "兩個系統各自的常見狀況",
+          "text": "**Windows：** 現行 Python Install Manager 可提供 `python` 與 `py`；較舊安裝也可能另有 Legacy Launcher。範例用 `py -3 --version` 確認這台機器的 `py` 能找到 Python 3。若開到商店，先確認安裝來源、指令實際解析位置與應用程式執行別名。\n\n**Mac：** 在沒有可用開發工具的環境，系統可能提示安裝。請以本機實際找到的 `python3` 及版本為準。"
+        },
+        {
+          "title": "剛裝好卻顯示「找不到指令」",
+          "text": "終端機在啟動時，會讀取一份「去哪些資料夾找程式」的清單，這份清單叫 PATH。如果先開了終端機才安裝工具，這個視窗還不知道新工具的位置。先把終端機完全關閉再重開；還是不行，才回頭檢查安裝過程。"
+        }
+      ],
+      "walkthrough": {
+        "title": "照著 AI 的說明開始一個新專案",
+        "context": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 AI 交給你一個網站專案，說明第一步是「安裝 Node.js，然後執行 `npm install`」。",
+        "steps": [
+          {
+            "label": "",
+            "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 **先查版本**：輸入 `node -v` 和 `npm -v`，確認兩者都有印出版本號碼。"
+          },
+          {
+            "label": "對照需求",
+            "text": "專案說明要求的版本若比你的新，先更新 Node.js。"
+          },
+          {
+            "label": "處理找不到指令",
+            "text": "剛安裝完就找不到，先關掉終端機重開，再查一次。"
+          },
+          {
+            "label": "確認後才往下",
+            "text": "工具都確認可用，再進行專案說明的下一步。"
+          }
+        ],
+        "insight": "查到版本號，能確認此視窗找得到工具；還要對照專案要求，才能判斷版本是否相容。"
+      },
+      "quiz": {
+        "q": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 剛安裝完 Node.js，在已經開著的終端機輸入 `node -v` 卻顯示找不到指令，最先該做什麼？",
+        "options": [
+          "重新安裝作業系統",
+          "關閉終端機後重新開啟，再試一次",
+          "改用 Python 執行"
+        ],
+        "correct": 1,
+        "tip": "終端機在開啟時讀取工具的位置清單（PATH），先開視窗才安裝的工具，要重開後才找得到。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "01",
+            "瀏覽器",
+            "打開網站、查看請求"
+          ],
+          [
+            "02",
+            "編輯器",
+            "閱讀與修改檔案"
+          ],
+          [
+            "03",
+            "Node.js／npm",
+            "執行工具、安裝套件"
+          ],
+          [
+            "04",
+            "Git",
+            "記錄修改歷史"
+          ]
+        ],
+        "note": "這四樣工具各自獨立，沒有固定的安裝順序；Python 只在少數例子用到。"
+      },
+      "sources": [
+        [
+          "Python · Using Python on Windows",
+          "https://docs.python.org/3/using/windows.html"
+        ],
+        [
+          "Python · Using Python on macOS",
+          "https://docs.python.org/3/using/mac.html"
+        ],
+        [
+          "npm · Downloading and installing Node.js and npm",
+          "https://docs.npmjs.com/downloading-and-installing-node-js-and-npm"
+        ],
+        [
+          "Git Book · Installing Git",
+          "https://git-scm.com/book/en/v2/Getting-Started-Installing-Git"
+        ],
+        [
+          "Node.js · [命令列選項](https://nodejs.org/api/cli.html)",
+          "https://nodejs.org/api/cli.html"
+        ],
+        [
+          "npm · [指令與專案 scripts](https://docs.npmjs.com/cli/v11/commands/npm-run/)",
+          "https://docs.npmjs.com/cli/v11/commands/npm-run/"
+        ],
+        [
+          "Microsoft Learn · PowerShell 執行原則",
+          "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1"
+        ]
+      ],
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "釐清 Node.js 單獨執行檔、Windows Python Install Manager 與舊啟動器，補上 Windows PowerShell 5.1 的 npm.cmd 查詢例。"
+      }
+    },
+    {
+      "id": "37",
+      "slug": "lesson-37",
+      "title": "我在哪個資料夾？這行指令會做什麼？",
+      "takeaway": "執行指令前先確認兩件事：我在哪個資料夾，這行指令要對什麼動手。",
+      "analogy": "終端機像打電話給助理下指令：先確認他人在哪個房間，再說「把桌上的文件收好」。他站在會議室或你的辦公室，收走的會是不同的文件。",
+      "paragraphs": [
+        "終端機（Terminal）是用文字操作電腦的視窗：輸入一行指令、按 Enter，電腦執行後把結果印在畫面上。視窗裡實際解讀指令的程式叫 Shell。Windows 本教材使用 PowerShell；macOS 10.15 起，新建立的帳號預設使用 zsh；既有帳號也可能設定成其他 shell。兩者有不少指令寫法相同，也有一些不同，教材會分別標示。",
+        "終端機永遠「站在」某一個資料夾裡，叫做目前的工作目錄。許多工具會把目前資料夾當作解析相對路徑的起點，例如安裝套件、啟動網站、刪除檔案。所以同一行指令，在專案資料夾執行和在桌面執行，結果可能完全不同。",
+        "一行指令通常可以拆成三部分：工具名稱、選項、操作對象。以 Mac（zsh）的 `ls -a` 為例，`ls` 是工具（列出檔案），`-a` 是選項（連隱藏檔案也列出）。看懂這三部分，就能大致判斷 AI 給的指令要做什麼。"
+      ],
+      "example": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 AI 說「在專案資料夾執行 `npm install`」。你先用 `pwd` 確認自己確實在專案資料夾，再執行；否則套件可能被裝到錯的地方，或直接出現找不到 `package.json` 的錯誤。",
+      "caution": "- PowerShell 和 Windows 的「命令提示字元」（cmd）是不同的 Shell，部分指令寫法不同。本教材的 Windows 指令都以 PowerShell 為準。\n- 看不懂的指令不要先執行再說。尤其是刪除、提升權限、下載後直接執行這三類。",
+      "keypoints": [
+        "終端機永遠站在某一個資料夾裡，指令通常只影響那裡。",
+        "一行指令可拆成工具、選項、操作對象。",
+        "刪除、提升權限、下載後直接執行的指令，執行前先確認來源與位置。"
+      ],
+      "exercise": "小林目前在 Downloads，專案位於其下的 my-site。哪一個位置才可能找到這個專案的套件清單？",
+      "level": "入門",
+      "extra": [
+        {
+          "title": "三個最常用的位置指令",
+          "text": "以下寫法在 Windows（PowerShell）和 Mac（Terminal＋zsh）都可以使用：\n\n```text\npwd\ncd my-site\ncd ..\n```\n\n三行分別代表查看目前位置、進入假設已存在的 my-site 子目錄，以及回到上一層。Mac 通常隱藏點開頭檔案；Windows 的隱藏屬性與點開頭檔名是兩回事。下例把各系統的隱藏項目也列出：\n\n**Windows（PowerShell）**\n\n```powershell\nls -Force\n```\n\n**Mac（Terminal＋zsh）**\n\n```zsh\nls -a\n```\n\n在 PowerShell 裡，`ls` 是 `Get-ChildItem` 指令的簡稱；`-Force` 讓它連隱藏檔案也列出。"
+        },
+        {
+          "title": "把指令拆開來讀",
+          "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 以 `npm install express` 為例：`npm` 是工具；`install` 是要它做的事（安裝）；`express` 是對象（要安裝的套件）。遇到看不懂的部分，可以請 AI「逐段解釋這行指令每個部分的意思」，而不是只問「這行可以執行嗎」。"
+        },
+        {
+          "title": "執行前要特別停一下的指令",
+          "text": "有幾類指令影響較大，執行前先確認目前位置和對象：\n\n- **刪除類**：例如 Mac 的刪除工具與 Windows PowerShell 的移除命令。在終端機刪除的檔案通常不會進資源回收筒，刪錯很難救回。\n- **提升權限**：`sudo` 依本機政策允許你以另一個使用者身分執行指令，預設目標通常是 `root`。執行前先確認目標與操作範圍。\n- **下載後直接執行**：把網路上下載的內容直接交給 Shell 執行的寫法（常見於安裝說明），代表你完全信任那個網址的內容。\n\n遇到這幾類，先確認指令來自官方文件或你信任的來源，再執行。"
+        },
+        {
+          "title": "兩個省力的小技巧",
+          "text": "輸入資料夾或檔案名稱的前幾個字，按 Tab 鍵會自動補完，可以減少打錯字；按鍵盤的向上鍵，可以叫出上一次輸入的指令。"
+        }
+      ],
+      "walkthrough": {
+        "title": "AI 交給你三行指令",
+        "context": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 AI 說：「請依序執行 `cd my-site`、`npm install`、`npm run dev`。」",
+        "steps": [
+          {
+            "label": "確認起點",
+            "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 先用 `pwd` 看自己在哪裡，確認 `my-site` 資料夾就在目前位置底下。"
+          },
+          {
+            "label": "",
+            "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 **進入專案**：執行 `cd my-site`，再用 `pwd` 確認已經進入。"
+          },
+          {
+            "label": "",
+            "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 **拆解第二行**：`npm install` 會依專案設定安裝套件；安裝腳本也可能在目前帳號權限內執行其他動作。"
+          },
+          {
+            "label": "",
+            "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 **拆解第三行**：`npm run dev` 會執行專案自己定義的啟動指令，第 13 課會說明啟動後畫面會怎麼變化。"
+          }
+        ],
+        "insight": "一次只執行一行，每行執行後看結果，出錯時就知道是哪一步出了問題。"
+      },
+      "quiz": {
+        "q": "在 Mac（zsh）的 `ls -a` 這行指令中，`-a` 是什麼？",
+        "options": [
+          "要操作的資料夾名稱",
+          "調整工具行為的選項",
+          "另一個獨立的工具"
+        ],
+        "correct": 1,
+        "tip": "`ls` 是工具，`-a` 是選項，讓它連隱藏檔案一起列出。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "01",
+            "工具名稱",
+            "例如 npm、git、ls"
+          ],
+          [
+            "02",
+            "選項",
+            "例如 -a、--version"
+          ],
+          [
+            "03",
+            "操作對象",
+            "例如資料夾、檔案、套件名稱"
+          ]
+        ],
+        "note": "不是每行指令都有三部分；但都會在「目前所在的資料夾」執行。"
+      },
+      "sources": [
+        [
+          "Microsoft · Get-ChildItem",
+          "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem"
+        ],
+        [
+          "npm · [指令與專案 scripts](https://docs.npmjs.com/cli/v11/commands/npm-run/)",
+          "https://docs.npmjs.com/cli/v11/commands/npm-run/"
+        ],
+        [
+          "Apple · macOS 的預設 shell",
+          "https://support.apple.com/en-us/102360"
+        ]
+      ],
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對新建 Mac 帳號的預設 shell、PowerShell Get-ChildItem -Force，並限定 sudo 的執行身分取決於本機規則。"
+      }
+    },
+    {
+      "id": "26",
+      "slug": "lesson-26",
+      "title": "讀懂專案裡的 JavaScript 工具",
+      "takeaway": "語言、執行環境、函式庫與框架是不同層級。",
+      "analogy": "JavaScript 是語言；Node.js 是能執行它的環境；React 像可組合的介面零件。",
+      "paragraphs": [
+        "JavaScript 是程式語言。TypeScript 在 JavaScript 上加入靜態型別檢查，協助更早發現某些程式錯誤。Node.js 讓 JavaScript 能在瀏覽器外執行。",
+        "React 是 UI 函式庫；Next.js 是基於 React 的 Web Framework；Vite 是常見的前端開發／建置工具。npm 是 JavaScript 套件管理工具，package.json 記錄專案設定與依賴。",
+        "【Windows（PowerShell）／Mac（Terminal＋zsh）】 npm install 通常安裝依賴；npm run dev 執行 package.json 所定義的 dev script。不是每個專案都用 npm，也不保證 dev 的行為完全一樣。"
+      ],
+      "example": "接手一個 React + Vite 專案，先讀 `package.json`，了解啟動和建置指令，再決定是否需要新套件。",
+      "caution": "不要為了追求最新技術就頻繁更換框架；變更會帶來依賴與維護成本。",
+      "keypoints": [
+        "語言≠Runtime≠Framework≠Package Manager。",
+        "package.json 是理解 JavaScript 專案的重要入口。",
+        "選擇簡單、可維護的技術比名稱流行更重要。"
+      ],
+      "exercise": "一個專案的 scripts 區列出 dev 與 build；前者預覽、後者產生發布用檔案。哪個結果應該交給靜態託管服務？",
+      "level": "入門",
+      "extra": [
+        {
+          "title": "五個常被混用的層級",
+          "text": "JavaScript 是語言；TypeScript 是帶有靜態型別檢查的擴充語言；Node.js 是常見的 JavaScript 執行環境；React 是 UI 函式庫；Next.js 是基於 React 的框架；npm 是套件管理工具。它們不是互相競爭的同類產品。 TypeScript 主要在編譯／開發時執行靜態檢查，不會自動驗證外部 API 或使用者在執行時傳來的真實資料。React 的瀏覽器端程式可在瀏覽器執行；Node.js 常用於工具、建置或伺服端，不是 React 執行的唯一途徑。 Vite 提供開發伺服器與建置命令；專案執行 `npm run dev` 會不會啟動 Vite，仍看 `package.json` 裡的指令。"
+        },
+        {
+          "title": "package.json 是專案地圖",
+          "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 打開 package.json，先看 `scripts`（怎麼啟動開發和建置）、`dependencies`（正式依賴）、`devDependencies`（開發工具）。執行 `npm run dev` 會呼叫專案定義的指令，不保證每個專案都啟動相同 Port 或使用相同框架。"
+        },
+        {
+          "title": "框架會帶來什麼取捨",
+          "text": "單純的內容網站可能只要 HTML 或靜態網站產生器；複雜互動介面可能適合 React；需要伺服端路由與渲染時，可評估更完整框架。框架提升生產力，也增加依賴與升級維護成本，應按照需求選擇。"
+        },
+        {
+          "title": "套件更新不只是按最新版",
+          "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 依賴鎖定檔有助於讓安裝結果更可重現。升級主版本可能帶來不相容變更，應先在測試環境更新、閱讀變更紀錄、執行測試，再決定部署。不要把 AI 建議的每次 `npm install` 當成無風險操作。"
+        }
+      ],
+      "walkthrough": {
+        "title": "新聞閱讀網站選擇前端工具",
+        "context": "一個小型新聞整理網站要有分類、收藏與搜尋，但目前沒有會員登入需求。",
+        "steps": [
+          {
+            "label": "先看需求",
+            "text": "內容多、互動不複雜時，可優先選擇簡單的靜態生成方案。"
+          },
+          {
+            "label": "理解分工",
+            "text": "JavaScript 是語言；Node.js 常用於建置和開發工具；React 是 UI 函式庫。"
+          },
+          {
+            "label": "判斷框架",
+            "text": "只有在需要路由、伺服端渲染或較完整架構時才評估較重框架。"
+          },
+          {
+            "label": "確認維護",
+            "text": "檢查套件依賴、更新成本與託管平台的相容性。"
+          }
+        ],
+        "insight": "工具越流行不代表越適合；以需求和團隊能力決定複雜度。"
+      },
+      "quiz": {
+        "q": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 npm run dev 會做什麼？",
+        "options": [
+          "執行 package.json 的 dev script",
+          "永遠開在 3000",
+          "一定部署到正式環境"
+        ],
+        "correct": 0,
+        "tip": "具體內容由專案的 script 定義。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "⌘",
+            "JavaScript",
+            "程式語言"
+          ],
+          [
+            "▤",
+            "Node.js",
+            "JS 執行環境"
+          ],
+          [
+            "▦",
+            "npm",
+            "套件管理工具"
+          ],
+          [
+            "▣",
+            "React",
+            "瀏覽器 UI 函式庫"
+          ]
+        ],
+        "note": "四者不是「JavaScript → Node.js → npm → React」的單向請求流程。TypeScript 是加入靜態型別檢查的語言工具，並不自動驗證執行期輸入。"
+      },
+      "sources": [
+        [
+          "Node.js · Introduction",
+          "https://nodejs.org/learn/getting-started/introduction-to-nodejs"
+        ],
+        [
+          "TypeScript · Handbook",
+          "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+        ],
+        [
+          "React · Learn",
+          "https://react.dev/learn"
+        ],
+        [
+          "npm · npm run",
+          "https://docs.npmjs.com/cli/v11/commands/npm-run/"
+        ],
+        [
+          "Vite · 開發和建置指南",
+          "https://vite.dev/guide/"
+        ],
+        [
+          "Next.js · React 框架",
+          "https://nextjs.org/learn"
+        ]
+      ],
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 Node.js、TypeScript、React、Next.js、Vite 和 npm scripts 的角色及執行時界線。"
+      }
+    },
+    {
+      "id": "38",
+      "slug": "lesson-38",
+      "title": "套件、設定檔與環境變數",
+      "takeaway": "分清楚三種東西：別人寫好的套件、可以公開的設定，以及絕不能公開的機密。",
+      "analogy": "套件像向廠商買來的現成零件；設定檔像寫在店門口的營業時間，大家都能看；環境變數裡的機密則像保險箱密碼，只給需要的人，不會貼在門口。",
+      "paragraphs": [
+        "【Windows（PowerShell）／Mac（Terminal＋zsh）】 `package.json` 記錄專案依賴與允許的版本範圍，`package-lock.json` 記錄 npm 解析出的依賴樹。將兩份檔案一起提交，讓團隊能核對版本差異。安裝結果仍受平台及 npm 設定影響。",
+        "設定檔記錄「專案要怎麼運作」，例如網站名稱、要部署哪個資料夾。像 `package.json`、Cloudflare 的 `wrangler.jsonc` 都屬於這一類，可以跟程式一起存進 Git。",
+        "環境變數則是程式執行時，從外部讀進來的設定值。最常放的是「每台電腦或每個環境不同」，或「不能寫進程式碼」的值，例如 API 金鑰。在本機開發時，這類值常寫在 `.env` 檔案裡；這個檔案必須排除在 Git 之外。"
+      ],
+      "example": "一個串接外部天氣服務的網站：`package.json` 記錄用了哪些套件，`wrangler.jsonc` 記錄網站名稱和部署設定，天氣服務的 API 金鑰則放在本機的 `.dev.vars` 檔案，部署時另外設定到雲端，不會出現在任何存進 Git 的檔案裡。",
+      "caution": "- 金鑰已經存進 Git 或公開過，只從檔案刪掉並不夠，要到服務商後台撤銷並換一把新的（第 22 課會詳細說明）。\n- 不要把正式環境的金鑰交給 AI，或貼進對話裡；開發時使用測試用的金鑰。",
+      "keypoints": [
+        "`package.json` 記錄要用哪些套件，`package-lock.json` 記錄實際裝了哪個版本。",
+        "安裝 AI 建議的套件前，先確認名稱、維護狀況與必要性。",
+        "機密放在 `.env` 這類被 Git 排除的檔案，部署時用平台的機密設定。"
+      ],
+      "exercise": "範例裡有 .env、package.json 和 package-lock.json。哪個可能含有秘密？哪兩個有助於其他人重建環境？",
+      "level": "入門",
+      "extra": [
+        {
+          "title": "安裝套件時發生了什麼",
+          "text": "在專案資料夾執行 `npm install`，npm 會參考清單與鎖定檔。若鎖定版本符合清單，npm 使用這些版本；兩者不相容時，npm 會按清單解析並更新鎖定檔。指定套件名稱時，預設會記進 `package.json`。CI 若要按既有鎖定檔乾淨安裝，可使用 `npm ci`；清單和鎖定檔不一致時會報錯。"
+        },
+        {
+          "title": "安裝前先檢查：套件也可能是風險",
+          "text": "依 npm 版本及專案設定，安裝時可能執行套件自帶的安裝腳本，等於讓陌生的程式碼在你的電腦上跑。AI 建議安裝某個套件時，先做三件事：\n\n1. 到 npmjs.com 確認套件名稱拼寫完全正確。有些惡意套件會取跟知名套件只差一兩個字的名字。\n2. 看看這個套件是否有人在維護、使用的人多不多。\n3. 想想是否真的需要。能用現有工具解決，就不要多裝一個。\n\n【Windows（PowerShell）／Mac（Terminal＋zsh）】 `npm audit` 可以檢查專案用到的套件有沒有已知漏洞。強制自動修補選項可能安裝超出原本版本範圍的更新，可能讓網站壞掉；npm 官方文件也強烈建議，不清楚後果時不要使用。"
+        },
+        {
+          "title": "環境變數在兩個系統的寫法",
+          "text": "以下示範在目前這個終端機視窗設定一個環境變數。關掉視窗後設定就會消失，適合臨時測試：\n\n**Windows（PowerShell）**\n\n```powershell\n$Env:API_BASE_URL = 'https://api.example.com'\n```\n\n**Mac（Terminal＋zsh）**\n\n```zsh\nexport API_BASE_URL='https://api.example.com'\n```\n\n實際專案通常不這樣一個個設定，而是把值寫在 `.env` 這類檔案裡，由支援此格式且已配置的工具讀取。"
+        },
+        {
+          "title": "機密要放哪裡：以 Cloudflare Workers 為例",
+          "text": "Cloudflare 的官方說明分得很清楚：\n\n- **本機開發**：機密寫在 `.dev.vars` 或 `.env` 檔案，兩者擇一，不要同時使用；這兩個檔案不應存進 Git。\n- **設定檔**：`wrangler.jsonc` 裡的一般變數區不能放機密。\n- **部署到雲端**：用 Wrangler 的秘密管理功能，或在 Cloudflare 後台的設定頁面加入；設定後，後台和指令都不會再顯示它的值。\n- **Git**：`.gitignore` 只影響尚未被追蹤的檔案。若機密曾提交，應先撤銷或輪替憑證，再依專案流程處理既有追蹤與歷史紀錄。"
+        }
+      ],
+      "walkthrough": {
+        "title": "AI 要你「在 .env 填入金鑰」",
+        "context": "你請 AI 幫網站加上地圖功能，它說：「請在 `.env` 填入地圖服務的 API 金鑰。」",
+        "steps": [
+          {
+            "label": "確認檔案位置",
+            "text": "`.env` 應該在專案資料夾裡；用列出隱藏檔案的指令確認它存在。"
+          },
+          {
+            "label": "確認被 Git 排除",
+            "text": "打開 `.gitignore`，確認裡面有 `.env`。尚未追蹤的檔案可由排除規則略過；已被追蹤的檔案還須另行處理。"
+          },
+          {
+            "label": "填入金鑰",
+            "text": "用編輯器打開 `.env` 填入，不要把金鑰貼進程式碼或聊天紀錄。"
+          },
+          {
+            "label": "部署時另外設定",
+            "text": "上線前，用平台的機密設定功能另外加入，不要把 `.env` 上傳。"
+          }
+        ],
+        "insight": "若金鑰已進入版本紀錄，移除檔案後仍應撤銷或輪替金鑰。"
+      },
+      "quiz": {
+        "q": "下列哪個檔案「不應該」存進 Git？",
+        "options": [
+          "package.json",
+          "package-lock.json",
+          "存有 API 金鑰的 .env"
+        ],
+        "correct": 2,
+        "tip": "`package.json` 和 `package-lock.json` 應該存進 Git，讓別人裝到相同的套件；含機密的 `.env` 必須排除。"
+      },
+      "diagram": {
+        "type": "grid",
+        "nodes": [
+          [
+            "01",
+            "套件清單",
+            "package.json、package-lock.json，存進 Git"
+          ],
+          [
+            "02",
+            "設定檔",
+            "wrangler.jsonc 等，存進 Git"
+          ],
+          [
+            "03",
+            "機密",
+            ".env、.dev.vars，不存進 Git"
+          ]
+        ],
+        "note": "判斷標準只有一個：這個值被別人看到，會不會出問題。"
+      },
+      "sources": [
+        [
+          "npm · package-lock.json",
+          "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+        ],
+        [
+          "npm · npm install",
+          "https://docs.npmjs.com/cli/v11/commands/npm-install"
+        ],
+        [
+          "npm · npm audit",
+          "https://docs.npmjs.com/cli/v11/commands/npm-audit"
+        ],
+        [
+          "Cloudflare · Secrets",
+          "https://developers.cloudflare.com/workers/configuration/secrets/"
+        ],
+        [
+          "Cloudflare · Wrangler configuration",
+          "https://developers.cloudflare.com/workers/wrangler/configuration/"
+        ],
+        [
+          "Microsoft · about_Environment_Variables",
+          "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+        ],
+        [
+          "npm · npm ci",
+          "https://docs.npmjs.com/cli/v11/commands/npm-ci/"
+        ],
+        [
+          "Git · gitignore",
+          "https://git-scm.com/docs/gitignore"
+        ]
+      ],
+      "minutes": 12,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "更正 npm install 可能重解析並改鎖定檔，補 npm ci 一致性檢查及 Git 已追蹤機密的處置。"
+      }
+    },
+    {
+      "id": "39",
+      "slug": "lesson-39",
+      "title": "程式啟動了嗎？怎麼停止、怎麼看紀錄？",
+      "takeaway": "本機網站啟動後，終端機會一直被占用；看懂畫面上的訊息，就知道它正在執行、已經停止，還是出了錯。",
+      "analogy": "啟動本機網站，像讓店員站上櫃台：他會一直站著等客人，不會自己離開。你要他下班，得明確跟他說（`Ctrl＋C`）；要同時處理別的事，就再找一位店員（再開一個視窗）。",
+      "paragraphs": [
+        "【Windows（PowerShell）／Mac（Terminal＋zsh）】 有些指令執行完就結束，例如 `node -v` 印出版本後，馬上可以輸入下一行。但啟動本機網站的指令，例如本案例的 `npm run dev` 會呼叫專案定義的開發伺服器並持續執行，等待瀏覽器連進來。這時終端機看起來像「卡住」，其實是程式正在工作。",
+        "正在執行的程式叫程序（Process）。這個案例的前景伺服器在 Windows 與 Mac 上都可用 Control＋C 要求中斷；Mac 用的是 Control 鍵。背景服務的停止方式則取決於它由誰管理。直接關掉終端機視窗通常也會讓它停止。需要同時做別的事，就再開一個終端機視窗。",
+        "程式執行時印在畫面上的文字，就是它的紀錄（Log）。啟動成功時，常會顯示本機網址；出錯時，會顯示錯誤訊息。除錯的第一步，就是讀懂這些文字，而不是急著重新執行。"
+      ],
+      "example": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 執行 `npm run dev` 後，畫面出現一個 `http://localhost:` 開頭的網址，之後就沒有動靜。這代表網站已經啟動，正在等待連線；打開瀏覽器輸入這個網址，就能看到網站。",
+      "caution": "- 終端機沒有新訊息，不代表當機。啟動網站的程式本來就會一直執行。\n- 把錯誤訊息貼給 AI 前，先檢查裡面有沒有金鑰、密碼或個人資料，有的話先遮掉。",
+      "keypoints": [
+        "啟動網站的指令會持續執行，終端機被占用是正常的。",
+        "停止程式用 `Ctrl＋C`；需要同時做別的事，就再開一個終端機。",
+        "讀錯誤訊息先找錯誤說明和出錯位置。"
+      ],
+      "exercise": "回想或想像一次「網站打不開」的狀況，依序寫出你會先看終端機的哪些地方，以及每個地方可能告訴你什麼。",
+      "level": "入門",
+      "extra": [
+        {
+          "title": "三種畫面狀態",
+          "text": "- **持續執行中**：顯示啟動訊息或本機網址後沒有回到可輸入的狀態。這是正常的，代表程式正在等待。\n- **已經停止**：畫面又出現可以輸入指令的提示。可能是你按了 `Ctrl＋C`，也可能是程式出錯後自己結束了，往上看最後幾行訊息就知道是哪一種。\n- **出錯**：出現 `Error` 開頭的文字，或一大段標示檔案名稱和行號的訊息。"
+        },
+        {
+          "title": "怎麼讀錯誤訊息",
+          "text": "錯誤訊息常常很長，先找兩個地方：\n\n1. **錯誤類型與說明**：通常是 `Error:` 或類似字樣開頭的那一行，說明發生了什麼事。\n2. **出錯的位置**：列出檔案名稱和行號的那一段，叫做堆疊追蹤（Stack Trace）。要注意方向：Node.js 的錯誤訊息通常越上面越接近出錯的地方；Python 則相反，它會標明「most recent call last」，最後幾行才最接近出錯處。\n\n把這兩部分交給 AI，比只說「它壞了」更容易得到正確的解法。"
+        },
+        {
+          "title": "最常見的錯誤之一：Port 已被占用",
+          "text": "Node.js 的 `EADDRINUSE` 表示它無法綁定目標位址或連接埠，常見原因是另一個程序已佔用。先查實際監聽的程序，確認它是你這次的測試服務才停止，或依專案說明改用另一個埠。看見提示符號只表示前景指令結束，服務是否還在要另測連線。"
+        },
+        {
+          "title": "紀錄不只在終端機裡",
+          "text": "本機開發時，紀錄就是終端機畫面上的文字；網站部署到雲端後，紀錄會在平台的後台，例如 Cloudflare Workers 的 Logs。第 30 課會再教如何同時對照瀏覽器、終端機與平台的紀錄來追查問題。"
+        }
+      ],
+      "walkthrough": {
+        "title": "網站打不開，先看終端機",
+        "context": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 你照 AI 的說明執行了 `npm run dev`，打開瀏覽器卻顯示「無法連上這個網站」。",
+        "steps": [
+          {
+            "label": "看終端機狀態",
+            "text": "畫面已經回到可輸入的提示，代表程式沒有在執行。"
+          },
+          {
+            "label": "往上找錯誤",
+            "text": "最後幾行出現 `EADDRINUSE`。"
+          },
+          {
+            "label": "判斷原因",
+            "text": "想起之前另一個終端機視窗也啟動過同一個網站，還沒有關。"
+          },
+          {
+            "label": "處理後重試",
+            "text": "在那個視窗按 `Ctrl＋C` 停止，再重新啟動，網站就能打開。"
+          }
+        ],
+        "insight": "瀏覽器只告訴你「連不上」，原因往往寫在終端機裡。"
+      },
+      "quiz": {
+        "q": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 執行 `npm run dev` 後，畫面顯示一個本機網址，之後就沒有任何動靜。這代表什麼？",
+        "options": [
+          "程式當機了，應該立刻關掉視窗",
+          "網站正在執行，等待瀏覽器連線",
+          "安裝失敗，需要重新安裝 Node.js"
+        ],
+        "correct": 1,
+        "tip": "啟動網站的程式會持續執行，顯示網址後就在等待連線；要停止時按 `Ctrl＋C`。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "01",
+            "啟動",
+            "輸入啟動指令"
+          ],
+          [
+            "02",
+            "執行中",
+            "顯示網址，等待連線"
+          ],
+          [
+            "03",
+            "停止",
+            "按 Ctrl＋C 或程式出錯結束"
+          ],
+          [
+            "04",
+            "讀紀錄",
+            "從畫面訊息判斷發生了什麼"
+          ]
+        ],
+        "note": "程式可能沒有經過「執行中」就直接出錯停止；這時第 4 步更重要。"
+      },
+      "sources": [
+        [
+          "Node.js · Errors（Common system errors）",
+          "https://nodejs.org/api/errors.html"
+        ],
+        [
+          "Python · http.server（本機網站範例）",
+          "https://docs.python.org/3/library/http.server.html"
+        ],
+        [
+          "npm · [指令與專案 scripts](https://docs.npmjs.com/cli/v11/commands/npm-run/)",
+          "https://docs.npmjs.com/cli/v11/commands/npm-run/"
+        ]
+      ],
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "分清前景指令結束、實際監聽狀態和 EADDRINUSE，先確認占用連接埠的程序身分。"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "name": "Node.js",
+      "desc": "瀏覽器外的 JavaScript 執行環境",
+      "zh": "JavaScript 執行環境",
+      "lesson": "26",
+      "use": "在本機執行建置或後端程式"
+    },
+    {
+      "name": "React",
+      "desc": "UI 函式庫",
+      "zh": "UI 函式庫",
+      "lesson": "26",
+      "use": "重用列表和輸入表單元件"
+    },
+    {
+      "name": "npm",
+      "desc": "JavaScript 套件管理工具",
+      "zh": "套件管理工具",
+      "lesson": "26",
+      "use": "安裝專案需要的 JavaScript 套件"
+    },
+    {
+      "name": "TypeScript",
+      "zh": "TypeScript",
+      "desc": "在 JavaScript 上增加靜態型別檢查能力",
+      "lesson": "26",
+      "use": "開發時檢查型別，外部 API 回傳仍需執行期驗證",
+      "mini": [
+        "靜態型別檢查",
+        "編譯為 JS",
+        "執行期仍需驗證"
+      ]
+    },
+    {
+      "name": "Framework",
+      "zh": "框架",
+      "desc": "提供應用程式組織方式和工具的軟體基礎",
+      "lesson": "26",
+      "use": "選擇適合的 Web Framework"
+    },
+    {
+      "name": "Vite",
+      "zh": "前端開發與建置工具",
+      "desc": "提供開發伺服器和打包流程",
+      "lesson": "26",
+      "use": "執行 npm run dev 預覽"
+    },
+    {
+      "name": "Next.js",
+      "zh": "React 應用框架",
+      "desc": "提供路由與多種渲染和後端能力",
+      "lesson": "26",
+      "use": "建立同時含前後端的網站"
+    },
+    {
+      "name": "PATH",
+      "zh": "程式搜尋路徑",
+      "desc": "終端機尋找程式時會查看的資料夾清單",
+      "use": "剛安裝的工具找不到，重開終端機讓它重新讀取",
+      "lesson": "36",
+      "mini": [
+        "輸入指令",
+        "查 PATH 清單",
+        "找到並執行程式"
+      ]
+    },
+    {
+      "name": "Version",
+      "zh": "版本號碼",
+      "desc": "標示軟體是哪一次發布的編號",
+      "use": "Windows／Mac 用 `node -v` 確認版本符合專案要求",
+      "lesson": "36"
+    },
+    {
+      "name": "Terminal",
+      "zh": "終端機",
+      "desc": "用文字指令操作電腦的視窗",
+      "use": "執行 AI 給的安裝或啟動指令",
+      "lesson": "37",
+      "mini": [
+        "輸入指令",
+        "Shell 解讀",
+        "顯示結果"
+      ]
+    },
+    {
+      "name": "Shell",
+      "zh": "指令解讀程式",
+      "desc": "在終端機裡解讀並執行指令的程式",
+      "use": "Windows 用 PowerShell，Mac 預設用 zsh",
+      "lesson": "37"
+    },
+    {
+      "name": "Working Directory",
+      "zh": "目前工作目錄",
+      "desc": "終端機目前所在的資料夾",
+      "use": "用 `pwd` 確認後再執行安裝指令",
+      "lesson": "37"
+    },
+    {
+      "name": "Dependency",
+      "zh": "依賴套件",
+      "desc": "專案需要用到的外部套件",
+      "use": "AI 建議新增套件前，先確認名稱與必要性",
+      "lesson": "38",
+      "mini": [
+        "專案",
+        "package.json",
+        "安裝的套件"
+      ]
+    },
+    {
+      "name": "Lockfile",
+      "zh": "版本鎖定檔",
+      "desc": "記錄套件管理工具解析出的依賴樹與版本，安裝結果仍可能受平台與設定影響",
+      "use": "存進 Git，讓部署環境裝到相同版本",
+      "lesson": "38"
+    },
+    {
+      "name": ".gitignore",
+      "zh": "Git 排除清單",
+      "desc": "指定 Git 應忽略哪些尚未追蹤的檔案",
+      "use": "確認 .env 不會被上傳",
+      "lesson": "38"
+    },
+    {
+      "name": "Process",
+      "zh": "程序",
+      "desc": "電腦上正在執行的一個程式",
+      "use": "啟動本機網站後，用 Ctrl＋C 停止它",
+      "lesson": "39",
+      "mini": [
+        "啟動指令",
+        "程序執行中",
+        "Ctrl＋C 停止"
+      ]
+    },
+    {
+      "name": "Stack Trace",
+      "zh": "堆疊追蹤",
+      "desc": "錯誤訊息中列出出錯位置與呼叫順序的部分",
+      "use": "把錯誤說明和出錯位置一起交給 AI",
+      "lesson": "39"
+    }
+  ]
+}

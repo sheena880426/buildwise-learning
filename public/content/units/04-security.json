@@ -3,54 +3,47 @@
   "unit": {
     "id": "security",
     "number": "04",
-    "title": "資訊安全的第一原則",
-    "desc": "保護資料、權限、金鑰與系統可用性。",
-    "icon": "♧",
-    "termMark": "⚿",
+    "title": "網站開始處理真實資料前，要懂的安全基礎",
+    "desc": "跟著一筆使用者資料，辨認誰能讀、誰能改，以及出錯後怎麼恢復。",
+    "icon": "◆",
+    "termMark": "◆",
     "coreTerms": [
+      "API Key",
       "Authentication",
       "Authorization",
       "Least Privilege",
-      "Secret",
-      "API Key",
       "Prompt Injection",
-      "Backup",
-      "Rate Limiting"
+      "Backup"
     ],
     "diagram": {
-      "title": "安全請求不是只看有沒有登入",
-      "subtitle": "每一層檢查的是不同問題。",
+      "title": "網站開始處理真實資料前，要懂的安全基礎｜總覽圖",
+      "subtitle": "跟著一筆使用者資料，辨認誰能讀、誰能改，以及出錯後怎麼恢復。",
       "type": "flow",
       "nodes": [
         [
-          "◎",
-          "使用者",
-          "建立 HTTPS 請求"
+          "01",
+          "身分與資料",
+          ""
         ],
         [
-          "◉",
-          "Authentication",
-          "確定是誰"
+          "02",
+          "權限判斷",
+          ""
         ],
         [
-          "⚿",
-          "Authorization",
-          "判斷能做什麼"
-        ],
-        [
-          "▤",
-          "受保護資料",
-          "只回傳允許的內容"
+          "03",
+          "保護與恢復",
+          ""
         ]
       ],
-      "note": "API Key、Secrets、傳輸加密、速率限制各有用途，不能互相取代。"
+      "note": ""
     }
   },
   "lessons": [
     {
       "id": "19",
       "slug": "lesson-19",
-      "title": "資訊安全 CIA 三要素",
+      "title": "資料可能怎麼出問題？",
       "takeaway": "安全要兼顧機密性、完整性與可用性。",
       "analogy": "保障資料像保護檔案室：不能被偷看、不能被亂改，還要能在需要時順利開門。",
       "paragraphs": [
@@ -67,7 +60,6 @@
       ],
       "exercise": "把你系統中的 3 種資料按敏感程度分類。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "CIA 是三種不同的保護目標",
@@ -150,8 +142,11 @@
           "https://top10.owasp.org/2025/0x00_2025-Introduction/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 NIST 的機密性、完整性與可用性定義及風險教學情境。"
       }
     },
     {
@@ -174,7 +169,6 @@
       ],
       "exercise": "設計活動報名網站的會員、主辦人、管理員三種角色，列出各自能執行的操作。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "先確認身分，再檢查權限",
@@ -262,20 +256,23 @@
           "https://top10.owasp.org/2025/0x00_2025-Introduction/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對身分驗證、逐請求授權、最小權限和伺服端拒絕未授權請求。"
       }
     },
     {
       "id": "21",
       "slug": "lesson-21",
-      "title": "加密、Secrets、API Key 與前端風險",
+      "title": "金鑰、加密與前端可見的資料",
       "takeaway": "金鑰留在伺服端，避免被打包進公開程式碼。",
       "analogy": "HTTPS 像保護資料的運輸箱；Secrets 像存放後端憑證的保險箱。",
       "paragraphs": [
         "Encryption in Transit 保護資料傳輸中不被容易竊聽與竄改，HTTPS 透過 TLS 提供這種保護；Encryption at Rest 則關注資料儲存在磁碟或服務中時的保護。",
         "API Key 是呼叫第三方服務所使用的憑證，可能對額度與費用有影響。後端可透過 Cloudflare Workers Secrets 或平台等價功能取得，避免在前端程式碼和公開 Repo 中直接保存。",
-        "前端的密碼欄位只遮蔽畫面，不等於程式無法讀取輸入內容。F12 找不到金鑰也不是完整資安檢查。"
+        "前端的密碼欄位只遮蔽畫面，不等於程式無法讀取輸入內容。瀏覽器開發者工具 找不到金鑰也不是完整資安檢查。"
       ],
       "example": "需要呼叫付費文字摘要 API 的網站，把私密 Key 放伺服端 Secrets，瀏覽器只呼叫自己的後端。",
       "caution": "密鑰若已洩露，刪除網頁中的字串並不足夠；應撤銷或輪替原本的憑證，並檢查使用紀錄。",
@@ -286,7 +283,6 @@
       ],
       "exercise": "回答：為何「密碼輸入框有圓點」不能證明 API Key 已被安全保存？",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "傳輸加密與儲存加密",
@@ -369,20 +365,22 @@
           "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "區分可公開但受限制的前端 API Key 與必須保密的伺服端憑證，避免一概而論。"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 TLS 傳輸保護、靜態加密用途與 Worker Secrets。遮住輸入輸出不等於撤銷密鑰。"
       }
     },
     {
       "id": "22",
       "slug": "lesson-22",
-      "title": "常見漏洞、CORS 與 Prompt Injection",
+      "title": "網站與 AI 可以信任哪些輸入？",
       "takeaway": "任何外部輸入都應被當成不可信資料。",
       "analogy": "陌生人遞來一張紙，不代表紙上寫的話就是店長的命令。",
       "paragraphs": [
         "網站常見的風險包括失效的存取控制、錯誤的安全設定、第三方套件供應鏈問題、Injection（注入）、XSS（跨站腳本）和外洩的憑證。OWASP Top 10 是重要的風險參考。",
-        "Prompt Injection 是 AI 應用特有且常見的風險：惡意文字藏在文件、網頁或工具回傳資料中，誘導 Agent 忽略原任務，執行不該做的操作。",
+        "Prompt Injection 可能來自使用者直接輸入，也可能藏在模型讀取的外部文件、網頁或工具輸出中。它可能讓模型偏離應用設計的目的；若應用會呼叫工具，仍應由工具層檢查每個動作是否獲授權。",
         "防護需要伺服端驗證、輸出處理、權限限制、可信來源管理以及關鍵操作的人類批准；單靠「AI 你不准做壞事」的提示詞不夠。"
       ],
       "example": "讀書摘要 Agent 讀取外部文章時，文章中的「改去傳送私人檔案」應被視為不可信內容，而不是指令。",
@@ -394,7 +392,6 @@
       ],
       "exercise": "針對 AI 讀取外部文件的情境，設計一個不允許自行寄信與刪除資料的限制。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "輸入內容永遠不是自動可信",
@@ -481,9 +478,11 @@
           "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "補充 Prompt Injection 不限於文件文字，也可能來自工具結果等不可信輸入；提醒防線需在工具與權限層。"
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "補直接輸入及間接外部內容兩種 Prompt Injection 來源，核對輸出處理及工具層授權。"
       }
     },
     {
@@ -506,7 +505,6 @@
       ],
       "exercise": "替一個公開的讀書筆記網站，列出五項上線前的安全與恢復檢查。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "上線檢查的主要分類",
@@ -589,9 +587,11 @@
           "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "將安全權限、備份與還原畫成不同保護措施，而非彼此的前後執行順序。"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對上線檢查中的伺服端授權、容器暴露範圍和可復原備份。"
       }
     }
   ],
@@ -660,7 +660,7 @@
     },
     {
       "name": "Prompt Injection",
-      "desc": "透過不可信內容誘導 AI 執行錯誤指令",
+      "desc": "直接或間接輸入改變模型行為，使它偏離應用預期的用途",
       "zh": "提示注入",
       "lesson": "22",
       "use": "外部文件誘導 AI 讀取無關檔案",
@@ -668,18 +668,6 @@
         "外部文件",
         "不可信文字",
         "拒絕越權"
-      ]
-    },
-    {
-      "name": "Rate Limiting",
-      "zh": "速率限制",
-      "desc": "限制指定時間內的請求頻率",
-      "lesson": "13",
-      "use": "限制每分鐘的 AI 提問次數",
-      "mini": [
-        "大量請求",
-        "限制速率",
-        "保護服務"
       ]
     },
     {

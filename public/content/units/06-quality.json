@@ -1,397 +1,54 @@
 {
   "schemaVersion": 1,
   "unit": {
-    "id": "engineering",
-    "number": "05",
-    "title": "Vibe Coding 的軟體工程",
-    "desc": "讓 AI 產出的程式能被驗證與長期維護。",
-    "icon": "⚙",
-    "termMark": "⌥",
+    "id": "quality",
+    "number": "06",
+    "title": "驗證、除錯與可靠上線",
+    "desc": "用可重現的證據，把畫面、請求、資料和發布結果串起來。",
+    "icon": "✓",
+    "termMark": "✓",
     "coreTerms": [
-      "Git",
-      "Commit",
-      "Branch",
-      "Pull Request",
-      "PRD",
-      "Acceptance Criteria",
       "CRUD",
-      "CI/CD"
+      "Debugging",
+      "Unit Test",
+      "CI/CD",
+      "Idempotency",
+      "Transaction"
     ],
     "diagram": {
-      "title": "可維護的 AI 開發流程",
-      "subtitle": "讓修改有依據、有證據，也能回復。",
+      "title": "驗證、除錯與可靠上線｜總覽圖",
+      "subtitle": "用可重現的證據，把畫面、請求、資料和發布結果串起來。",
       "type": "flow",
       "nodes": [
         [
-          "▤",
-          "需求與規格",
-          "列出驗收條件"
+          "01",
+          "資料",
+          ""
         ],
         [
-          "⌥",
-          "Branch / Commit",
-          "隔離並記錄修改"
+          "02",
+          "觀察",
+          ""
         ],
         [
-          "✓",
-          "測試與 Review",
-          "發現錯誤與風險"
+          "03",
+          "驗收",
+          ""
         ],
         [
-          "☁",
-          "部署與監控",
-          "發布、觀察、回復"
+          "04",
+          "發布",
+          ""
         ]
       ],
-      "note": "Pull Request 和自動化測試能減少風險，但仍要驗證實際行為。"
+      "note": ""
     }
   },
   "lessons": [
     {
-      "id": "24",
-      "slug": "lesson-24",
-      "title": "Git、GitHub、Commit、Branch、PR",
-      "takeaway": "版本控制讓你知道改了什麼、可回退到已知正常版本。",
-      "analogy": "Git 像遊戲存檔；Branch 像另外開一條實驗路線。",
-      "paragraphs": [
-        "Git 記錄專案歷史，GitHub 提供遠端協作平台。Commit 是一次有意義的修改紀錄，Branch 是獨立開發線，Pull Request（PR）可讓你先比較、測試和審核變更，再 Merge。",
-        "Vibe Coding 很容易讓 AI 一次修改大量檔案，因此更需要小範圍改動、清楚 Commit 和審核差異（diff）。",
-        "程式的 Git 歷史無法取代資料庫或上傳檔案的備份；應分開管理。"
-      ],
-      "example": "新增「依出版年排序」時先建立 Branch，完成並測試後 Commit，再透過 PR 審查變更。",
-      "caution": "不要把 API Key、.env、私人文件 Commit 到 Repo；刪除最新版本中的內容也可能留在歷史中。",
-      "keypoints": [
-        "Repo＝專案與歷史；Commit＝一次存檔。",
-        "Branch＝平行修改；PR＝審核與整合入口。",
-        "每完成一個可驗證功能就建立清楚的版本點。"
-      ],
-      "exercise": "把「新增排序功能」拆成三個可獨立測試的 Commit。",
-      "level": "入門",
-      "minutes": 11,
-      "extra": [
-        {
-          "title": "Git 其實保存了什麼？",
-          "text": "Git 會記錄受追蹤檔案的修改歷史，讓你比較差異、建立分支及回到先前版本。`git status` 看目前修改狀態、`git diff` 看尚未提交的差異、`git commit` 建立版本點。GitHub 則是常見的遠端託管與協作平台，兩者不是同一種東西。"
-        },
-        {
-          "title": "為什麼 AI 開發更需要 Branch",
-          "text": "讓 Agent 在獨立 Branch 修改一項功能，與已知可用的主分支分開。完成後檢視 Diff、執行測試，再透過 Pull Request 讓變更經過審核與整合。這能降低 AI 一次改掉許多不相關檔案所造成的風險。 技術上 Branch 是指向某次 Commit 的可移動指標，不是自動建立一份獨立資料夾或資料庫副本。"
-        },
-        {
-          "title": "Commit 不是萬能備份",
-          "text": "Git 主要管理程式碼，不會自動保存資料庫的即時資料、雲端 Secrets 或使用者上傳檔案。若 Key 曾提交到 Repo，即使之後刪掉，也可能還留在 Git 歷史中。應使用 .gitignore、防止敏感資訊提交的檢查和金鑰輪替。 Pull Request 是審查流程，不表示測試一定有設定、真的執行或通過；要檢查具體 CI 結果。"
-        },
-        {
-          "title": "良好的修改節奏",
-          "text": "把「新增書目排序」拆成資料處理、API 回應、前端介面及測試等小步驟。每完成一個可以獨立驗證的部分就 Commit，寫清楚為什麼改。比起一天最後才把整個專案一次 Commit，出錯時更容易定位與回復。"
-        }
-      ],
-      "walkthrough": {
-        "title": "文章網站新增標籤功能",
-        "context": "內容網站本來運作正常，新增標籤分類時卻把搜尋功能改壞了。",
-        "steps": [
-          {
-            "label": "建立 Branch",
-            "text": "從穩定版本建立獨立開發分支。"
-          },
-          {
-            "label": "分次 Commit",
-            "text": "先完成資料結構，接著修改介面，每一步都能還原。"
-          },
-          {
-            "label": "提出 PR",
-            "text": "檢查差異、測試結果與是否誤加入秘密。"
-          },
-          {
-            "label": "出錯處理",
-            "text": "撤回有問題的修改或修正，再合併經過驗證的版本。"
-          }
-        ],
-        "insight": "Git 管的是程式版本，正式資料庫中的使用者資料仍需要獨立備份。"
-      },
-      "quiz": {
-        "q": "PR 的主要價值是？",
-        "options": [
-          "讓修改在合併前可審核與測試",
-          "自動永久備份資料庫",
-          "自動隱藏 API Key"
-        ],
-        "correct": 0,
-        "tip": "PR 是變更審核與整合流程。"
-      },
-      "diagram": {
-        "type": "flow",
-        "nodes": [
-          [
-            "⌘",
-            "Branch",
-            "獨立開發功能"
-          ],
-          [
-            "▤",
-            "Commit",
-            "記錄變更"
-          ],
-          [
-            "↗",
-            "Pull Request",
-            "審查與測試"
-          ],
-          [
-            "✓",
-            "Merge",
-            "合併可接受修改"
-          ]
-        ],
-        "note": "Git 的版本歷史可協助回復程式，但不是資料庫備份。"
-      },
-      "sources": [
-        [
-          "Git Book · Branches in a Nutshell",
-          "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
-        ],
-        [
-          "GitHub · About pull requests",
-          "https://docs.github.com/en/pull-requests/get-started/about-pull-requests"
-        ]
-      ],
-      "review": {
-        "date": "2026-11-24",
-        "note": "補充 Git Branch 是指向提交紀錄的可移動指標，PR 本身不能保證已執行測試。"
-      }
-    },
-    {
-      "id": "25",
-      "slug": "lesson-25",
-      "title": "PRD、Specification 與驗收條件",
-      "takeaway": "先定義「什麼才算完成」，再讓 AI 寫程式。",
-      "analogy": "PRD 像房屋需求書；驗收條件是交屋時能逐項檢查的清單。",
-      "paragraphs": [
-        "PRD（產品需求文件）說明使用者、問題、目標、核心流程和範圍。Specification（規格）則將需求轉成可實作的介面、資料和行為規則。",
-        "Acceptance Criteria（驗收條件）要描述可觀察結果，例如「搜尋不存在的商品顯示空結果；API 失敗時不會修改資料」。",
-        "當 AI 被要求「做一個漂亮網站」時，常容易忽略權限、錯誤和資料結構。先要求它列出不確定之處與驗收條件，可以減少反覆返工。"
-      ],
-      "example": "將「讓使用者搜尋圖書」寫成可驗收條件：有效查詢有結果、無結果顯示空狀態、伺服器失敗顯示提示。",
-      "caution": "需求不要一開始過度詳細到限制所有技術選擇；要把真正必要的約束與可驗收結果寫清楚。",
-      "keypoints": [
-        "PRD 定義問題與目標。",
-        "規格定義系統應如何表現。",
-        "驗收條件讓 AI 的完成宣稱可以被檢查。"
-      ],
-      "exercise": "為圖書館書名搜尋功能，寫三個可觀察的驗收條件。",
-      "level": "入門",
-      "minutes": 11,
-      "extra": [
-        {
-          "title": "PRD 先說明問題，不急著指定框架",
-          "text": "產品需求文件要回答：誰遇到什麼問題？需要完成哪些任務？什麼是不在本次範圍內？例如「讀者常找不到是否有空位」比「幫我做 React 網站」更接近真正的需求。技術選擇應在了解資料、權限和維運約束後再決定。"
-        },
-        {
-          "title": "Acceptance Criteria 要可觀察",
-          "text": "「查詢功能正常」太模糊。更好的條件是：「使用者輸入有效書名能看到相關結果；沒有結果時顯示空狀態；API 出錯時顯示重試訊息；查詢不會修改既有資料。」每一條都能實際操作或寫測試驗證。"
-        },
-        {
-          "title": "把例外情況也寫進規格",
-          "text": "規格不只描述正常路徑，還需包括空白輸入、格式錯誤、重複提交、權限不足、第三方 API 不可用，以及資料不存在時怎麼處理。這些不是小細節，而是讓網站在真實世界仍可使用的必要條件。"
-        },
-        {
-          "title": "避免 PRD 變成枷鎖",
-          "text": "不是每個小改都要二十頁文件。對簡單的按鈕樣式調整，一段目標與驗收足夠；對登入、付款和資料搬移則需要更完整的流程、風險、回復與測試設計。重點是讓 AI 與人對「完成」有相同定義。"
-        }
-      ],
-      "walkthrough": {
-        "title": "社區工具借用平台需求",
-        "context": "團隊想做工具借用網站，但只說「能借東西」還不足以讓 AI 寫對。",
-        "steps": [
-          {
-            "label": "定義角色",
-            "text": "列出借用者與管理員能做的操作。"
-          },
-          {
-            "label": "寫業務規則",
-            "text": "明定可借數量、借期、逾期、重複預約如何處理。"
-          },
-          {
-            "label": "列驗收條件",
-            "text": "例如同一工具同時被兩人預約，只能成功一筆。"
-          },
-          {
-            "label": "確認範圍",
-            "text": "先做借用與歸還，通知和付款留到下一階段。"
-          }
-        ],
-        "insight": "PRD 定義做什麼，Acceptance Criteria 定義如何證明做到了。"
-      },
-      "quiz": {
-        "q": "哪個驗收條件更清楚？",
-        "options": [
-          "網站要好用",
-          "搜尋無結果時顯示空狀態",
-          "請 AI 自己決定一切"
-        ],
-        "correct": 1,
-        "tip": "驗收條件應可操作、可觀察。"
-      },
-      "diagram": {
-        "type": "flow",
-        "nodes": [
-          [
-            "◎",
-            "使用者需求",
-            "想解決什麼"
-          ],
-          [
-            "▤",
-            "PRD / Spec",
-            "明確定義功能"
-          ],
-          [
-            "✓",
-            "驗收條件",
-            "可測量的完成標準"
-          ]
-        ],
-        "note": "「做得好用」不如「空結果時出現明確提示」容易驗證。"
-      },
-      "sources": [
-        [
-          "GitHub · Using Issues",
-          "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues"
-        ],
-        [
-          "GitHub · About pull requests",
-          "https://docs.github.com/en/pull-requests/get-started/about-pull-requests"
-        ]
-      ],
-      "review": {
-        "date": "2026-11-24"
-      }
-    },
-    {
-      "id": "26",
-      "slug": "lesson-26",
-      "title": "JavaScript、TypeScript、Node.js 與框架",
-      "takeaway": "語言、執行環境、函式庫與框架是不同層級。",
-      "analogy": "JavaScript 是語言；Node.js 是能執行它的環境；React 像可組合的介面零件。",
-      "paragraphs": [
-        "JavaScript 是程式語言。TypeScript 在 JavaScript 上加入靜態型別檢查，協助更早發現某些程式錯誤。Node.js 讓 JavaScript 能在瀏覽器外執行。",
-        "React 是 UI 函式庫；Next.js 是基於 React 的 Web Framework；Vite 是常見的前端開發／建置工具。npm 是 JavaScript 套件管理工具，package.json 記錄專案設定與依賴。",
-        "npm install 通常安裝依賴；npm run dev 執行 package.json 所定義的 dev script。不是每個專案都用 npm，也不保證 dev 的行為完全一樣。"
-      ],
-      "example": "接手一個 React + Vite 專案，先讀 `package.json`，了解啟動和建置指令，再決定是否需要新套件。",
-      "caution": "不要為了追求最新技術就頻繁更換框架；變更會帶來依賴與維護成本。",
-      "keypoints": [
-        "語言≠Runtime≠Framework≠Package Manager。",
-        "package.json 是理解 JavaScript 專案的重要入口。",
-        "選擇簡單、可維護的技術比名稱流行更重要。"
-      ],
-      "exercise": "在一個範例專案中找到 package.json，指出它使用的 dev 與 build scripts。",
-      "level": "入門",
-      "minutes": 11,
-      "extra": [
-        {
-          "title": "五個常被混用的層級",
-          "text": "JavaScript 是語言；TypeScript 是帶有靜態型別檢查的擴充語言；Node.js 是常見的 JavaScript 執行環境；React 是 UI 函式庫；Next.js 是基於 React 的框架；npm 是套件管理工具。它們不是互相競爭的同類產品。 TypeScript 主要在編譯／開發時執行靜態檢查，不會自動驗證外部 API 或使用者在執行時傳來的真實資料。React 的瀏覽器端程式可在瀏覽器執行；Node.js 常用於工具、建置或伺服端，不是 React 執行的唯一途徑。"
-        },
-        {
-          "title": "package.json 是專案地圖",
-          "text": "打開 package.json，先看 `scripts`（怎麼啟動開發和建置）、`dependencies`（正式依賴）、`devDependencies`（開發工具）。執行 `npm run dev` 會呼叫專案定義的指令，不保證每個專案都啟動相同 Port 或使用相同框架。"
-        },
-        {
-          "title": "框架會帶來什麼取捨",
-          "text": "單純的內容網站可能只要 HTML 或靜態網站產生器；複雜互動介面可能適合 React；需要伺服端路由與渲染時，可評估更完整框架。框架提升生產力，也增加依賴與升級維護成本，應按照需求選擇。"
-        },
-        {
-          "title": "套件更新不只是按最新版",
-          "text": "依賴鎖定檔有助於讓安裝結果更可重現。升級主版本可能帶來不相容變更，應先在測試環境更新、閱讀變更紀錄、執行測試，再決定部署。不要把 AI 建議的每次 `npm install` 當成無風險操作。"
-        }
-      ],
-      "walkthrough": {
-        "title": "新聞閱讀網站選擇前端工具",
-        "context": "一個小型新聞整理網站要有分類、收藏與搜尋，但目前沒有會員登入需求。",
-        "steps": [
-          {
-            "label": "先看需求",
-            "text": "內容多、互動不複雜時，可優先選擇簡單的靜態生成方案。"
-          },
-          {
-            "label": "理解分工",
-            "text": "JavaScript 是語言；Node.js 常用於建置和開發工具；React 是 UI 函式庫。"
-          },
-          {
-            "label": "判斷框架",
-            "text": "只有在需要路由、伺服端渲染或較完整架構時才評估較重框架。"
-          },
-          {
-            "label": "確認維護",
-            "text": "檢查套件依賴、更新成本與託管平台的相容性。"
-          }
-        ],
-        "insight": "工具越流行不代表越適合；以需求和團隊能力決定複雜度。"
-      },
-      "quiz": {
-        "q": "npm run dev 會做什麼？",
-        "options": [
-          "執行 package.json 的 dev script",
-          "永遠開在 3000",
-          "一定部署到正式環境"
-        ],
-        "correct": 0,
-        "tip": "具體內容由專案的 script 定義。"
-      },
-      "diagram": {
-        "type": "grid",
-        "nodes": [
-          [
-            "⌘",
-            "JavaScript",
-            "程式語言"
-          ],
-          [
-            "▤",
-            "Node.js",
-            "JS 執行環境"
-          ],
-          [
-            "▦",
-            "npm",
-            "套件管理工具"
-          ],
-          [
-            "▣",
-            "React",
-            "瀏覽器 UI 函式庫"
-          ]
-        ],
-        "note": "四者不是「JavaScript → Node.js → npm → React」的單向請求流程。TypeScript 是加入靜態型別檢查的語言工具，並不自動驗證執行期輸入。"
-      },
-      "sources": [
-        [
-          "Node.js · Introduction",
-          "https://nodejs.org/learn/getting-started/introduction-to-nodejs"
-        ],
-        [
-          "TypeScript · Handbook",
-          "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
-        ],
-        [
-          "React · Learn",
-          "https://react.dev/learn"
-        ],
-        [
-          "npm · npm run",
-          "https://docs.npmjs.com/cli/v11/commands/npm-run/"
-        ]
-      ],
-      "review": {
-        "date": "2026-11-24",
-        "note": "更正 JS、Node.js、npm、React 圖中錯誤的線性關係；改成並列不同技術角色，指出 TS 靜態檢查不等於執行期驗證。"
-      }
-    },
-    {
       "id": "27",
       "slug": "lesson-27",
-      "title": "資料庫設計、CRUD、關聯與 Migration",
+      "title": "改欄位之前，先看資料怎麼存",
       "takeaway": "資料結構會決定系統能否長期保持正確。",
       "analogy": "圖書館不能只記「有這本書」，還要區分實體館藏、借閱者與每一次借閱紀錄。",
       "paragraphs": [
@@ -408,7 +65,6 @@
       ],
       "exercise": "設計圖書館的 Books、Copies、Loans 三張表，列出主鍵與關聯。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "從實體和關係開始",
@@ -496,15 +152,17 @@
           "https://www.postgresql.org/docs/current/transaction-iso.html"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "修正 Transaction 名詞原有「保證同一座位不會賣兩次」的錯誤；說明需交易隔離、約束與並發控制；修正概念圖。"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對資料庫約束、交易及隔離層級，只有先查再寫或只使用交易不足以保證不超賣。"
       }
     },
     {
       "id": "28",
       "slug": "lesson-28",
-      "title": "Debugging、Console、Network、Logs",
+      "title": "用 Console、Network 和 Logs 追一個錯誤",
       "takeaway": "除錯靠證據，不靠不斷重寫。",
       "analogy": "醫生會先量體溫找症狀，工程師也應先取得錯誤訊息。",
       "paragraphs": [
@@ -521,8 +179,11 @@
       ],
       "exercise": "為「按鈕沒有回應」建立一個 4 步驟排查順序。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
+        {
+          "title": "Windows 與 Mac 看的是同一筆請求",
+          "text": "以 Chrome 為例，兩個系統都能從「更多工具 → 開發人員工具」找到 Network。Mac 使用 Safari 時，可從設定的進階選項啟用開發功能，再從「開發」選單開啟網頁檢閱器。讀範例時看請求網址、狀態和回應即可。"
+        },
         {
           "title": "先重現，再判斷",
           "text": "遇到搜尋按鈕失效，先精確記下操作步驟、輸入值與環境。觀察問題是否每次都發生，再查看 Console 有沒有 JavaScript Error、Network 是否送出請求及收到什麼狀態碼。不要在還沒有線索時就要求 AI 全面重寫。"
@@ -609,14 +270,17 @@
           "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 Chrome Network 和 Workers Logs 的證據範圍，跨服務以關聯資訊比對請求。"
       }
     },
     {
       "id": "29",
       "slug": "lesson-29",
-      "title": "Testing、QA 與回歸測試",
+      "title": "測試、QA 與回歸測試",
       "takeaway": "功能看起來正常不等於真的通過測試。",
       "analogy": "試一條路線能走，不代表每條路、雨天或尖峰時段都沒問題。",
       "paragraphs": [
@@ -633,7 +297,6 @@
       ],
       "exercise": "為書目搜尋列出一個正常案例、兩個邊界案例和一個 API 失敗案例。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "測試不是「點一次成功」",
@@ -716,15 +379,17 @@
           "https://docs.github.com/en/actions/get-started/continuous-integration"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "將 Unit／Integration／E2E 測試改為並列種類，不暗示必須依序執行。"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對單元、整合、端到端與回歸測試各自涵蓋的行為。"
       }
     },
     {
       "id": "30",
       "slug": "lesson-30",
-      "title": "Development、Staging、Production 與 CI/CD",
+      "title": "從測試環境到正式環境",
       "takeaway": "測試環境與正式資料應分開。",
       "analogy": "先在排演舞台測試，再把經過確認的版本帶上正式舞台。",
       "paragraphs": [
@@ -741,7 +406,6 @@
       ],
       "exercise": "假設要修改課程預約規則，說明先在哪個環境測試，以及何時部署到正式環境。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "環境分離為了降低失誤範圍",
@@ -757,7 +421,7 @@
         },
         {
           "title": "回復要和資料變更一起設計",
-          "text": "程式版本可以回退，不代表資料庫可以隨意倒退。若修改了 Schema 或大量正式資料，必須考慮相容性、備份與還原計畫。小型個人網站可以先從最基本的分支測試與人工部署建立紀律。"
+          "text": "程式版本可以回退，不代表資料庫可以隨意倒退。若修改了 Schema 或大量正式資料，必須考慮相容性、備份與還原計畫。小型個人網站可以先從最基本的分支測試與人工部署建立紀律。 例如 Cloudflare Workers 若遇到目標版本所需的資源已被刪除或修改，可能拒絕回版。演練時應分別驗證程式版本、資源綁定和資料復原。"
         }
       ],
       "walkthrough": {
@@ -829,14 +493,17 @@
           "https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24"
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "補 Cloudflare Worker 的目標版本可能因綁定資源變更而不能回版，程式、資源及資料各自驗證。"
       }
     },
     {
       "id": "31",
       "slug": "lesson-31",
-      "title": "Reliability、Retry、Idempotency、Monitoring",
+      "title": "送出兩次，會不會產生兩筆訂單？",
       "takeaway": "真實系統必須預期網路、API 和使用者操作會失敗。",
       "analogy": "同一張票重複掃描不應讓兩個人入場；臨時斷訊也要有恢復方案。",
       "paragraphs": [
@@ -853,7 +520,6 @@
       ],
       "exercise": "替課程預約的「確認席位」設計去重方法，避免重複提交占用兩個名額。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "可靠性不等於永不出錯",
@@ -939,223 +605,134 @@
         [
           "Cloudflare · Workers Logs",
           "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
+        ],
+        [
+          "Stripe · 冪等請求",
+          "https://docs.stripe.com/api/idempotent_requests"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "重畫 Retry 和 Idempotency 的請求處理圖，將監控從同步執行鏈中抽離；補充 Key 需在重試時沿用。"
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對冪等性、重試和紀錄。範例的識別碼、資料庫約束與授權需在實際應用一起驗證。"
       }
     },
     {
-      "id": "32",
-      "slug": "lesson-32",
-      "title": "System Architecture、Scalability 與技術取捨",
-      "takeaway": "模組清楚、擴充容易，不等於一開始就要微服務。",
-      "analogy": "先建立可增加書架的圖書室，不用第一天就規劃一座國家圖書館。",
+      "id": "35",
+      "slug": "lesson-35",
+      "title": "第一階段自我檢查與選課",
+      "takeaway": "先建立排錯與版本能力，再增加工程複雜度。",
+      "analogy": "先學會安全騎單車和保養，再研究專業賽車的複雜設備。",
       "paragraphs": [
-        "Architecture（系統架構）是決定模組如何分工和溝通的設計。Scalability（容量可擴展性）主要指系統面對更多使用者、流量或工作量時，能藉資源或架構調整維持服務能力；Extensibility／Maintainability 才較接近「日後能否容易新增教材或功能」。兩者相關，但不是同義詞。",
-        "對知識學習網站而言，內容擴充比高並發流量更可能是第一個需求：應將文章與介面分離，使用分類、標籤、slug 和版本資訊，新增內容才不需每次改導航程式。",
-        "早期可優先使用靜態內容網站、少量 JavaScript 與簡單儲存。只有需要跨設備同步、帳號與多人權限時，再加入登入和資料庫。"
+        "階段一：能看懂基本網站架構、使用 Git 保存版本、從 Network 和 Console 取得錯誤證據，並能以明確驗收條件請 AI 修改。",
+        "階段二：能設計資料表與 API、明確登入與授權、處理錯誤，寫基本測試，並避免修改破壞正式資料。",
+        "階段三：能管理 Dev/Staging/Prod、CI/CD、備份、Monitoring、用量與成本；再視需求選擇進階架構。"
       ],
-      "example": "一個知識庫透過 Markdown、分類與標籤新增文章，不需要每次增加教材就重新修改網站選單程式。",
-      "caution": "不要混淆高流量 Scalability 與內容／功能 Extensibility；過早導入 Kubernetes、微服務與大量資料庫，會增加維護、資安與部署成本。",
+      "example": "先做可搜尋的閱讀清單，再加入會員和資料庫，最後才加入 CI/CD、監控與跨裝置同步。",
+      "caution": "自學時不要追求「知道最多名詞」，先確認自己能否解釋、實作、排錯和還原。",
       "keypoints": [
-        "先確認要擴充的是內容、功能還是流量。",
-        "分離內容與程式，比堆疊技術更重要。",
-        "以現在能維護的最簡單方案開始。"
+        "優先學 Git、Debugging、PRD/驗收。",
+        "安全權限和資料結構應隨專案同步建立。",
+        "等真有需要再學 Kubernetes、微服務等進階技術。"
       ],
-      "exercise": "列出你希望學習網站未來能新增的 3 種內容類型。",
+      "exercise": "替自己寫下三個可驗收的學習成果：一個懂觀念、一個會實作、一個能排錯。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
-          "title": "Scalability 其實有不同方向",
-          "text": "Scalability 通常討論可承受的流量、資料量或工作負載，可能涉及水平／垂直擴展；新增課程是否容易，應另以 Extensibility（易擴充性）與 Maintainability（易維護性）衡量。對自學網站來說，先建立清楚內容模型、分類規則與可維護的內容管線，通常比一開始導入微服務更重要。"
+          "title": "讀到這裡，可以怎麼選下一門課？",
+          "text": "想看懂 AI 的改動，接單元 07；用 Workers 想理解費用與儲存，接單元 09；需要自己維護主機，先讀單元 08 的容器概念，再接單元 10。處理會員或 AI 工具權限時，再對照單元 11、12。"
         },
         {
-          "title": "內容模型讓新增章節不用改程式",
-          "text": "每篇文章至少可定義 slug、標題、摘要、分類、標籤、難度、預估閱讀時間、先備章節與更新日期。網站從內容資料自動產生清單、導覽與搜尋索引。這樣新增一堂課，只需補進內容檔，通常不必重寫首頁和側邊欄。"
+          "title": "階段一：建立可控制的開發循環",
+          "text": "先能解釋 Request、API、前後端與 Port，懂得建立 Git Repo、讀 Console / Network、記錄可驗收需求。練習做一個不用登入的待辦清單或閱讀清單，能在本機執行並保存可回復版本，已經是很好的起點。"
         },
         {
-          "title": "模組化不是拆得越細越好",
-          "text": "如果程式只有幾頁，過多抽象層反而讓 AI 難以理解。當功能開始重複或互相牽連，再把資料存取、UI 元件和業務規則分開。好的架構是讓修改影響範圍更清楚，而不是只追求最新名詞。"
+          "title": "階段二：建立完整資料服務",
+          "text": "再加入資料庫、CRUD、輸入驗證、登入與授權，為重要流程補上測試。可以嘗試做有會員帳號的書單系統，要求使用者只能修改自己的資料，並測試 API 失敗與重複提交時的行為。"
         },
         {
-          "title": "何時才需要更複雜技術",
-          "text": "當真實觀測顯示流量、資料量或團隊協作已超出現有方案的能力，再評估資料庫分片、背景佇列或服務拆分。過早使用 Kubernetes、微服務和大量雲端產品，可能在需求尚未被證明前先付出高維護成本。"
+          "title": "階段三：維持正式上線的可靠性",
+          "text": "學習 Development / Staging / Production 的分工，設定 CI、自動化測試、Secrets、備份、錯誤記錄與用量監控。這時再思考自動部署、較複雜的架構和跨裝置同步，能避免還沒理解基礎就背負大量服務成本。"
+        },
+        {
+          "title": "用驗收成果判斷是否真的學會",
+          "text": "不要只看「知道多少名詞」，而要問自己：能否畫出資料流？能否找出一個真實錯誤的線索？能否讓 AI 小幅修正並驗證？能否回到上一個正常版本？能做到這些，才算真正把觀念轉成能力。"
         }
       ],
       "walkthrough": {
-        "title": "大型線上知識庫成長",
-        "context": "一個原本只有 10 篇文章的科普網站，兩年後增加到 800 篇。",
+        "title": "從待辦清單學到多人協作",
+        "context": "新手想從一個小工具開始，逐步建立可以正式使用的系統。",
         "steps": [
           {
-            "label": "先分內容與介面",
-            "text": "每篇文章以結構化資料儲存標題、分類、標籤與正文。"
+            "label": "第一階段",
+            "text": "完成可新增與篩選的本機待辦清單，使用 Git 管理版本。"
           },
           {
-            "label": "自動產生目錄",
-            "text": "網站依分類資料建立清單，不在首頁手動寫死 800 個連結。"
+            "label": "第二階段",
+            "text": "加入後端與資料庫，設計每位使用者只能操作自己資料的權限。"
           },
           {
-            "label": "改善查詢",
-            "text": "必要時加入搜尋索引、分頁與快取。"
+            "label": "第三階段",
+            "text": "拆分測試與正式環境，加入備份、監控與部署回復流程。"
           },
           {
-            "label": "適時擴充",
-            "text": "只有在真實流量或維護痛點出現時，才升級架構。"
+            "label": "自我檢查",
+            "text": "每次升級都能說出資料去哪裡、誰能修改、錯了如何恢復。"
           }
         ],
-        "insight": "能方便新增 800 篇文章，主要是內容模型與可維護性的成果；能在流量增加時維持速度與可靠性，才是容量 Scalability 的核心問題。"
+        "insight": "學習順序應從「看懂與驗證」走向「維護與擴充」，而不是一次學最多工具。"
       },
       "quiz": {
-        "q": "對知識庫而言，哪個更有助於內容擴充？",
+        "q": "判斷學會 Vibe Coding 的好指標是？",
         "options": [
-          "文章資料與 UI 分離",
-          "每加一篇都重寫首頁",
-          "一開始部署 Kubernetes"
+          "能解釋、驗證、排錯和回復",
+          "記最多名詞",
+          "會裝最多框架"
         ],
         "correct": 0,
-        "tip": "結構化內容模型讓新增教材更容易。"
+        "tip": "把知識用在可重現的開發流程上。"
       },
       "diagram": {
         "type": "flow",
         "nodes": [
           [
-            "◎",
-            "使用者介面",
-            "責任清楚"
+            "①",
+            "看懂網站",
+            "理解請求與資料"
           ],
           [
-            "⌘",
-            "API 模組",
-            "處理業務邏輯"
+            "②",
+            "做出工具",
+            "建立小型完整功能"
           ],
           [
-            "▤",
-            "資料與儲存",
-            "可維護結構"
-          ],
-          [
-            "↗",
-            "擴充能力",
-            "按需求擴充"
+            "③",
+            "維護系統",
+            "測試部署與安全"
           ]
         ],
-        "note": "容量 Scalability 關注負載成長；內容與功能 Extensibility 關注設計是否方便擴充。先用簡單清楚的模組分工，再以測量結果決定是否擴容。"
+        "note": "學習以能實際運作、解釋原理、排查問題作為成果。"
       },
       "sources": [
         [
-          "Astro · Content Collections",
-          "https://docs.astro.build/en/guides/content-collections/"
+          "MDN · How the Web Works",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
         ],
         [
-          "Cloudflare · Workers limits（容量）",
-          "https://developers.cloudflare.com/workers/platform/limits/"
+          "Git Book · Branches",
+          "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
         ]
       ],
+      "minutes": 11,
       "review": {
-        "date": "2026-11-24",
-        "note": "區分 Scalability（容量／負載擴展）與 Extensibility（新增教材／功能的擴充便利性），修正原先混用定義。"
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "以 web 請求和 Git 分支文件核對入門重點。選課順序屬教材建議。"
       }
     }
   ],
   "terms": [
-    {
-      "name": "Git",
-      "desc": "版本控制工具",
-      "zh": "版本控制工具",
-      "lesson": "24",
-      "use": "紀錄每次可回復的修改",
-      "mini": [
-        "修改檔案",
-        "Commit",
-        "版本歷史"
-      ]
-    },
-    {
-      "name": "Repository",
-      "desc": "專案和版本紀錄的容器",
-      "zh": "程式碼儲存庫",
-      "lesson": "24",
-      "use": "保存專案與版本歷史"
-    },
-    {
-      "name": "Commit",
-      "desc": "一次有意義的版本存檔",
-      "zh": "提交紀錄",
-      "lesson": "24",
-      "use": "完成一項功能後建立版本節點"
-    },
-    {
-      "name": "Branch",
-      "desc": "指向 Commit 的可移動指標，方便建立獨立開發線",
-      "zh": "開發分支",
-      "lesson": "24",
-      "use": "在功能分支上編輯並測試，但不會自動複製資料庫",
-      "mini": [
-        "Main",
-        "功能分支",
-        "Merge"
-      ]
-    },
-    {
-      "name": "Pull Request",
-      "desc": "提出修改供審核與整合",
-      "zh": "合併請求",
-      "lesson": "24",
-      "use": "審查並整合程式修改",
-      "mini": [
-        "功能分支",
-        "PR 審查",
-        "合併"
-      ]
-    },
-    {
-      "name": "PRD",
-      "desc": "產品需求文件",
-      "zh": "產品需求文件",
-      "lesson": "25",
-      "use": "描述借用系統的使用者和規則",
-      "mini": [
-        "需求",
-        "可驗證規格",
-        "功能實作"
-      ]
-    },
-    {
-      "name": "Acceptance Criteria",
-      "desc": "可觀察的完成／驗收標準",
-      "zh": "驗收條件",
-      "lesson": "25",
-      "use": "同一工具不可被重複預約",
-      "mini": [
-        "需求描述",
-        "可測試條件",
-        "驗收結果"
-      ]
-    },
-    {
-      "name": "Node.js",
-      "desc": "瀏覽器外的 JavaScript 執行環境",
-      "zh": "JavaScript 執行環境",
-      "lesson": "26",
-      "use": "在本機執行建置或後端程式"
-    },
-    {
-      "name": "React",
-      "desc": "UI 函式庫",
-      "zh": "UI 函式庫",
-      "lesson": "26",
-      "use": "重用列表和輸入表單元件"
-    },
-    {
-      "name": "npm",
-      "desc": "JavaScript 套件管理工具",
-      "zh": "套件管理工具",
-      "lesson": "26",
-      "use": "安裝專案需要的 JavaScript 套件"
-    },
     {
       "name": "CRUD",
       "desc": "新增、讀取、修改、刪除",
@@ -1227,7 +804,7 @@
     },
     {
       "name": "Idempotency",
-      "desc": "重複同操作不造成不當重複結果",
+      "desc": "重複同一請求的預期作用與只執行一次相同；回應內容未必相同",
       "zh": "冪等性",
       "lesson": "31",
       "use": "重試同一預約時沿用操作 ID，後端可靠去重避免重複建立",
@@ -1236,51 +813,6 @@
         "後端去重",
         "一次業務效果"
       ]
-    },
-    {
-      "name": "Scalability",
-      "desc": "系統面對更大流量或工作負載時，能有效擴大服務能力",
-      "zh": "可擴充性",
-      "lesson": "32",
-      "use": "訪客量成長時透過快取、增加資源或分散負載維持回應速度",
-      "mini": [
-        "流量增加",
-        "增加服務資源",
-        "維持服務能力"
-      ]
-    },
-    {
-      "name": "TypeScript",
-      "zh": "TypeScript",
-      "desc": "在 JavaScript 上增加靜態型別檢查能力",
-      "lesson": "26",
-      "use": "開發時檢查型別，外部 API 回傳仍需執行期驗證",
-      "mini": [
-        "靜態型別檢查",
-        "編譯為 JS",
-        "執行期仍需驗證"
-      ]
-    },
-    {
-      "name": "Framework",
-      "zh": "框架",
-      "desc": "提供應用程式組織方式和工具的軟體基礎",
-      "lesson": "26",
-      "use": "選擇適合的 Web Framework"
-    },
-    {
-      "name": "Vite",
-      "zh": "前端開發與建置工具",
-      "desc": "提供開發伺服器和打包流程",
-      "lesson": "26",
-      "use": "執行 npm run dev 預覽"
-    },
-    {
-      "name": "Next.js",
-      "zh": "React 應用框架",
-      "desc": "提供路由與多種渲染和後端能力",
-      "lesson": "26",
-      "use": "建立同時含前後端的網站"
     },
     {
       "name": "Schema",
@@ -1292,14 +824,14 @@
     {
       "name": "Primary Key",
       "zh": "主鍵",
-      "desc": "唯一辨識資料表中每一筆紀錄的欄位",
+      "desc": "唯一識別表格中每筆紀錄的一欄或多欄",
       "lesson": "27",
       "use": "每本實體館藏有唯一 copy_id"
     },
     {
       "name": "Foreign Key",
       "zh": "外鍵",
-      "desc": "指向另一張表紀錄的欄位約束",
+      "desc": "要求欄位值符合這張表或其他表中被參照記錄的約束",
       "lesson": "27",
       "use": "loan.copy_id 對應 Copy 表"
     },
@@ -1377,11 +909,11 @@
       "use": "新版本壞掉時回到穩定版"
     },
     {
-      "name": "Pull Request Review",
-      "zh": "程式碼審查",
-      "desc": "檢查程式修改差異、測試與安全風險",
-      "lesson": "24",
-      "use": "審核加入的新登入功能"
+      "name": "Milestone",
+      "zh": "里程碑",
+      "desc": "用來衡量專案進展的重要節點",
+      "lesson": "35",
+      "use": "完成第一個可在手機使用的版本"
     }
   ]
 }
