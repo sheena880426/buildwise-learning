@@ -188,7 +188,17 @@ body[data-theme="night"] .glossary-collapsed-note{
 .viz-relations li{padding:8px 0;border-bottom:1px solid var(--line)}
 .viz-relations span{color:var(--muted);padding:0 .5em}
 body[data-theme="night"] .reader>.actions .btn-outline,
+body[data-theme="night"] .reader>.article-actions .btn-outline,
 body[data-theme="night"] .reader>.actions .font-controls span{color:#DFCFF3}
 
 .article-pager-top{margin:0 0 16px}
-.article-pager .pager{min-width:0;max-width:50%;overflow-wrap:anywhere}
+.article-pager .pager{
+  min-width:0;
+  max-width:50%;
+  overflow-wrap:anywhere;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:var(--muted);
+}
+.article-pager .pager:disabled{cursor:default}
