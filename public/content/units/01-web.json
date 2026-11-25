@@ -152,7 +152,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/HTTP"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "HTTP 請求由用戶端提出，服務端可依需要使用資料庫或外部 API，再回應用戶端。"
+      }
     },
     {
       "id": "02",
@@ -260,7 +265,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "HTML 結構、CSS 樣式及 JavaScript 行為各自核對。靜態發布的頁面仍可在瀏覽器執行 JavaScript。"
+      }
     },
     {
       "id": "03",
@@ -364,7 +374,12 @@
           "https://developers.cloudflare.com/workers/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對軟體和硬體兩種 web server 用法，以及代管環境和發布動作的區別。"
+      }
     },
     {
       "id": "04",
@@ -374,7 +389,7 @@
       "analogy": "網域像店名、IP 像網路地址、DNS 像地址查詢服務。",
       "paragraphs": [
         "IP Address 用於網路通訊與路由。家中常見的 192.168.x.x 是私有網路地址；私有 IP 通常不能直接作為網際網路上的公開目的地。",
-        "Domain 是人類容易記住的網域名稱。DNS 將網域名稱解析成合適的網路資訊，例如 IP 位址。URL 則包含通訊協定、主機、選用的 Port、路徑及查詢參數。",
+        "Domain 是便於記憶的網域名稱。DNS 可查詢多種類型的記錄，例如 IPv4 或 IPv6 位址。網頁 URL 以 `http` 或 `https` 為協定，包含主機，也可以帶連接埠、路徑、查詢參數或片段。",
         "例如 https://example.com/api/search?q=egg：https 是通訊協定、example.com 是主機名稱、/api/search 是路徑、q=egg 是查詢條件。"
       ],
       "example": "輸入 `https://example.org/books?q=history`，DNS 協助查找主機的位址，網站則依路徑和參數回傳書目結果。",
@@ -469,11 +484,16 @@
           "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
         ],
         [
-          "MDN · URI reference",
+          "MDN · URI 標準與網頁 URL",
           "https://developer.mozilla.org/en-US/docs/Web/URI"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "區分 DNS 記錄、主機和整個網頁 URL，並補足連接埠、查詢參數及片段等組成。"
+      }
     },
     {
       "id": "05",
@@ -502,7 +522,7 @@
         },
         {
           "title": "localhost 為什麼無法直接分享？",
-          "text": "localhost 代表目前使用的設備，常解析到 127.0.0.1 或 ::1。你在筆電打開 localhost:8000，連的是筆電自己；手機輸入同樣網址，連的卻是手機自己。若服務僅綁定 loopback（回環）位址，即使同個 Wi-Fi 上另一台設備知道你的私有 IP，也無法直接存取。"
+          "text": "localhost 是特殊用途名稱，指向目前程式所在網路環境的回環介面，常解析到 IPv4 的 `127.0.0.1` 或 IPv6 的 `::1`。容器裡的 `localhost` 通常指容器自己。你在筆電打開 localhost:8000，連的是筆電自己；手機輸入同樣網址，連的卻是手機自己。若服務僅綁定 loopback（回環）位址，即使同個 Wi-Fi 上另一台設備知道你的私有 IP，也無法直接存取。"
         },
         {
           "title": "綁定地址比 Port 號碼更重要",
@@ -510,7 +530,7 @@
         },
         {
           "title": "安全的本機練習",
-          "text": "為了避免誤將檔案暴露給其他設備，本機 Python 範例可用 【Windows（PowerShell，已安裝提供 py 啟動器的 Python 3）】 `py -3 -m http.server 8000 --bind 127.0.0.1`；【Mac（Terminal＋zsh，已安裝 Python 3）】 `python3 -m http.server 8000 --bind 127.0.0.1`，再用瀏覽器開啟 localhost:8000。請在專門的測試資料夾執行，切勿在放有 .env、私人文件或機密檔案的資料夾公開檔案服務。"
+          "text": "為了避免誤將檔案暴露給其他設備，本機 Python 範例可用 【Windows（PowerShell，已安裝提供 py 啟動器的 Python 3）】 `py -3 -m http.server 8000 --bind 127.0.0.1`；【Mac（Terminal＋zsh，已安裝 Python 3）】 `python3 -m http.server 8000 --bind 127.0.0.1`，再用瀏覽器開啟 `http://127.0.0.1:8000`，與本例的 IPv4 綁定位址一致。請在專門的測試資料夾執行，切勿在放有 .env、私人文件或機密檔案的資料夾公開檔案服務。"
         }
       ],
       "walkthrough": {
@@ -579,9 +599,18 @@
         [
           "Python · 平台啟動器：[Windows](https://docs.python.org/3/using/windows.html)／[macOS](https://docs.python.org/3/using/mac.html)",
           "https://docs.python.org/3/using/windows.html"
+        ],
+        [
+          "IETF RFC 6761 · localhost 回環名稱",
+          "https://www.rfc-editor.org/rfc/rfc6761.html#section-6.3"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 IPv4／IPv6 回環及監聽範圍。IPv4 綁定例改用同一個 IPv4 位址開啟。"
+      }
     },
     {
       "id": "06",
@@ -687,9 +716,18 @@
         [
           "MDN · TLS security",
           "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
+        ],
+        [
+          "IETF RFC 9110 · HTTP 語意",
+          "https://www.rfc-editor.org/rfc/rfc9110.html"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 HTTPS 的 TLS 傳輸與伺服器驗證，以及狀態碼的用途和授權的獨立性。"
+      }
     },
     {
       "id": "07",
@@ -698,7 +736,7 @@
       "takeaway": "API 是系統溝通規則；JSON 是常用資料格式。",
       "analogy": "API 像點餐規則，Endpoint 像不同窗口，JSON 像格式固定的訂單。",
       "paragraphs": [
-        "API 定義系統如何向另一個系統提出需求。Endpoint 是提供某項功能的網址入口，例如 /api/search 查詢資料、/api/advice 問 AI。",
+        "API 定義系統如何互相溝通。Web API 中，同一路徑可搭配不同的 HTTP 方法執行不同操作，例如 `GET /api/search` 查詢資料、`POST /api/advice` 送出一筆諮詢。",
         "JSON 是常見資料交換格式，例如 {\"name\":\"書籍\",\"quantity\":20}。它不是資料庫，只是資料的表示方法。",
         "GET 常用於取得資料；POST 常用於提交資料或啟動工作。這些方法不直接決定安全性，後端仍要驗證輸入和使用者權限。"
       ],
@@ -791,9 +829,18 @@
         [
           "MDN · JSON",
           "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+        ],
+        [
+          "IETF RFC 9110 · HTTP 方法",
+          "https://www.rfc-editor.org/rfc/rfc9110.html#name-methods"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "以方法加路徑說明 Web API 操作，核對 GET、POST 和 JSON 在範例中的分工。"
+      }
     },
     {
       "id": "08",
@@ -803,7 +850,7 @@
       "analogy": "API 查詢像主動打電話問；Webhook 像對方有消息就按你家的門鈴。",
       "paragraphs": [
         "Webhook 是在某個事件發生後，外部系統主動向你提供的 HTTP Endpoint 發送資料。例如付款完成後，支付系統主動通知你的網站。",
-        "CORS 是瀏覽器對跨來源 JavaScript 請求的安全限制。當前端與 API 使用不同網域時，可能遇到 CORS 問題；由後端替前端呼叫外部服務，常可簡化這種整合。",
+        "CORS 讓伺服器用 HTTP 標頭指定瀏覽器是否可把跨來源回應交給 JavaScript。協定、主機名稱或連接埠有任一不同，就屬於不同來源。部分請求須先通過瀏覽器送出的預檢；也有請求會直接送達伺服器，但回應不會交給頁面程式。",
         "Webhook 端點因為需要被外部呼叫，必須考慮驗證來源、簽章、重複通知和錯誤重試。"
       ],
       "example": "物流系統在包裹送達時，以 Webhook 主動通知訂單網站；網站必須驗證簽章並避免同一通知被處理兩次。",
@@ -897,7 +944,12 @@
           "https://docs.stripe.com/webhooks"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "補充來源由協定、主機和埠組成，並分清 CORS 預檢和 JavaScript 讀取回應。Webhook 的來源驗證與重複通知處理已核對。"
+      }
     }
   ],
   "terms": [
@@ -1001,7 +1053,7 @@
     },
     {
       "name": "localhost",
-      "desc": "指向目前設備自己",
+      "desc": "指向目前程式所在網路環境的回環介面，例如 127.0.0.1 或 ::1",
       "zh": "本機回環名稱",
       "lesson": "05",
       "use": "自己電腦的本機測試網址",
@@ -1085,7 +1137,7 @@
     },
     {
       "name": "CORS",
-      "desc": "瀏覽器對跨來源資源讀取的限制機制，不能作為身分驗證",
+      "desc": "伺服器透過回應標頭指示瀏覽器是否允許頁面程式讀取跨來源回應",
       "zh": "跨來源資源共用",
       "lesson": "08",
       "use": "瀏覽器讀取其他網域 API 的限制",
@@ -1154,7 +1206,7 @@
     {
       "name": "GET",
       "zh": "HTTP GET 方法",
-      "desc": "通常用於讀取資源且不應造成資料狀態改變",
+      "desc": "要求取得資源表示；方法本身的語意為唯讀，伺服器仍可記錄日誌",
       "lesson": "07",
       "use": "GET /api/events"
     },

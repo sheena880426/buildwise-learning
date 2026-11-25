@@ -82,7 +82,7 @@
         },
         {
           "title": "測試時的防護邊界",
-          "text": "只公開專用測試資料夾與非敏感內容，不在個人主目錄啟動檔案分享。測試結束就停止 Tunnel；若需要穩定網址、登入驗證和長期使用，應另行規劃正式部署或受管理的 Tunnel 設定。"
+          "text": "只公開專用測試資料夾與非敏感內容，不在個人主目錄啟動檔案分享。測試結束就停止 Tunnel；若需要穩定網址、登入驗證和長期使用，應另行規劃正式部署或受管理的 Tunnel 設定。 依 2026-11-25 查閱的 Cloudflare 文件，Quick Tunnel 無可用性保證、不支援 SSE，每條通道同時處理至多 200 筆未完成請求。正式採用前再次核對限制。"
         }
       ],
       "walkthrough": {
@@ -158,7 +158,12 @@
           "https://docs.python.org/3/using/windows.html"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 Python 的回環綁定、Quick Tunnel 的用途、SSE 與同時請求限制。上線環境需另查。"
+      }
     },
     {
       "id": "09",
@@ -182,7 +187,7 @@
       "extra": [
         {
           "title": "先對照需求，而不是平台名稱",
-          "text": "如果只有檔案，先看內容如何更新；如果有後端，再看它需要什麼執行環境。各平台定位不同，不應拿「都能做出網址」當作選擇的唯一標準。"
+          "text": "如果只有檔案，先看內容如何更新；如果有後端，再看它需要什麼執行環境。各平台定位不同，不應拿「都能做出網址」當作選擇的唯一標準。 這裡的 GitHub Pages 範例是教學用的靜態展示。GitHub Pages 的使用限制並不允許把它當作免費代管服務來經營線上商業或電子商務站點。"
         },
         {
           "title": "同一間甜點店，三種合理選擇",
@@ -285,9 +290,18 @@
         [
           "Render · [Web Services](https://render.com/docs/web-services)",
           "https://render.com/docs/web-services"
+        ],
+        [
+          "GitHub Docs · GitHub Pages 使用限制",
+          "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對六種平台對應的內容類型及執行方式，補 GitHub Pages 的商業用途限制。"
+      }
     },
     {
       "id": "11",
@@ -320,7 +334,7 @@
         },
         {
           "title": "程式在哪裡接到請求？",
-          "text": "在 Workers 常見的模組式程式碼裡，`fetch(request, env, ctx)` 是處理 HTTP 請求的入口。request 包含網址、方法與標頭；env 是環境設定與綁定；程式需回傳 Response。若使用資料庫或外部 API，也要處理失敗、逾時與錯誤狀態。"
+          "text": "在 Workers 常見的模組式程式碼裡，`fetch(request, env, ctx)` 是處理 HTTP 請求的入口。request 包含網址、方法與標頭；env 是環境設定與綁定；程式需回傳 Response。若使用資料庫或外部 API，也要處理失敗、逾時與錯誤狀態。 混合靜態資產與 Worker 時，符合靜態資產的請求預設可能直接取得資產。若指定路徑必須先執行 Worker 做驗證或記錄，需核對 `assets.run_worker_first` 與實際路由的行為。"
         },
         {
           "title": "部署前後可能不同",
@@ -401,9 +415,18 @@
         [
           "npm · [指令與專案 scripts](https://docs.npmjs.com/cli/v11/commands/npm-run/)",
           "https://docs.npmjs.com/cli/v11/commands/npm-run/"
+        ],
+        [
+          "Cloudflare · Worker 與靜態資產路由",
+          "https://developers.cloudflare.com/workers/static-assets/routing/worker-script/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "區分靜態資產與 Worker，補靜態資產路由順序與需要執行 Worker 的設定條件。"
+      }
     },
     {
       "id": "12",
@@ -512,7 +535,12 @@
           "https://www.postgresql.org/docs/current/transaction-iso.html"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對讀取和寫入預約的差別、Apps Script 執行身分及同時操作需由資料層維持的一致性。"
+      }
     },
     {
       "id": "13",
@@ -541,7 +569,7 @@
         },
         {
           "title": "配額不只有「每天幾次」",
-          "text": "常見限制包含每分鐘請求量、每日請求數、CPU 時間、外部服務 Token 用量與計費預算。若只寫 `DAILY_CAP=30` 卻沒有可靠的計數與拒絕邏輯，實際上不會自動封鎖第 31 次請求。多個 Worker 實例也不能只靠單一程序記憶體計數。 計算時間、等待外部回應的時間、第三方 API 用量是不同項目。讀帳單時要分別對照供應商的限制與計價方式。"
+          "text": "常見限制包含每分鐘請求量、每日請求數、CPU 時間、外部服務 Token 用量與計費預算。若只寫 `DAILY_CAP=30` 卻沒有可靠的計數與拒絕邏輯，實際上不會自動封鎖第 31 次請求。多個 Worker 實例也不能只靠單一程序記憶體計數。 計算時間、等待外部回應的時間、第三方 API 用量是不同項目。讀帳單時要分別對照供應商的限制與計價方式。 Gemini API 的用量限制還會依模型、專案與層級而異。請以你登入的專案所顯示的可用額度為準。"
         },
         {
           "title": "用失敗點排查 API",
@@ -618,9 +646,18 @@
         [
           "Google · Apps Script quotas",
           "https://developers.google.com/apps-script/guides/services/quotas"
+        ],
+        [
+          "Google · Gemini API 速率限制",
+          "https://aistudio.google.com/docs/rate-limits"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "分開核對 Worker CPU、Apps Script 配額和 Gemini 專案限制，保留後端計數與憑證保護的條件。"
+      }
     },
     {
       "id": "14",
@@ -729,7 +766,12 @@
           "https://developer.chrome.com/docs/devtools/network/overview"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對常見 HTTP 狀態碼和 Network 的觀察欄位。應依自己系統的呼叫路徑排查。"
+      }
     }
   ],
   "terms": [

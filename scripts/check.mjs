@@ -86,6 +86,7 @@ function checkLesson(l, where) {
     `${where}：sources 至少 1 個官方來源，格式為 ["名稱", "https://..."]`);
   if (l.review !== undefined) {
     assert(isDate(l.review?.date), `${where}.review：date 格式須為 YYYY-MM-DD`);
+    assert(l.review.changed === undefined || typeof l.review.changed === 'boolean', `${where}.review：changed 若存在須為布林值`);
     assert(l.review.note === undefined || isText(l.review.note), `${where}.review：note 若存在不可空白`);
   }
 }

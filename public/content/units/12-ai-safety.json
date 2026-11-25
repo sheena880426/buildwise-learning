@@ -58,7 +58,7 @@
       "extra": [
         {
           "title": "把權限交給工具層判斷",
-          "text": "模型可以提議操作，工具層用登入者身分與目標資源判定是否允許。即使畫面顯示「已確認」，服務仍需核對確認是否對應這次的參數和操作。"
+          "text": "模型可以提議操作，工具層用登入者身分與目標資源判定是否允許。即使畫面顯示「已確認」，服務仍需核對確認是否對應這次的參數和操作。 MCP 的 HTTP 傳輸授權用來取得存取受限 MCP 伺服器的資格。接受呼叫後，服務仍須依當前使用者、目標資源和動作自行判斷能否執行。"
         },
         {
           "title": "讀取與更動分級",
@@ -117,11 +117,20 @@
       },
       "sources": [
         [
-          "genai.owasp.org · llm062025-excessive-agency",
-          "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+          "OWASP LLM03:2026 · Excessive Agency",
+          "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
+        ],
+        [
+          "MCP · 傳輸層授權",
+          "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
         ]
       ],
-      "deepIntro": "先問三件事：工具有沒有多餘功能？執行身分能否接觸別人的資料？高影響動作是否允許模型自行決定？需要人確認時，呈現對象、內容與範圍，批准結果綁定該次操作。"
+      "deepIntro": "先問三件事：工具有沒有多餘功能？執行身分能否接觸別人的資料？高影響動作是否允許模型自行決定？需要人確認時，呈現對象、內容與範圍，批准結果綁定該次操作。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 OWASP 2026 過多自主權分類、MCP HTTP 傳輸授權與工具層實際授權的界線。"
+      }
     },
     {
       "id": "64",
@@ -151,7 +160,7 @@
         },
         {
           "title": "追蹤回答以外的出口",
-          "text": "模型結果可能進到頁面、工具呼叫或監控紀錄。沿資料流查看哪些處理器會讀到欄位，並為各用途設定保留期間和讀取權限。"
+          "text": "模型結果可能進到頁面、工具呼叫或監控紀錄。沿資料流查看哪些處理器會讀到欄位，並為各用途設定保留期間和讀取權限。 OWASP 2026 把應用資料中的敏感資訊揭露與隱藏上下文的暴露分開討論。模型或工具供應商實際保存多久、如何使用資料，須從該產品和帳戶的設定與條款核對。"
         },
         {
           "title": "用兩組虛構資料試驗",
@@ -202,11 +211,20 @@
       },
       "sources": [
         [
-          "genai.owasp.org · llm022025-sensitive-information-disclosure",
-          "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/"
+          "OWASP LLM02:2026 · Sensitive Information Disclosure",
+          "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/"
+        ],
+        [
+          "OWASP LLM08:2026 · Hidden Context Exposure",
+          "https://genai.owasp.org/llm2026/llm082026-hidden-context-exposure/"
         ]
       ],
-      "deepIntro": "檢索權限要跟著提出問題的人走。在文件進入上下文之前排除越權資料，並留意記錄、暫存或第三方服務可能形成額外副本。輸出遮罩是最後一層，有些資料可以在源頭省略。"
+      "deepIntro": "檢索權限要跟著提出問題的人走。在文件進入上下文之前排除越權資料，並留意記錄、暫存或第三方服務可能形成額外副本。輸出遮罩是最後一層，有些資料可以在源頭省略。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "改用 OWASP 2026 敏感資訊揭露與隱藏上下文分類，明確區分應用資料流與供應商保存政策。"
+      }
     },
     {
       "id": "65",
@@ -240,7 +258,7 @@
         },
         {
           "title": "演練觸及門檻",
-          "text": "設定較小的測試額度，確認應用在指標達上限時停止工具呼叫，並提供使用者下一步。再從紀錄核對計費或用量指標是否符合預期。"
+          "text": "設定較小的測試額度，確認應用在指標達上限時停止工具呼叫，並提供使用者下一步。再從紀錄核對計費或用量指標是否符合預期。 若多個任務共用一個帳戶額度，每個任務各自讀一份剩餘值可能同時通過。測試共享額度時，要確認扣減與拒絕的判斷能一起生效，並另核對實際帳單。"
         }
       ],
       "walkthrough": {
@@ -287,11 +305,16 @@
       },
       "sources": [
         [
-          "genai.owasp.org · llm102025-unbounded-consumption",
-          "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+          "OWASP LLM06:2026 · Unbounded Consumption",
+          "https://genai.owasp.org/llm2026/llm062026-unbounded-consumption/"
         ]
       ],
-      "deepIntro": "失敗後，助手可以回報目前已取得的資料與未完成部分。結束條件應由執行器落實；重試同一個有副作用的工具還須避免重複動作。監控同時看單任務與單使用者累積用量。"
+      "deepIntro": "失敗後，助手可以回報目前已取得的資料與未完成部分。結束條件應由執行器落實；重試同一個有副作用的工具還須避免重複動作。監控同時看單任務與單使用者累積用量。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "改用 OWASP 2026 無限制消耗分類，補單次任務用量、共享額度與價格的界線。"
+      }
     },
     {
       "id": "66",
@@ -300,7 +323,8 @@
       "takeaway": "審視 AI 產品時，把模型看得到的資料、能做的動作和失敗時的代價放在同一張圖上。",
       "analogy": "像審查客服助理的工作桌：桌上有什麼文件、抽屜裡有哪些鑰匙、超時沒辦完怎麼交接，各是不同的檢查。",
       "paragraphs": [
-        "網站安全仍然適用，但 AI 多出一條路徑：外部文字可能改變模型的判斷，再觸發工具。閱讀 OWASP 的 LLM 應用風險清單時，把每一類翻成自己產品的一個具體問題。"
+        "網站安全仍然適用，但 AI 多出一條路徑：外部文字可能改變模型的判斷，再觸發工具。閱讀 OWASP 的 LLM 應用風險清單時，把每一類翻成自己產品的一個具體問題。",
+        "本課以 OWASP 2026 的 LLM Applications Top 10 作為分類索引。若應用可主動規劃並執行工具，也可參考同專案的 Agentic Applications 清單。分類順序不代表自己的優先順序，涉及真實資料或外部副作用的路徑值得優先檢查。"
       ],
       "example": "審閱紀錄可寫「風險：文件要求寄出附件；控制：工具未提供寄送能力；證據：允許工具清單僅列查詢與建立草稿」。若下次新增寄送工具，這筆舊證據就提醒維護者重新審查。",
       "caution": "本課使用 OWASP 發布的分類作索引；分類順位不等於自己的優先順序。涉及真實資料或外部副作用的路徑值得先看。",
@@ -372,15 +396,20 @@
       },
       "sources": [
         [
-          "genai.owasp.org · llm-top-10",
-          "https://genai.owasp.org/llm-top-10/"
+          "OWASP · LLM Applications Top 10 2026",
+          "https://genai.owasp.org/top-10-for-llm-applications-2026/"
         ],
         [
-          "genai.owasp.org · llm062025-excessive-agency",
-          "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+          "OWASP · Agentic Applications Top 10 2026",
+          "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
         ]
       ],
-      "deepIntro": "用一列記一條路徑：「資料來源 → 可能影響 → 執行中的控制 → 驗收證據」。標記尚未確認的行為與負責人。日後若從草稿擴充成寄信，同一張表要重新檢查收件人、確認與撤回能力。"
+      "deepIntro": "用一列記一條路徑：「資料來源 → 可能影響 → 執行中的控制 → 驗收證據」。標記尚未確認的行為與負責人。日後若從草稿擴充成寄信，同一張表要重新檢查收件人、確認與撤回能力。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "切換至 OWASP LLM 應用 2026 索引，補充能主動調用工具的系統可另讀 Agentic Applications 風險清單。"
+      }
     }
   ],
   "terms": []

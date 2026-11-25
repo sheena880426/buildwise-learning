@@ -49,7 +49,7 @@
       "paragraphs": [
         "Docker 是開發及管理容器的工具。Dockerfile 定義怎麼建立 Image；Image 包含程式、依賴與基本設定；Container 是從 Image 啟動的執行實例。",
         "同一個 Image 可以啟動多個 Container。這能降低「在我電腦能跑，在你電腦不能跑」的環境差異，也讓部署更可重現。",
-        "Container 通常共享宿主 Linux Kernel，因此不是一台完整的獨立作業系統；它與 Virtual Machine 的隔離機制和資源成本不同。"
+        "Linux 容器共享執行它的 Linux 核心。在 Docker Desktop 的 Windows 或 Mac 上跑 Linux 容器時，這個核心通常來自 Desktop 使用的 Linux 虛擬環境。虛擬機可有自己的來賓核心，兩者的隔離方式不同。"
       ],
       "example": "將 Python 小型 API 與版本固定的依賴打包為 Image，讓團隊成員在一致的 Container 環境中測試。",
       "caution": "Docker 不會自動讓程式安全、沒有漏洞或永不故障；Image 來源、權限與設定仍需檢查。",
@@ -63,7 +63,7 @@
       "extra": [
         {
           "title": "同一張容器圖，兩種電腦",
-          "text": "Windows 和 Mac 都可以使用 Docker Desktop。Mac 安裝檔依 Apple 晶片或 Intel 處理器區分；讀容器範例時，先分清本機檔案、映像和執行中的容器，再看映像是否支援對應架構。"
+          "text": "Windows 和 Mac 都可以使用 Docker Desktop。Mac 安裝檔依 Apple 晶片或 Intel 處理器區分；讀容器範例時，先分清本機檔案、映像和執行中的容器，再看映像是否支援對應架構。 例如 Apple 晶片的 arm64 和 Intel 的 amd64 需要對應的映像版本，或依受支援的模擬機制執行。"
         },
         {
           "title": "Dockerfile、Image、Container 的順序",
@@ -148,9 +148,22 @@
         [
           "Docker · [Mac 安裝與晶片版本](https://docs.docker.com/desktop/setup/install/mac-install/)",
           "https://docs.docker.com/desktop/setup/install/mac-install/"
+        ],
+        [
+          "Docker Docs · 多平台映像",
+          "https://docs.docker.com/build/building/multi-platform/"
+        ],
+        [
+          "Docker Docs · Windows Desktop",
+          "https://docs.docker.com/desktop/setup/install/windows-install/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "補 Linux 容器共享的是執行它的 Linux 核心，並區分 Windows／Mac 主機及 arm64／amd64 映像。"
+      }
     },
     {
       "id": "16",
@@ -258,7 +271,12 @@
           "https://docs.docker.com/engine/storage/volumes/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "確認 Docker 對未指定主機位址與回環位址的發布行為，保留 28.0.0 前的例外，以及 volume 與備份的區別。"
+      }
     },
     {
       "id": "17",
@@ -362,7 +380,12 @@
           "https://docs.docker.com/ai/sandboxes/architecture/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 VM、容器、沙盒的隔離層次，共用掛載與授權仍影響實際界線。"
+      }
     },
     {
       "id": "18",
@@ -373,7 +396,7 @@
       "paragraphs": [
         "AI Coding Agent 可能自行編輯檔案、安裝套件、執行終端機、呼叫 API 或操作 Git。出錯的影響可能從「答案不對」變成「資料真的被改了」。",
         "Docker Sandboxes（特定產品）使用 microVM 隔離 Agent，可透過工作區掛載方式、網路政策及憑證代理降低主機暴露風險。",
-        "Docker Sandboxes 官方說明顯示：一般 `sbx run` 預設以 direct mount 直接讀寫工作目錄，Agent 修改會立即反映到主機；只有另選隔離副本等方式，才可避免直接修改工作樹。即使有 microVM，仍應限制網路、憑證與工具權限。"
+        "按 2026-11-25 查閱的 Docker 文件，`sbx run` 一般直接掛載指定的工作目錄；未指定路徑時使用目前目錄。直接掛載的寫入會反映到主機。需要將修改和主工作區分開時，可依文件使用 `--clone` 等合適方式，再檢查額外工作區、網路及憑證的權限。"
       ],
       "example": "讓 Agent 在獨立的 Git 分支修改線上課程網站的測試副本，完成後先審核 Diff，再決定是否合併。",
       "caution": "沙盒不能代替使用者確認、權限控管、備份或程式測試；不應只因為用了 sandbox 就放寬所有限制。",
@@ -395,7 +418,7 @@
         },
         {
           "title": "測試副本比直接改正式內容好",
-          "text": "以 Git 分支或隔離副本讓 Agent 工作，先讓它提交變更，再經過 diff、測試與必要的人工批准。對刪除、支付、分享權限等操作應另外限制工具能力。即使 Sandbox 能限制主機存取，仍不能阻止 Agent 濫用已經授權的雲端 API。 特別注意：Docker Sandboxes 預設的 direct mount 並不自動把工作區複製成安全副本；應按官方文件明確選用 clone 模式。"
+          "text": "以 Git 分支或隔離副本讓 Agent 工作，先讓它提交變更，再經過 diff、測試與必要的人工批准。對刪除、支付、分享權限等操作應另外限制工具能力。即使 Sandbox 能限制主機存取，仍不能阻止 Agent 濫用已經授權的雲端 API。 特別注意：Docker Sandboxes 預設的 direct mount 並不自動把工作區複製成安全副本；應按官方文件明確選用 clone 模式。 Docker Sandboxes 的 `--clone` 適用於 Git 主工作區，主機原始碼會以唯讀方式掛入，Agent 在獨立 clone 上修改。額外工作區仍是直接掛載，需逐一檢查是否可寫。"
         },
         {
           "title": "讓 AI 說明「它實際做了什麼」",
@@ -469,9 +492,18 @@
         [
           "Docker · Sandboxes usage",
           "https://docs.docker.com/ai/sandboxes/usage/"
+        ],
+        [
+          "Docker Docs · Sandboxes 工作區架構",
+          "https://docs.docker.com/ai/sandboxes/architecture/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 Docker 沙盒的 microVM 與主機工作區掛載，補 --clone 的 Git 適用條件與額外掛載界線。"
+      }
     }
   ],
   "terms": [

@@ -116,7 +116,12 @@
           "https://aws.amazon.com/compliance/shared-responsibility-model/"
         ]
       ],
-      "deepIntro": "以三個問題估算負擔：服務可以停多久？資料最多能少多少？誰有時間處理異常？若團隊需要特定系統程式或網路設定，自架較有控制空間；若只是發布課程頁，這些責任可能用不上。"
+      "deepIntro": "以三個問題估算負擔：服務可以停多久？資料最多能少多少？誰有時間處理異常？若團隊需要特定系統程式或網路設定，自架較有控制空間；若只是發布課程頁，這些責任可能用不上。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "用 AWS 共享責任模型核對供應商與應用維護者的分工，責任依服務層而異。"
+      }
     },
     {
       "id": "50",
@@ -201,7 +206,12 @@
           "https://ubuntu.com/server/docs/how-to/security/openssh-server/"
         ]
       ],
-      "deepIntro": "主機金鑰代表伺服器；使用者金鑰代表登入者。主機重建可能換指紋，連到錯誤目的地也可能出現同樣警告。要先經獨立管道核對原因。登入之後，遠端提示符號旁的主機名能幫助辨認位置。"
+      "deepIntro": "主機金鑰代表伺服器；使用者金鑰代表登入者。主機重建可能換指紋，連到錯誤目的地也可能出現同樣警告。要先經獨立管道核對原因。登入之後，遠端提示符號旁的主機名能幫助辨認位置。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 SSH 主機與使用者驗證的方向及私鑰位置，實際指紋需從獨立來源確認。"
+      }
     },
     {
       "id": "51",
@@ -235,7 +245,7 @@
         },
         {
           "title": "用管理權限前先問",
-          "text": "辨認管理操作的目的、事前狀態及回復方式。替服務重掛設定或變更所有者時，記下操作對象和新權限，省下日後追查的時間。"
+          "text": "辨認管理操作的目的、事前狀態及回復方式。替服務重掛設定或變更所有者時，記下操作對象和新權限，省下日後追查的時間。 Ubuntu 上，`sudo` 可按政策授權指定使用者執行管理命令。先用服務原有身分確認最小權限；手動以 `sudo` 成功的操作，不能證明網站的服務帳號本身有權執行。"
         }
       ],
       "walkthrough": {
@@ -281,7 +291,12 @@
           "https://ubuntu.com/server/docs/how-to/security/user-management/"
         ]
       ],
-      "deepIntro": "sudo 允許獲授權者依規則用另一個身分執行操作，常見目標是 root。若整個網站長期以 root 執行，普通功能失誤也可能影響系統檔案。通常只需讓服務對上傳目錄有適當存取權。"
+      "deepIntro": "sudo 允許獲授權者依規則用另一個身分執行操作，常見目標是 root。若整個網站長期以 root 執行，普通功能失誤也可能影響系統檔案。通常只需讓服務對上傳目錄有適當存取權。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對目錄穿越權限與服務帳號，補用 sudo 測通無法代表服務身分已獲授權。"
+      }
     },
     {
       "id": "52",
@@ -366,7 +381,12 @@
           "https://ubuntu.com/server/docs/how-to/security/firewalls/"
         ]
       ],
-      "deepIntro": "程序紀錄說明應用看見什麼。完全沒有請求紀錄，可能是流量還沒到，也可能是紀錄未啟用。把一筆請求的時間與入口紀錄對照，能避免盲目改動多層設定。"
+      "deepIntro": "程序紀錄說明應用看見什麼。完全沒有請求紀錄，可能是流量還沒到，也可能是紀錄未啟用。把一筆請求的時間與入口紀錄對照，能避免盲目改動多層設定。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對公開入口、監聽位址及防火牆是不同檢查層，對外可達性依實際設定。"
+      }
     },
     {
       "id": "53",
@@ -400,7 +420,7 @@
         },
         {
           "title": "查訂單頁失敗的線索",
-          "text": "先用瀏覽器確認 web 能回應，再看 web 是否能找到 db、資料庫是否已就緒及登入是否成功。若只在換容器後讀不到舊訂單，再查資料卷的名稱與掛載路徑。"
+          "text": "先用瀏覽器確認 web 能回應，再看 web 是否能找到 db、資料庫是否已就緒及登入是否成功。若只在換容器後讀不到舊訂單，再查資料卷的名稱與掛載路徑。 Compose 的短式 `depends_on` 可安排啟動順序。若 web 要等 db 通過就緒檢查，應在 db 定義 `healthcheck` 並為相依條件使用 `service_healthy`。使用具名資料卷時，也要留意 `docker compose down -v` 會移除專案定義的非外部具名資料卷。"
         }
       ],
       "walkthrough": {
@@ -474,9 +494,22 @@
         [
           "Docker Docs · 資料卷",
           "https://docs.docker.com/engine/storage/volumes/"
+        ],
+        [
+          "Docker Docs · Compose 啟動順序",
+          "https://docs.docker.com/compose/how-tos/startup-order/"
+        ],
+        [
+          "Docker Docs · Compose down 選項",
+          "https://docs.docker.com/reference/cli/docker/compose/down/"
         ]
       ],
-      "deepIntro": "容器已啟動與服務已就緒是兩件事。資料庫可能正恢復資料，網站要能處理暫時連線失敗。對外發布網站端口就能提供頁面，資料庫若只供內部使用，可留在內部網路。"
+      "deepIntro": "容器已啟動與服務已就緒是兩件事。資料庫可能正恢復資料，網站要能處理暫時連線失敗。對外發布網站端口就能提供頁面，資料庫若只供內部使用，可留在內部網路。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對 Compose 服務名、內部埠與資料卷；補就緒檢查及移除 volume 的設定條件。"
+      }
     },
     {
       "id": "54",
@@ -506,7 +539,7 @@
         },
         {
           "title": "查代理怎麼轉送",
-          "text": "反向代理可以依網域或路徑把請求送往應用。若憑證正常卻回傳站台錯誤，查看代理命中哪條規則，再比對對應應用是否收到請求。"
+          "text": "反向代理可以依網域或路徑把請求送往應用。若憑證正常卻回傳站台錯誤，查看代理命中哪條規則，再比對對應應用是否收到請求。 瀏覽器到代理與代理到上游是兩段連線。若需保護內部網路傳輸，也要核對代理使用的上游協定與驗證設定。"
         },
         {
           "title": "走一次真實入口",
@@ -559,9 +592,18 @@
         [
           "caddyserver.com · automatic-https",
           "https://caddyserver.com/docs/automatic-https"
+        ],
+        [
+          "Caddy · reverse_proxy",
+          "https://caddyserver.com/docs/caddyfile/directives/reverse_proxy"
         ]
       ],
-      "deepIntro": "以 Caddy 為例，合適的公開網域與驗證條件具備時，可以自動取得和續期憑證。若 DNS 指錯、驗證路徑受阻或憑證狀態無法保存，仍可能失敗。代理到後端的傳輸保護要依實際配置判讀。"
+      "deepIntro": "以 Caddy 為例，合適的公開網域與驗證條件具備時，可以自動取得和續期憑證。若 DNS 指錯、驗證路徑受阻或憑證狀態無法保存，仍可能失敗。代理到後端的傳輸保護要依實際配置判讀。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對網域、TLS 及反向代理，補瀏覽器到代理和代理到上游的連線分開檢查。"
+      }
     },
     {
       "id": "55",
@@ -646,7 +688,12 @@
           "https://ubuntu.com/server/docs/how-to/software/automatic-updates/"
         ]
       ],
-      "deepIntro": "回復方案有兩部分：程式版本與資料格式。若新版已移除舊欄位，回到舊程式也可能無法讀資料。更新計畫應事先考慮相容期與可還原的備份，並說明緊急修補的優先順序。"
+      "deepIntro": "回復方案有兩部分：程式版本與資料格式。若新版已移除舊欄位，回到舊程式也可能無法讀資料。更新計畫應事先考慮相容期與可還原的備份，並說明緊急修補的優先順序。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 Ubuntu 自動更新的來源、重啟政策和服務重啟，與容器映像及應用依賴分開看。"
+      }
     },
     {
       "id": "56",
@@ -672,7 +719,7 @@
         },
         {
           "title": "還原到隔離位置",
-          "text": "將備份與必要的設定、版本資訊一起取出，在隔離的環境還原。驗證期間使用測試帳號及獨立連線，避免演練寫回現有服務。"
+          "text": "將備份與必要的設定、版本資訊一起取出，在隔離的環境還原。驗證期間使用測試帳號及獨立連線，避免演練寫回現有服務。 PostgreSQL 的 `pg_dump` 一次備份一個資料庫，叢集層級的角色和表空間需另外納入，例如透過 `pg_dumpall` 保存全域物件。請在隔離環境核對帳號、資料及應用是否能一併恢復。"
         },
         {
           "title": "檢查記錄和動作",
@@ -729,9 +776,22 @@
         [
           "www.postgresql.org · backup-dump.html",
           "https://www.postgresql.org/docs/current/backup-dump.html"
+        ],
+        [
+          "PostgreSQL · pg_dump",
+          "https://www.postgresql.org/docs/current/app-pgdump.html"
+        ],
+        [
+          "CISA／US-CERT · 3-2-1 備份原則",
+          "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf"
         ]
       ],
-      "deepIntro": "RPO 說的是最多能承受多久的資料落差，RTO 說的是希望多久恢復服務。資料庫匯出未必包括圖片、角色或外部設定。驗收時要對照訂單筆數、關聯與實際能否打開附件。"
+      "deepIntro": "RPO 說的是最多能承受多久的資料落差，RTO 說的是希望多久恢復服務。資料庫匯出未必包括圖片、角色或外部設定。驗收時要對照訂單筆數、關聯與實際能否打開附件。",
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對隔離還原與復原點，補 pg_dump 不包含角色及表空間等叢集層物件。"
+      }
     }
   ],
   "terms": []

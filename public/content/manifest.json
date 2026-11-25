@@ -6,14 +6,14 @@
     "status": "66 課測試分支"
   },
   "review": {
-    "date": "2026-11-24",
+    "date": "2026-11-25",
     "scope": {
-      "lessons": 35,
-      "terms": 115,
-      "unitDiagrams": 6,
-      "lessonDiagrams": 35
+      "lessons": 66,
+      "terms": 11,
+      "unitDiagrams": 12,
+      "lessonDiagrams": 66
     },
-    "note": "scope 是當次查核實際涵蓋的數量（歷史紀錄），新增內容後不要直接改大；重新查核後再更新 date 與 scope。"
+    "note": "逐課核對技術敘述、案例、測驗及圖解；詞條數僅含本輪有正式來源更正的條目。部署、平台帳戶資源與正式資料恢復另行驗證。"
   },
   "units": [
     "units/01-web.json",

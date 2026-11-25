@@ -152,7 +152,12 @@
           "https://www.postgresql.org/docs/current/transaction-iso.html"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對資料庫約束、交易及隔離層級，只有先查再寫或只使用交易不足以保證不超賣。"
+      }
     },
     {
       "id": "28",
@@ -265,7 +270,12 @@
           "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 Chrome Network 和 Workers Logs 的證據範圍，跨服務以關聯資訊比對請求。"
+      }
     },
     {
       "id": "29",
@@ -369,7 +379,12 @@
           "https://docs.github.com/en/actions/get-started/continuous-integration"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對單元、整合、端到端與回歸測試各自涵蓋的行為。"
+      }
     },
     {
       "id": "30",
@@ -406,7 +421,7 @@
         },
         {
           "title": "回復要和資料變更一起設計",
-          "text": "程式版本可以回退，不代表資料庫可以隨意倒退。若修改了 Schema 或大量正式資料，必須考慮相容性、備份與還原計畫。小型個人網站可以先從最基本的分支測試與人工部署建立紀律。"
+          "text": "程式版本可以回退，不代表資料庫可以隨意倒退。若修改了 Schema 或大量正式資料，必須考慮相容性、備份與還原計畫。小型個人網站可以先從最基本的分支測試與人工部署建立紀律。 例如 Cloudflare Workers 若遇到目標版本所需的資源已被刪除或修改，可能拒絕回版。演練時應分別驗證程式版本、資源綁定和資料復原。"
         }
       ],
       "walkthrough": {
@@ -478,7 +493,12 @@
           "https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "補 Cloudflare Worker 的目標版本可能因綁定資源變更而不能回版，程式、資源及資料各自驗證。"
+      }
     },
     {
       "id": "31",
@@ -585,9 +605,18 @@
         [
           "Cloudflare · Workers Logs",
           "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
+        ],
+        [
+          "Stripe · 冪等請求",
+          "https://docs.stripe.com/api/idempotent_requests"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "核對冪等性、重試和紀錄。範例的識別碼、資料庫約束與授權需在實際應用一起驗證。"
+      }
     },
     {
       "id": "35",
@@ -695,7 +724,12 @@
           "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "以 web 請求和 Git 分支文件核對入門重點。選課順序屬教材建議。"
+      }
     }
   ],
   "terms": [
@@ -770,7 +804,7 @@
     },
     {
       "name": "Idempotency",
-      "desc": "重複同操作不造成不當重複結果",
+      "desc": "重複同一請求的預期作用與只執行一次相同；回應內容未必相同",
       "zh": "冪等性",
       "lesson": "31",
       "use": "重試同一預約時沿用操作 ID，後端可靠去重避免重複建立",
@@ -790,14 +824,14 @@
     {
       "name": "Primary Key",
       "zh": "主鍵",
-      "desc": "唯一辨識資料表中每一筆紀錄的欄位",
+      "desc": "唯一識別表格中每筆紀錄的一欄或多欄",
       "lesson": "27",
       "use": "每本實體館藏有唯一 copy_id"
     },
     {
       "name": "Foreign Key",
       "zh": "外鍵",
-      "desc": "指向另一張表紀錄的欄位約束",
+      "desc": "要求欄位值符合這張表或其他表中被參照記錄的約束",
       "lesson": "27",
       "use": "loan.copy_id 對應 Copy 表"
     },

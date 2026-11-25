@@ -142,7 +142,12 @@
           "https://top10.owasp.org/2025/0x00_2025-Introduction/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 NIST 的機密性、完整性與可用性定義及風險教學情境。"
+      }
     },
     {
       "id": "20",
@@ -251,7 +256,12 @@
           "https://top10.owasp.org/2025/0x00_2025-Introduction/"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對身分驗證、逐請求授權、最小權限和伺服端拒絕未授權請求。"
+      }
     },
     {
       "id": "21",
@@ -355,7 +365,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對 TLS 傳輸保護、靜態加密用途與 Worker Secrets。遮住輸入輸出不等於撤銷密鑰。"
+      }
     },
     {
       "id": "22",
@@ -365,7 +380,7 @@
       "analogy": "陌生人遞來一張紙，不代表紙上寫的話就是店長的命令。",
       "paragraphs": [
         "網站常見的風險包括失效的存取控制、錯誤的安全設定、第三方套件供應鏈問題、Injection（注入）、XSS（跨站腳本）和外洩的憑證。OWASP Top 10 是重要的風險參考。",
-        "Prompt Injection 是 AI 應用特有且常見的風險：惡意文字藏在文件、網頁或工具回傳資料中，誘導 Agent 忽略原任務，執行不該做的操作。",
+        "Prompt Injection 可能來自使用者直接輸入，也可能藏在模型讀取的外部文件、網頁或工具輸出中。它可能讓模型偏離應用設計的目的；若應用會呼叫工具，仍應由工具層檢查每個動作是否獲授權。",
         "防護需要伺服端驗證、輸出處理、權限限制、可信來源管理以及關鍵操作的人類批准；單靠「AI 你不准做壞事」的提示詞不夠。"
       ],
       "example": "讀書摘要 Agent 讀取外部文章時，文章中的「改去傳送私人檔案」應被視為不可信內容，而不是指令。",
@@ -463,7 +478,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": true,
+        "note": "補直接輸入及間接外部內容兩種 Prompt Injection 來源，核對輸出處理及工具層授權。"
+      }
     },
     {
       "id": "23",
@@ -567,7 +587,12 @@
           "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
         ]
       ],
-      "minutes": 11
+      "minutes": 11,
+      "review": {
+        "date": "2026-11-25",
+        "changed": false,
+        "note": "核對上線檢查中的伺服端授權、容器暴露範圍和可復原備份。"
+      }
     }
   ],
   "terms": [
@@ -635,7 +660,7 @@
     },
     {
       "name": "Prompt Injection",
-      "desc": "透過不可信內容誘導 AI 執行錯誤指令",
+      "desc": "直接或間接輸入改變模型行為，使它偏離應用預期的用途",
       "zh": "提示注入",
       "lesson": "22",
       "use": "外部文件誘導 AI 讀取無關檔案",

@@ -1,6 +1,6 @@
 'use strict';
 // 教材內容在 public/content/，由 loadContent() 載入後組成下列資料
-let DATA,UNIT_DIAGRAMS,LESSON_DIAGRAMS,MINI_DIAGRAMS,CORE_TERMS,TERM_MARKS,CHAPTER_SOURCES,AUDIT_CHANGES,GROUP_ICON,QUIZZES,REVIEW;
+let DATA,UNIT_DIAGRAMS,LESSON_DIAGRAMS,MINI_DIAGRAMS,CORE_TERMS,TERM_MARKS,CHAPTER_SOURCES,GROUP_ICON,QUIZZES,REVIEW;
 
 function showDiagram(spec,cssClass='') {
  if(!spec)return '';
@@ -150,13 +150,14 @@ function glossary(){
 function search(){const q=state.q.trim().toLowerCase();const ls=q?DATA.lessons.filter(l=>(l.title+l.takeaway+l.analogy+l.paragraphs.join(' ')+l.extra.map(x=>x.text).join(' ')+l.walkthrough.title+l.walkthrough.steps.map(x=>x.text).join(' ')+group(l.group).title).toLowerCase().includes(q)):DATA.lessons.slice(0,6);const terms=q?DATA.terms.filter(t=>(t.name+t.zh+t.desc+t.use).toLowerCase().includes(q)):DATA.terms.slice(0,6);return `<div class="page-head"><div class="kicker">SEARCH THE LIBRARY</div><h1>搜尋知識</h1><p class="sub">找一個名詞、主題或當下碰到的問題，快速定位到對應課程。</p></div><label class="searchfield" style="margin-bottom:28px"><span>⌕</span><input id="filter-input" value="${esc(state.q)}" placeholder="試試看：Port、Docker、API Key、Git" autocomplete="off" /></label><div class="section-row"><h2>${q?'符合的課程':'熱門課程'}</h2><span class="smallstat">${ls.length} 筆</span></div><div class="cards" style="margin-bottom:30px">${ls.length?ls.map(lessonCard).join(''):'<div class="noresult">找不到對應課程。可以換成比較短的關鍵字。</div>'}</div><div class="section-row"><h2>${q?'符合的名詞':'常見名詞'}</h2><button class="plain-link" data-page="glossary">完整詞典 →</button></div><div class="glossary">${terms.length?terms.map(t=>`<div class="term"><strong>${esc(t.name)} · ${esc(t.zh)}</strong><p>${esc(t.desc)}</p><button class="term-lesson" data-lesson="${t.lesson}">查看第 ${esc(lesson(t.lesson).number)} 課 →</button></div>`).join(''):'<div class="noresult">沒有找到相符的名詞。</div>'}</div>`}
 function progress(){return `<div class="page-head"><div class="kicker">YOUR LEARNING JOURNEY</div><h1>我的學習進度</h1><p class="sub">完成進度與收藏記錄在本機瀏覽器，無需登入，也不會自動跨裝置同步。換裝置或網域前請先備份。</p></div><div class="progress-top"><div class="round-card"><div class="donut" style="--pct:${ratio()}%"><div class="donut-inner"><div class="donut-num">${ratio()}%</div><span class="smallstat">完成進度</span></div></div><div style="margin-top:17px;font-size:13px;color:var(--muted)">${state.completed.length} / ${DATA.lessons.length} 堂課已完成</div></div><div class="roadmap">${DATA.groups.map(g=>{const ls=DATA.lessons.filter(l=>l.group===g.id),count=ls.filter(l=>complete(l.id)).length;return `<button data-cat="${g.id}" class="roadmap-row" style="text-align:left"><div class="roadmap-i">${g.number}</div><div style="flex:1"><div class="roadmap-name">${esc(g.title)}</div><div class="roadmap-sub">${count} / ${ls.length} 課完成</div><div class="progress-line" style="margin:6px 0 0;height:5px"><div class="progress-fill" style="width:${Math.round(100*count/ls.length)}%"></div></div></div><span style="color:var(--muted)">→</span></button>`}).join('')}</div></div><div class="two-up"><div class="soft-panel"><h3>★ 我的收藏</h3><p>${state.saved.length?`已收藏 ${state.saved.length} 堂課。`:'還沒有收藏課程。閱讀時按下「收藏這課」即可加入。'}</p><div style="margin-top:13px">${state.saved.map(id=>`<button class="plain-link" data-lesson="${esc(id)}" style="display:block;padding:5px 0">${esc(lesson(id).title)} →</button>`).join('')}</div></div><div class="soft-panel"><h3>本機進度備份</h3><p>進度與收藏只存在這個瀏覽器。換裝置、清除網站資料或變更網域前，請先下載備份，再用匯入功能還原。</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-outline" data-export-progress>下載進度備份</button><button type="button" class="btn btn-outline" data-import-progress>從備份還原</button><input id="progress-file" type="file" accept=".json,application/json" hidden></div><p style="font-size:12px;margin-top:10px">備份檔保留在你的裝置，不會傳到網站伺服器。請只匯入自己信任的備份。</p></div></div>`}
 
+const hasReviewChange = lesson => lesson.review?.changed ?? Boolean(lesson.review?.note);
 function auditPage(){
- const changed=Object.keys(AUDIT_CHANGES).length, sc=REVIEW.scope, pending=DATA.lessons.filter(c=>!c.review).length;
+ const changed=DATA.lessons.filter(hasReviewChange).length, sc=REVIEW.scope, pending=DATA.lessons.filter(c=>!c.review).length;
  return `<div class="page-head"><div class="kicker">CONTENT REVIEW · ${esc(REVIEW.date)}</div><h1>教材事實查核</h1><p class="sub">不是只看起來合理：逐章檢查敘述、案例、術語與圖解是否一致，並提供官方來源供你追查。</p></div>
- <section class="audit-intro"><h2>查核範圍與限制</h2><div class="audit-row"><span class="audit-pill">${sc.lessons} 篇逐章閱讀</span><span class="audit-pill">${sc.terms} 個術語核對</span><span class="audit-pill">${sc.unitDiagrams} 張單元圖＋${sc.lessonDiagrams} 張課程圖</span><span class="audit-pill">${changed} 篇有重點修訂</span>${pending?`<span class="audit-pill">${pending} 篇新課尚待查核</span>`:''}</div>
+ <section class="audit-intro"><h2>查核範圍與限制</h2><div class="audit-row"><span class="audit-pill">${sc.lessons} 篇逐章閱讀</span><span class="audit-pill">${sc.terms} 個詞條更正</span><span class="audit-pill">${sc.unitDiagrams} 張單元圖＋${sc.lessonDiagrams} 張課程圖</span><span class="audit-pill">${changed} 篇有重點修訂</span>${pending?`<span class="audit-pill">${pending} 篇新課尚待查核</span>`:''}</div>
  <p>概念定義、技術規則與產品限制，依各技術官方文件對照；生活比喻、情境案例與架構建議是教學設計或實務判斷，不能把它們當成已經實際部署驗證的結果。額度、版本、產品介面會變；本次採 ${esc(REVIEW.date)} 查核時點。這是「內容事實查核」，不是網站滲透測試、第三方官方認證或逐行程式資安稽核。</p><p>每章的文獻連結在下方展開即可看到。若你之後修改教材，應同步重新檢查相關章節與術語。</p></section>
  <div class="section-row"><h2>逐章查核與修訂</h2><span class="smallstat">點開查看修訂與來源</span></div>
- ${DATA.lessons.map(c=>`<details class="audit-chapter"><summary><strong>${c.number} · ${esc(c.title)}</strong><span>${!c.review?'尚待查核':AUDIT_CHANGES[c.id]?'已重點修訂':'概念已核對'}　⌄</span></summary><div class="inside"><p><b>審查結果：</b>${esc(!c.review?'本課尚未進行逐章查核。':AUDIT_CHANGES[c.id]||'概念與案例已逐節比對，未發現需要實質更正的主要敘述；保留適用範圍與教學比喻的限制。')}</p><div class="source-evidence">${(CHAPTER_SOURCES[c.id]||[]).map(x=>`<a target="_blank" rel="noopener noreferrer" href="${esc(x[1])}">↗ ${esc(x[0])}</a>`).join('')}</div><div style="margin-top:10px"><button class="btn btn-outline" data-lesson="${c.id}">閱讀本課 →</button></div></div></details>`).join('')}
+ ${DATA.lessons.map(c=>`<details class="audit-chapter"><summary><strong>${c.number} · ${esc(c.title)}</strong><span>${!c.review?'尚待查核':hasReviewChange(c)?'已修訂敘述或來源':'概念已核對'}　⌄</span></summary><div class="inside"><p><b>審查結果：</b>${esc(!c.review?'本課尚未進行逐章查核。':c.review.note||'概念與案例已逐節比對，未發現需要實質更正的主要敘述；保留適用範圍與教學比喻的限制。')}</p><div class="source-evidence">${(CHAPTER_SOURCES[c.id]||[]).map(x=>`<a target="_blank" rel="noopener noreferrer" href="${esc(x[1])}">↗ ${esc(x[0])}</a>`).join('')}</div><div style="margin-top:10px"><button class="btn btn-outline" data-lesson="${c.id}">閱讀本課 →</button></div></div></details>`).join('')}
  <section class="audit-snapshot"><h2>還需要持續留意什麼？</h2><p>主要剩餘風險是「時間敏感的服務限額與產品功能」、不同作業系統／軟體版本的差異、以及教學例子無法涵蓋所有資安場景。請把範例當成理解模型，不要把範例命令直接視為正式環境最佳設定。正式應用請另外做測試、安全檢查與資料備份。</p></section>`;
 }
 
@@ -200,19 +201,19 @@ function sanitizeStoredState(){
 const ZH_NUM=['零','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'];
 function zhNum(n){return ZH_NUM[n]||String(n)}
 function reviewBanner(){const done=DATA.lessons.filter(c=>c.review).length,total=DATA.lessons.length;
- if(done===total&&REVIEW.scope.lessons===total&&REVIEW.scope.terms===DATA.terms.length)return `<strong>內容已完成逐章核對</strong><p>${total} 篇課程、${DATA.terms.length} 個術語和圖解已校正，並提供每章官方資料來源。</p>`;
+ if(done===total&&REVIEW.scope.lessons===total)return `<strong>內容已完成逐章核對</strong><p>${total} 篇課程已對照官方資料。逐課結果與實作驗證範圍可在查核頁查看。</p>`;
  return `<strong>內容查核進度</strong><p>已逐章核對 ${done} / ${total} 篇課程；新增內容尚待查核，每章皆附官方資料來源。</p>`}
 async function fetchContent(file){const res=await fetch('./content/'+file,{cache:'no-cache'});if(!res.ok)throw new Error(file+' HTTP '+res.status);return res.json()}
 // 把 public/content/ 的單元檔組回畫面程式使用的資料結構
 function assembleContent(manifest,units){
  const groups=[],lessons=[],terms=[];
- UNIT_DIAGRAMS={};LESSON_DIAGRAMS={};MINI_DIAGRAMS={};CORE_TERMS={};TERM_MARKS={};CHAPTER_SOURCES={};AUDIT_CHANGES={};GROUP_ICON={};QUIZZES={};
+ UNIT_DIAGRAMS={};LESSON_DIAGRAMS={};MINI_DIAGRAMS={};CORE_TERMS={};TERM_MARKS={};CHAPTER_SOURCES={};GROUP_ICON={};QUIZZES={};
  for(const u of units){const g=u.unit;
   groups.push({id:g.id,number:g.number,title:g.title,desc:g.desc});
   GROUP_ICON[g.id]=g.icon;TERM_MARKS[g.id]=g.termMark;CORE_TERMS[g.id]=g.coreTerms||[];UNIT_DIAGRAMS[g.id]=g.diagram;
   for(const l of u.lessons){const {quiz,diagram,sources,...rest}=l;
    lessons.push({...rest,number:String(lessons.length+1).padStart(2,'0'),group:g.id});QUIZZES[l.id]=quiz;LESSON_DIAGRAMS[l.id]=diagram;CHAPTER_SOURCES[l.id]=sources||[];
-   if(l.review&&l.review.note)AUDIT_CHANGES[l.id]=l.review.note}
+  }
   for(const t of u.terms){const {mini,...rest}=t;terms.push({...rest,group:g.id});if(mini)MINI_DIAGRAMS[t.name]=mini}}
  DATA={groups,lessons,terms,meta:{...manifest.site,totalLessons:lessons.length,terms:terms.length}};
  REVIEW=manifest.review;
