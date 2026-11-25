@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "unit": {
     "id": "container",
-    "number": "03",
-    "title": "Docker、Container 與 Sandbox",
-    "desc": "學會辨識程式執行與隔離環境。",
+    "number": "08",
+    "title": "Docker、容器與隔離環境",
+    "desc": "分清建置說明、映像和程序，再看隔離邊界與資料壽命。",
     "icon": "▣",
     "termMark": "▣",
     "coreTerms": [
@@ -13,44 +13,37 @@
       "Container",
       "Volume",
       "VM",
-      "Sandbox",
-      "Port Mapping",
-      "Dockerfile"
+      "Sandbox"
     ],
     "diagram": {
-      "title": "Docker 讓環境如何一致？",
-      "subtitle": "從建置指令到啟動容器的常見路徑。",
-      "type": "grid",
+      "title": "Docker、容器與隔離環境｜總覽圖",
+      "subtitle": "分清建置說明、映像和程序，再看隔離邊界與資料壽命。",
+      "type": "flow",
       "nodes": [
         [
-          "☷",
-          "Dockerfile",
-          "描述建置指令"
+          "01",
+          "建置說明",
+          ""
         ],
         [
-          "▣",
-          "Image",
-          "可啟動容器的範本"
+          "02",
+          "映像",
+          ""
         ],
         [
-          "▢",
-          "Container",
-          "由 Image 建立的實例"
-        ],
-        [
-          "▤",
-          "Volume",
-          "可選的資料持久化機制"
+          "03",
+          "容器",
+          ""
         ]
       ],
-      "note": "Dockerfile → Image → Container 是常見建置路徑；Volume 是可選的儲存配置，不是下一個建置步驟。容器不是強隔離沙盒。"
+      "note": "資料卷另行保存"
     }
   },
   "lessons": [
     {
       "id": "15",
       "slug": "lesson-15",
-      "title": "Docker、Dockerfile、Image、Container",
+      "title": "Dockerfile、Image 和 Container",
       "takeaway": "Docker 將應用及依賴包裝成較一致的執行環境。",
       "analogy": "Dockerfile 像組裝說明書、Image 像組裝好的標準套件、Container 像真正啟動的工作站。",
       "paragraphs": [
@@ -67,8 +60,11 @@
       ],
       "exercise": "分別解釋 Dockerfile、Image 與 Container，想像你要給朋友一套相同的網站環境。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
+        {
+          "title": "同一張容器圖，兩種電腦",
+          "text": "Windows 和 Mac 都可以使用 Docker Desktop。Mac 安裝檔依 Apple 晶片或 Intel 處理器區分；讀容器範例時，先分清本機檔案、映像和執行中的容器，再看映像是否支援對應架構。"
+        },
         {
           "title": "Dockerfile、Image、Container 的順序",
           "text": "Dockerfile 描述如何建置執行環境；執行 build 後產生 Image；依 Image 啟動的實例叫 Container。同一個 Image 可啟動多個容器，便於在不同環境重現相近的套件版本和啟動方式。這降低了環境差異，但不能保證外部 API 或資料庫狀態完全相同。"
@@ -148,16 +144,18 @@
         [
           "Docker · Image concepts",
           "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/"
+        ],
+        [
+          "Docker · [Mac 安裝與晶片版本](https://docs.docker.com/desktop/setup/install/mac-install/)",
+          "https://docs.docker.com/desktop/setup/install/mac-install/"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "16",
       "slug": "lesson-16",
-      "title": "Port Mapping、Volume 與容器資料",
+      "title": "容器的連接埠與資料放在哪裡？",
       "takeaway": "容器可以被重建；重要資料不應只放在容器可寫層。",
       "analogy": "容器可被拆掉重建，重要資料卻應放在獨立倉庫，並另有備份。",
       "paragraphs": [
@@ -172,10 +170,13 @@
         "Volume 是持久化儲存，不是完整備份方案。",
         "資料庫通常不必直接公開 Port 到網際網路。"
       ],
-      "exercise": "解釋為什麼 docker stop 不是備份資料的方法。",
+      "exercise": "解釋為什麼 停止容器 不是備份資料的方法。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
+        {
+          "title": "路徑是誰的？",
+          "text": "範例若把本機資料夾掛進容器，Windows 的來源可能是 C:\\Projects\\photos，Mac 的來源可能是 /Users/mei/Projects/photos；容器內目的地都可以是 /app/photos。具名資料卷則由 Docker 管理，不要求兩台電腦有相同的本機路徑。"
+        },
         {
           "title": "主機 Port 不必等於容器 Port",
           "text": "容器內的網頁伺服器可能監聽 80，而你只想在自己電腦用 8080 連線，就可以設定 `-p 127.0.0.1:8080:80`。若寫成 `-p 8080:80`，依 Docker 設定可能在所有主機網路介面發布；不應以為只要是 Docker 就天然僅本機可見。 對敏感資料還應確認 Docker 版本、實際綁定與網路模式；某些特殊直接路由或防火牆設定可能改變可達性。"
@@ -227,7 +228,7 @@
         "tip": "資料持久化與備份／還原是不同概念。"
       },
       "diagram": {
-        "type": "grid",
+        "type": "flow",
         "nodes": [
           [
             "◎",
@@ -257,15 +258,12 @@
           "https://docs.docker.com/engine/storage/volumes/"
         ]
       ],
-      "review": {
-        "date": "2026-11-24",
-        "note": "補上 Docker Port 只有在指定綁定時才以本機為目標，且舊版本有已知例外；將 Volume 從錯誤的網路流量箭頭中移開。"
-      }
+      "minutes": 11
     },
     {
       "id": "17",
       "slug": "lesson-17",
-      "title": "Container、VM 與 Sandbox 的差異",
+      "title": "Container、虛擬機與 Sandbox",
       "takeaway": "Sandbox 的重點是限制不可信程式的能力。",
       "analogy": "Container 像共用大樓的獨立辦公室；VM 像自己的整層空間；Sandbox 像有規則的實驗室。",
       "paragraphs": [
@@ -282,7 +280,6 @@
       ],
       "exercise": "列出讓一段不可信程式不能存取的三種資源。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "Container 和 VM 的隔離邊界",
@@ -335,7 +332,7 @@
         "tip": "沙盒是一種安全限制與隔離設計。"
       },
       "diagram": {
-        "type": "grid",
+        "type": "flow",
         "nodes": [
           [
             "▢",
@@ -365,14 +362,12 @@
           "https://docs.docker.com/ai/sandboxes/architecture/"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "18",
       "slug": "lesson-18",
-      "title": "AI Coding Agent 為何需要 Sandbox",
+      "title": "為什麼 AI Coding Agent 需要 Sandbox？",
       "takeaway": "能執行指令的 Agent 需要真實的權限界線。",
       "analogy": "讓 Agent 實作變更，好比讓機器人進工作間操作工具；能碰的東西必須事先劃定。",
       "paragraphs": [
@@ -389,7 +384,6 @@
       ],
       "exercise": "若讓 Agent 修改網站，列出三個可以給的權限與三個不該給的權限。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "AI Agent 能做的不只有回答",
@@ -477,10 +471,7 @@
           "https://docs.docker.com/ai/sandboxes/usage/"
         ]
       ],
-      "review": {
-        "date": "2026-11-24",
-        "note": "明確標出 Docker Sandboxes 的預設工作區是直接讀寫掛載；隔離環境不代表主機工作目錄不受影響。"
-      }
+      "minutes": 11
     }
   ],
   "terms": [

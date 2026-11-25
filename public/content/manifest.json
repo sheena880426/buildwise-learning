@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "site": {
-    "version": "V3",
-    "lastUpdated": "2026-11-23",
-    "status": "互動原型：所有章節已擴充"
+    "version": "V2 教材",
+    "lastUpdated": "2026-11-25",
+    "status": "66 課測試分支"
   },
   "review": {
     "date": "2026-11-24",
@@ -17,10 +17,16 @@
   },
   "units": [
     "units/01-web.json",
-    "units/02-deploy.json",
-    "units/03-container.json",
+    "units/02-devtools.json",
+    "units/03-deploy.json",
     "units/04-security.json",
-    "units/05-engineering.json",
-    "units/06-practice.json"
+    "units/05-ai-workflow.json",
+    "units/06-quality.json",
+    "units/07-ai-review.json",
+    "units/08-container.json",
+    "units/09-cloud.json",
+    "units/10-linux.json",
+    "units/11-web-security.json",
+    "units/12-ai-safety.json"
   ]
 }

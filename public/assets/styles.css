@@ -175,3 +175,17 @@ body[data-theme="night"] .glossary-lead .glossary-count,
 body[data-theme="night"] .glossary-collapsed-note{
   color:#D3C7E4;
 }
+
+/* Keep the reader within its column and give wide material a local scroll area. */
+.reader-layout,.reader-layout>div,.reader-body,.lesson-section,.source-links,.source-links>a{min-width:0}
+.reader,.lesson-section,.source-links>a,.term-body{overflow-wrap:anywhere}
+.lesson-table-wrap{max-width:100%;overflow-x:auto;margin:16px 0}
+.lesson-table-wrap table{width:100%;border-collapse:collapse;text-align:left}
+.lesson-table-wrap th,.lesson-table-wrap td{border:1px solid var(--line);padding:9px 12px;vertical-align:top;min-width:6em}
+.lesson-table-wrap th{background:var(--soft)}
+.lesson-section code:not(pre code){background:var(--soft);padding:.08em .3em;border-radius:4px}
+.viz-relations{list-style:none;padding:0;margin:14px 0}
+.viz-relations li{padding:8px 0;border-bottom:1px solid var(--line)}
+.viz-relations span{color:var(--muted);padding:0 .5em}
+body[data-theme="night"] .reader>.actions .btn-outline,
+body[data-theme="night"] .reader>.actions .font-controls span{color:#DFCFF3}

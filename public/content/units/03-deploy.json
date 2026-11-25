@@ -2,165 +2,59 @@
   "schemaVersion": 1,
   "unit": {
     "id": "deploy",
-    "number": "02",
-    "title": "部署、Cloudflare 與 API",
-    "desc": "理解本機、公開通道、雲端服務的差異。",
-    "icon": "☁",
-    "termMark": "☁",
+    "number": "03",
+    "title": "把網站跑起來，再部署到網路上",
+    "desc": "從暫時公開本機頁面，到把檔案和程式交給平台執行。",
+    "icon": "↗",
+    "termMark": "↗",
     "coreTerms": [
-      "Deployment",
-      "Hosting",
-      "Tunnel",
       "Worker",
-      "Serverless",
+      "Tunnel",
+      "Reverse Proxy",
       "CDN",
-      "Quota",
-      "Reverse Proxy"
+      "Environment Variable",
+      "Rate Limiting"
     ],
     "diagram": {
-      "title": "本機、Tunnel、雲端部署的差異",
-      "subtitle": "對照服務真正運行在哪裡。",
-      "type": "grid",
+      "title": "把網站跑起來，再部署到網路上｜總覽圖",
+      "subtitle": "從暫時公開本機頁面，到把檔案和程式交給平台執行。",
+      "type": "flow",
       "nodes": [
         [
-          "⌘",
-          "Localhost",
-          "服務跑在自己的電腦"
+          "01",
+          "本機服務",
+          ""
         ],
         [
-          "↗",
-          "Tunnel",
-          "外面透過通道連回本機"
+          "02",
+          "暫時分享",
+          ""
         ],
         [
-          "☁",
-          "Cloud deployment",
-          "服務運行在雲端平台"
+          "03",
+          "平台部署",
+          ""
+        ],
+        [
+          "04",
+          "資料流",
+          ""
         ]
       ],
-      "note": "Tunnel 是把流量轉回本機，不是把程式自動搬上雲端。"
+      "note": ""
     }
   },
   "lessons": [
     {
-      "id": "09",
-      "slug": "lesson-09",
-      "title": "Google Sites、Apps Script、Cloudflare 怎麼選",
-      "takeaway": "依功能與資料流選工具，不是平台越多越好。",
-      "analogy": "Sites 像公告欄、Apps Script 像辦公室自動化助手、Worker 像雲端服務台。",
-      "paragraphs": [
-        "Google Sites 適合簡易展示與內容網站；Google Apps Script 適合操作 Google Sheets、寄信、提供簡單 Web App 或 API；Cloudflare Workers 可執行後端程式，靜態資產則可透過 Cloudflare 網路提供。",
-        "它們不是完全相同的產品，能互相搭配。你可保留既有 Google Sheets 與 Apps Script，再新增 Worker 統一前端 API 入口。",
-        "選工具時看誰需要更新資料、是否需要登入與授權、是否必須隱藏金鑰、用量與未來維護能力。"
-      ],
-      "example": "活動介紹頁可使用簡單網站平台；處理 Google 表單結果可使用 Apps Script；較複雜的公開 API 可考慮 Worker。",
-      "caution": "不要因為聽到「專業架構」就立刻把簡單系統拆成多個資料庫與服務；每增加一層就多一個故障點。",
-      "keypoints": [
-        "Sites 主要用於內容展示。",
-        "Apps Script 擅長 Google 生態系統自動化。",
-        "Worker 適合 API 代理與邊緣運算。"
-      ],
-      "exercise": "畫出一個公開活動介紹網站：內容放哪、是否需要後端，以及誰能修改資訊。",
-      "level": "入門",
-      "minutes": 11,
-      "extra": [
-        {
-          "title": "先對照需求，而不是平台名稱",
-          "text": "Google Sites 主打內容展示與協作編輯；Apps Script 擅長連結 Google Workspace 並執行輕量自動化；Cloudflare Workers 適合處理 HTTP 請求與後端程式。三者定位不同，不應拿「都能做出網址」當作選擇的唯一標準。"
-        },
-        {
-          "title": "三種常見情境",
-          "text": "若要做公開的活動介紹頁，簡單內容網站通常最省力；若要依表單回覆自動寄信，Apps Script 可能很合適；若要提供公開 API 並且妥善處理伺服端密鑰，可以評估 Worker。若有登入、複雜關聯資料或高交易量，也應重新評估資料庫及其他後端方案。"
-        },
-        {
-          "title": "跨平台整合的成本",
-          "text": "把不同服務串在一起時，每一個 API 都可能有各自的權限、配額、故障模式與部署步驟。多一層 Proxy 有時能集中控管金鑰與授權，但也增加了維運點。先畫出資料流，確認每個服務的存在理由，再決定是否要增加平台。"
-        },
-        {
-          "title": "判斷表可以很簡單",
-          "text": "對每項功能問四個問題：內容是公開還是私有？資料是否需要持久化？是否需要登入及權限？是否必須連接第三方服務？這四題通常比直接問「哪個平台比較厲害」更能引導正確的架構選擇。"
-        }
-      ],
-      "walkthrough": {
-        "title": "志工招募網站",
-        "context": "小型志工團體想發布活動、收集報名並寄出確認信。",
-        "steps": [
-          {
-            "label": "先分需求",
-            "text": "單純公告資訊可以使用內容網站；互動表單需要儲存與處理。"
-          },
-          {
-            "label": "選擇服務",
-            "text": "既有 Google 工作流程可考慮 Apps Script；自訂 API 可考慮 Worker。"
-          },
-          {
-            "label": "確認資料歸屬",
-            "text": "規劃哪些資料留在表單、試算表或資料庫。"
-          },
-          {
-            "label": "權限與成本",
-            "text": "評估使用者權限、平台額度與未來維護成本。"
-          }
-        ],
-        "insight": "工具沒有絕對最好；應根據「要執行什麼工作」而非熱門程度選擇。"
-      },
-      "quiz": {
-        "q": "只是公開活動介紹頁，應優先考慮什麼？",
-        "options": [
-          "最複雜的微服務",
-          "符合需求的簡單內容平台",
-          "一定要三個資料庫"
-        ],
-        "correct": 1,
-        "tip": "先選最簡單能維護的方案。"
-      },
-      "diagram": {
-        "type": "grid",
-        "nodes": [
-          [
-            "▣",
-            "內容展示",
-            "現成建站工具"
-          ],
-          [
-            "▤",
-            "Google 整合",
-            "Apps Script"
-          ],
-          [
-            "☁",
-            "API 與後端",
-            "Cloudflare Workers"
-          ]
-        ],
-        "note": "選平台看需求，不應只因為某技術熱門就採用。"
-      },
-      "sources": [
-        [
-          "Google · Create a site",
-          "https://support.google.com/sites/answer/98081"
-        ],
-        [
-          "Google · Apps Script Web Apps",
-          "https://developers.google.com/apps-script/guides/web"
-        ],
-        [
-          "Cloudflare · Workers",
-          "https://developers.cloudflare.com/workers/"
-        ]
-      ],
-      "review": {
-        "date": "2026-11-24"
-      }
-    },
-    {
       "id": "10",
       "slug": "lesson-10",
-      "title": "本機 Python Server 與 Cloudflare Tunnel",
+      "title": "從本機網站到 Cloudflare Tunnel",
       "takeaway": "Tunnel 可以暫時公開本機服務，但不是把網站搬到雲端。",
       "analogy": "Tunnel 像臨時把私人工作室接到公共接待台；工作室本身並沒有搬家。",
       "paragraphs": [
-        "先在「只放公開測試檔案」的資料夾執行 `python -m http.server 8000 --bind 127.0.0.1`；再開另一個終端機執行 `cloudflared tunnel --url http://localhost:8000`。Quick Tunnel 可提供短期測試網址；拿到網址的人可能存取你公開的服務。",
+        "以下是同一個展示網站的兩個程序，範例目錄只放公開檔案。",
+        "| 程序 | 環境與前提 | 指令範例 |\n|---|---|---|\n| 本機網站 | Windows PowerShell，已裝 Python 3 與 py 啟動器 | `py -3 -m http.server 8000 --bind 127.0.0.1` |\n| 本機網站 | Mac Terminal＋zsh，已裝 Python 3 | `python3 -m http.server 8000 --bind 127.0.0.1` |\n| 對外通道 | Windows PowerShell／Mac Terminal＋zsh，已裝 cloudflared；本機服務已在 8000 回應 | `cloudflared tunnel --url http://127.0.0.1:8000` |",
+        "前兩列是同一工作的兩種系統寫法，第三列是另一個持續執行的程序。Quick Tunnel 可提供短期測試網址；拿到網址的人可能存取你公開的服務。",
         "本機伺服器負責提供網頁；cloudflared 負責維持對外通道。兩個程式只要其中一個停止，外部存取就可能失效。Quick Tunnel 網址也不適合作為正式長期服務網址。",
         "Cloudflare Tunnel 由本機主動建立連線，通常不必在家用路由器上設定入站 Port Forwarding。"
       ],
@@ -173,7 +67,6 @@
       ],
       "exercise": "想一想停止本機 Server 和停止 Tunnel，各會對外部使用者造成什麼結果？",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "兩個程式，各做一件事",
@@ -202,7 +95,7 @@
           },
           {
             "label": "啟動本機服務",
-            "text": "從專用資料夾執行 `python -m http.server 8000 --bind 127.0.0.1`，限制伺服器只監聽本機回環位址。"
+            "text": "範例中的伺服器從專用資料夾啟動，限制伺服器只監聽本機回環位址。"
           },
           {
             "label": "建立短期 Tunnel",
@@ -259,17 +152,147 @@
         [
           "Python · http.server",
           "https://docs.python.org/3/library/http.server.html"
+        ],
+        [
+          "Python · 平台啟動器：[Windows](https://docs.python.org/3/using/windows.html)／[macOS](https://docs.python.org/3/using/mac.html)",
+          "https://docs.python.org/3/using/windows.html"
         ]
       ],
-      "review": {
-        "date": "2026-11-24",
-        "note": "修正 Python 測試伺服器範例，顯式限制綁定 127.0.0.1；區分本機可用與 Tunnel 公開風險。"
-      }
+      "minutes": 11
+    },
+    {
+      "id": "09",
+      "slug": "lesson-09",
+      "title": "我的網站適合放在哪裡？六種平台怎麼選",
+      "takeaway": "依功能與資料流選工具，不是平台越多越好。",
+      "analogy": "Sites 像公告欄、Apps Script 像辦公室自動化助手、Worker 像雲端服務台。",
+      "paragraphs": [
+        "先看手上的交付物，再問是否需要執行後端程式，以及資料最後存在哪裡。網站長得一樣，背後可能是完全不同的服務。",
+        "| 目前手上的東西 | 平台 | 選擇理由 |\n|---|---|---|\n| 要給老師協作編輯的活動公告 | Google Sites | 用頁面編輯器整理與發布內容，交接者可以直接改文字。 |\n| 已寫好的 HTML、CSS 與前端 JavaScript | GitHub Pages | 從儲存庫發布靜態檔案；若要保管金鑰或寫入訂單，另需可信任的後端。 |\n| 要將訂單寫回既有 Google 試算表的程式 | Apps Script Web App | 可用 Apps Script 串接 Workspace 資料；部署時要釐清執行身分與誰能呼叫。 |\n| 靜態頁面加上接收摘要請求的 API | Cloudflare Workers | 可一併提供資產與 Worker 程式，把外部服務的金鑰留在伺服端。 |\n| 已有 Next.js 專案，含後端函式 | Vercel | 可從框架專案部署頁面與函式，選擇前核對執行時間及框架需求。 |\n| 已有 FastAPI 或 Express Web 服務 | Render Web Services | 可以用自己的啟動設定執行服務，核對監聽位址、端口與資料保存需求。 |"
+      ],
+      "example": "活動介紹頁可使用簡單網站平台；處理 Google 表單結果可使用 Apps Script；較複雜的公開 API 可考慮 Worker。",
+      "caution": "不要因為聽到「專業架構」就立刻把簡單系統拆成多個資料庫與服務；每增加一層就多一個故障點。",
+      "keypoints": [
+        "Sites 主要用於內容展示。",
+        "Apps Script 擅長 Google 生態系統自動化。",
+        "Worker 適合 API 代理與邊緣運算。"
+      ],
+      "exercise": "同樣是一間甜點店，A 想讓店員自己編輯菜單，B 已有五個 HTML 頁面，C 已有 Python 訂單 API。三種情況分別值得先比較哪個平台？",
+      "level": "入門",
+      "extra": [
+        {
+          "title": "先對照需求，而不是平台名稱",
+          "text": "如果只有檔案，先看內容如何更新；如果有後端，再看它需要什麼執行環境。各平台定位不同，不應拿「都能做出網址」當作選擇的唯一標準。"
+        },
+        {
+          "title": "同一間甜點店，三種合理選擇",
+          "text": "只有菜單且店員要自己編輯，Google Sites 很直接；設計師已交付五頁靜態網站，GitHub Pages 可以使用這包檔案；後來團隊交來一個需要啟動的 Python 訂單 API，就應評估 Render 等能運行此服務的平台。選擇隨交付物改變。"
+        },
+        {
+          "title": "跨平台整合的成本",
+          "text": "把不同服務串在一起時，每一個 API 都可能有各自的權限、配額、故障模式與部署步驟。多一層 Proxy 有時能集中控管金鑰與授權，但也增加了維運點。先畫出資料流，確認每個服務的存在理由，再決定是否要增加平台。"
+        },
+        {
+          "title": "判斷表可以很簡單",
+          "text": "對每項功能問四個問題：內容是公開還是私有？資料是否需要持久化？是否需要登入及權限？是否必須連接第三方服務？這四題通常比直接問「哪個平台比較厲害」更能引導正確的架構選擇。"
+        }
+      ],
+      "walkthrough": {
+        "title": "志工招募網站",
+        "context": "小型志工團體想發布活動、收集報名並寄出確認信。",
+        "steps": [
+          {
+            "label": "先分需求",
+            "text": "單純公告資訊可以使用內容網站；互動表單需要儲存與處理。"
+          },
+          {
+            "label": "選擇服務",
+            "text": "既有 Google 工作流程可考慮 Apps Script；自訂 API 可考慮 Worker。"
+          },
+          {
+            "label": "確認資料歸屬",
+            "text": "規劃哪些資料留在表單、試算表或資料庫。"
+          },
+          {
+            "label": "權限與成本",
+            "text": "評估使用者權限、平台額度與未來維護成本。"
+          }
+        ],
+        "insight": "工具沒有絕對最好；應根據「要執行什麼工作」而非熱門程度選擇。"
+      },
+      "quiz": {
+        "q": "只是公開活動介紹頁，應優先考慮什麼？",
+        "options": [
+          "最複雜的微服務",
+          "符合需求的簡單內容平台",
+          "一定要三個資料庫"
+        ],
+        "correct": 1,
+        "tip": "先選最簡單能維護的方案。"
+      },
+      "diagram": {
+        "type": "flow",
+        "nodes": [
+          [
+            "▣",
+            "內容展示",
+            "現成建站工具"
+          ],
+          [
+            "▤",
+            "Google 整合",
+            "Apps Script"
+          ],
+          [
+            "03",
+            "前端與 API 函式",
+            "Cloudflare Workers、Vercel"
+          ],
+          [
+            "04",
+            "靜態檔案",
+            "GitHub Pages"
+          ],
+          [
+            "05",
+            "已有 Web 伺服程式",
+            "Render"
+          ]
+        ],
+        "note": "選平台看需求，不應只因為某技術熱門就採用。"
+      },
+      "sources": [
+        [
+          "Google · Create a site",
+          "https://support.google.com/sites/answer/98081"
+        ],
+        [
+          "Google · Apps Script Web Apps",
+          "https://developers.google.com/apps-script/guides/web"
+        ],
+        [
+          "Cloudflare · Workers",
+          "https://developers.cloudflare.com/workers/"
+        ],
+        [
+          "GitHub · [Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)",
+          "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+        ],
+        [
+          "Vercel · [Functions](https://vercel.com/docs/functions)",
+          "https://vercel.com/docs/functions"
+        ],
+        [
+          "Render · [Web Services](https://render.com/docs/web-services)",
+          "https://render.com/docs/web-services"
+        ]
+      ],
+      "minutes": 11
     },
     {
       "id": "11",
       "slug": "lesson-11",
-      "title": "Cloudflare Workers、靜態資產與部署",
+      "title": "用 Cloudflare Workers 部署網站",
       "takeaway": "部署後的網站不需要你自己的電腦一直開著。",
       "analogy": "靜態託管像公開展覽牆；Worker 像會處理請求、按規則提供資料的服務台。",
       "paragraphs": [
@@ -286,8 +309,11 @@
       ],
       "exercise": "列出你專案裡應在前端執行的 2 項工作，和應在 Worker 執行的 2 項工作。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
+        {
+          "title": "沒有 Git 儲存庫也可以部署嗎？",
+          "text": "可以。假設你手上已有入口檔和資產目錄，Wrangler 可以從本機專案依設定直接部署到已授權的 Cloudflare 帳號。若只是簡單 Worker，後台提供的範本或線上編輯入口也可建立並發布。含有套件、框架或建置步驟的專案，應選能處理依賴和建置產物的流程。Git 整合適合讓團隊把提交與自動部署連起來，是另一種交付方式。\n\n發布後要分別讀兩種結果：頁面能顯示，說明資產可取得；API 能回應、綁定正確，才說明後端路徑也正常。"
+        },
         {
           "title": "靜態資產與 Worker 邏輯",
           "text": "靜態資產是已經建好的 HTML、CSS、JS、圖檔等，通常可由全球內容傳遞網路提供。Worker 則可以執行程式碼來判斷路由、檢查輸入、取得 Secrets、呼叫其他服務並回傳 JSON。兩者可以組合，但不代表每一個小網站都必須寫 Worker。"
@@ -298,7 +324,7 @@
         },
         {
           "title": "部署前後可能不同",
-          "text": "本機開發環境與正式網域在設定、Secrets、資料庫及快取上可能不同。因此要分別測試，而不是只依賴 `npm run dev` 的結果。對外服務最好保留上一次已知可用的版本，必要時進行回復；但程式回版不會自動回復已更動的正式資料。"
+          "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 本機開發環境與正式網域在設定、Secrets、資料庫及快取上可能不同。因此要分別測試，而不是只依賴 `npm run dev` 的結果。對外服務最好保留上一次已知可用的版本，必要時進行回復；但程式回版不會自動回復已更動的正式資料。"
         },
         {
           "title": "費用不是只有 Worker",
@@ -367,16 +393,22 @@
         [
           "Cloudflare · Workers limits",
           "https://developers.cloudflare.com/workers/platform/limits/"
+        ],
+        [
+          "Cloudflare · [部署既有專案](https://developers.cloudflare.com/workers/framework-guides/automatic-configuration/)／[後台建立 Worker](https://developers.cloudflare.com/workers/get-started/dashboard/)",
+          "https://developers.cloudflare.com/workers/framework-guides/automatic-configuration/"
+        ],
+        [
+          "npm · [指令與專案 scripts](https://docs.npmjs.com/cli/v11/commands/npm-run/)",
+          "https://docs.npmjs.com/cli/v11/commands/npm-run/"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "12",
       "slug": "lesson-12",
-      "title": "一個線上預約網站的完整資料流",
+      "title": "一筆預約資料到底去了哪裡？",
       "takeaway": "網站的每個模組各自負責一件事。",
       "analogy": "前台接受預約，服務台核對名額，資料庫登記席位，通知服務寄出確認信。",
       "paragraphs": [
@@ -393,7 +425,6 @@
       ],
       "exercise": "畫出「查詢可預約時段」和「確認預約」兩條流程，指出哪些步驟會修改資料。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "一個線上預約系統的四層分工",
@@ -481,14 +512,12 @@
           "https://www.postgresql.org/docs/current/transaction-iso.html"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "13",
       "slug": "lesson-13",
-      "title": "Secrets、配額與錯誤排查",
+      "title": "串外部 API：金鑰、配額與錯誤",
       "takeaway": "隱藏金鑰是起點；安全仍依賴授權與用量控制。",
       "analogy": "Secret 像受控的鑰匙櫃，配額像每個時段的使用上限；兩者都需要管理規則。",
       "paragraphs": [
@@ -497,15 +526,14 @@
         "設定 DAILY_CAP=30 只是提供數字；真正限制必須有可靠的後端計數、辨識與拒絕機制。Workers 免費 CPU 時間也不等於呼叫 Gemini 的全部等待時間。"
       ],
       "example": "文章摘要網站能展示文章但摘要失敗：先看 `/api/summary` 的狀態碼，再檢查 Key、模型、額度和 Logs。",
-      "caution": "在 F12 搜尋不到 AIza 只能作為初步檢查；還需檢查 Network、回應、Logs 與後端授權。",
+      "caution": "在 瀏覽器開發者工具 搜尋不到 AIza 只能作為初步檢查；還需檢查 Network、回應、Logs 與後端授權。",
       "keypoints": [
         "Secrets 存敏感值；一般變數存非機密設定。",
         "每日數字不等於真正的速率限制。",
         "跨平台整合需要逐層排查。"
       ],
-      "exercise": "說明「F12 找不到金鑰」為什麼不足以宣告網站安全。",
+      "exercise": "說明「瀏覽器開發者工具 找不到金鑰」為什麼不足以宣告網站安全。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "Secret 與一般變數的分工",
@@ -513,7 +541,7 @@
         },
         {
           "title": "配額不只有「每天幾次」",
-          "text": "常見限制包含每分鐘請求量、每日請求數、CPU 時間、外部服務 Token 用量與計費預算。若只寫 `DAILY_CAP=30` 卻沒有可靠的計數與拒絕邏輯，實際上不會自動封鎖第 31 次請求。多個 Worker 實例也不能只靠單一程序記憶體計數。 依 2026-11-24 查閱的 Cloudflare 官方文件，Workers Free 為每日 100,000 次請求、每次 HTTP 請求 10 毫秒 CPU 時間；等待外部網路 `fetch()` 的時間不算 CPU 時間。這是隨時可能變更的服務政策，不等於第三方 API 也免費。"
+          "text": "常見限制包含每分鐘請求量、每日請求數、CPU 時間、外部服務 Token 用量與計費預算。若只寫 `DAILY_CAP=30` 卻沒有可靠的計數與拒絕邏輯，實際上不會自動封鎖第 31 次請求。多個 Worker 實例也不能只靠單一程序記憶體計數。 計算時間、等待外部回應的時間、第三方 API 用量是不同項目。讀帳單時要分別對照供應商的限制與計價方式。"
         },
         {
           "title": "用失敗點排查 API",
@@ -592,15 +620,12 @@
           "https://developers.google.com/apps-script/guides/services/quotas"
         ]
       ],
-      "review": {
-        "date": "2026-11-24",
-        "note": "核對並加註 2026-11-24 的 Workers Free 額度及 CPU 計時方式；不將變數 DAILY_CAP 誤當成有效配額控管。"
-      }
+      "minutes": 11
     },
     {
       "id": "14",
       "slug": "lesson-14",
-      "title": "狀態碼與分層 Debugging",
+      "title": "網站打不開，先查哪一層？",
       "takeaway": "錯誤應沿請求路徑逐步定位，不要盲目重改程式。",
       "analogy": "排查網路故障就像追查包裹，先確認它停在哪個轉運站。",
       "paragraphs": [
@@ -617,7 +642,6 @@
       ],
       "exercise": "寫一則好的錯誤回報：重現步驟、預期結果、實際結果、狀態碼、受影響功能。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "先問「哪一層正常」",
@@ -705,42 +729,16 @@
           "https://developer.chrome.com/docs/devtools/network/overview"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     }
   ],
   "terms": [
     {
-      "name": "Hosting",
-      "desc": "提供網站運作環境",
-      "zh": "主機託管",
-      "lesson": "03",
-      "use": "讓作品網站在雲端長期提供",
-      "mini": [
-        "程式內容",
-        "託管環境",
-        "對外服務"
-      ]
-    },
-    {
-      "name": "Deployment",
-      "desc": "發布程式到執行環境",
-      "zh": "部署",
-      "lesson": "03",
-      "use": "將新版本發布到託管環境",
-      "mini": [
-        "原始碼",
-        "建置／部署",
-        "線上服務"
-      ]
-    },
-    {
-      "name": "Serverless",
-      "desc": "平台管理底層運算環境",
-      "zh": "無伺服器運算",
-      "lesson": "03",
-      "use": "平台代管執行基礎設施"
+      "name": "Status Code",
+      "zh": "HTTP 狀態碼",
+      "desc": "描述請求處理結果的數字",
+      "lesson": "14",
+      "use": "404 表示找不到資源"
     },
     {
       "name": "Worker",
@@ -822,6 +820,18 @@
       "desc": "程式實際使用 CPU 運算的時間；不等於等待網路的總耗時",
       "lesson": "13",
       "use": "等待外部 API 不等同持續運算"
+    },
+    {
+      "name": "Rate Limiting",
+      "zh": "速率限制",
+      "desc": "限制指定時間內的請求頻率",
+      "lesson": "13",
+      "use": "限制每分鐘的 AI 提問次數",
+      "mini": [
+        "大量請求",
+        "限制速率",
+        "保護服務"
+      ]
     }
   ]
 }

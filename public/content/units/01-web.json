@@ -3,8 +3,8 @@
   "unit": {
     "id": "web",
     "number": "01",
-    "title": "網路與網站的基本語言",
-    "desc": "先知道網站如何運作、請求如何傳遞。",
+    "title": "一個網站是怎麼運作的？",
+    "desc": "一次請求從瀏覽器出發，經過網路抵達服務，最後把結果帶回畫面。",
     "icon": "⌘",
     "termMark": "⌘",
     "coreTerms": [
@@ -12,38 +12,36 @@
       "Server",
       "Frontend",
       "Backend",
-      "IP",
-      "DNS",
-      "Port",
-      "API"
+      "Database",
+      "DNS"
     ],
     "diagram": {
-      "title": "一次網站請求會經過哪些角色？",
-      "subtitle": "把瀏覽器、後端與資料庫放在同一張圖裡。",
+      "title": "一個網站是怎麼運作的？｜總覽圖",
+      "subtitle": "一次請求從瀏覽器出發，經過網路抵達服務，最後把結果帶回畫面。",
       "type": "flow",
       "nodes": [
         [
-          "◎",
+          "01",
           "瀏覽器",
-          "送出 Request"
+          ""
         ],
         [
-          "☷",
-          "網站後端",
-          "驗證、執行邏輯"
+          "02",
+          "請求",
+          ""
         ],
         [
-          "▤",
-          "資料來源",
-          "查詢或更新資料"
+          "03",
+          "服務",
+          ""
         ],
         [
-          "↩",
-          "回到瀏覽器",
-          "顯示 Response"
+          "04",
+          "回應",
+          ""
         ]
       ],
-      "note": "DNS 可以協助找到服務位址；不是所有請求都需要查資料庫。"
+      "note": ""
     }
   },
   "lessons": [
@@ -67,7 +65,6 @@
       ],
       "exercise": "試著畫出「按下查詢」後資料走過的四個位置。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "先分清楚「網頁」和「網站服務」",
@@ -155,14 +152,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/HTTP"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "02",
       "slug": "lesson-02",
-      "title": "前端、後端與 HTML／CSS／JavaScript",
+      "title": "前端、後端與網頁三種基本語言",
       "takeaway": "前端負責互動，後端負責處理工作。",
       "analogy": "HTML 像房屋結構、CSS 像室內設計、JavaScript 像可操作的電器；後端像大樓管理中心。",
       "paragraphs": [
@@ -179,7 +174,6 @@
       ],
       "exercise": "找一個熟悉的網站，列出 3 個前端元素與 2 個可能的後端功能。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "HTML 不是畫面的截圖",
@@ -232,7 +226,7 @@
         "tip": "不應相信前端隱藏的介面就是安全邊界。"
       },
       "diagram": {
-        "type": "grid",
+        "type": "flow",
         "nodes": [
           [
             "▤",
@@ -266,14 +260,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "03",
       "slug": "lesson-03",
-      "title": "伺服器、主機託管、部署與雲端",
+      "title": "伺服器、託管、部署與雲端",
       "takeaway": "Server 是提供服務的角色；Deployment 是發布的過程。",
       "analogy": "在自己的桌上展示作品是本機測試；在公開展覽空間展示才像正式部署。",
       "paragraphs": [
@@ -290,7 +282,6 @@
       ],
       "exercise": "解釋為什麼一個已經寫好的 index.html 還不一定是「已經上線的網站」。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "Server 是角色，不是固定外型",
@@ -373,14 +364,12 @@
           "https://developers.cloudflare.com/workers/"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "04",
       "slug": "lesson-04",
-      "title": "IP、網域、DNS 與 URL",
+      "title": "讀懂網址：URL、網域、DNS 與 IP",
       "takeaway": "網域好記，DNS 協助查地址，URL 描述要存取的資源。",
       "analogy": "網域像店名、IP 像網路地址、DNS 像地址查詢服務。",
       "paragraphs": [
@@ -397,7 +386,6 @@
       ],
       "exercise": "自己拆解一個網址：協定、主機、路徑和查詢參數各是什麼？",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "名稱、位址與資源位置是不同層",
@@ -485,14 +473,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/URI"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "05",
       "slug": "lesson-05",
-      "title": "Port 與 localhost",
+      "title": "為什麼 localhost 只有我看得到？",
       "takeaway": "Port 找服務；localhost 指向目前這台設備。",
       "analogy": "IP 是大樓地址，Port 是大樓內指定的服務窗口。",
       "paragraphs": [
@@ -509,7 +495,6 @@
       ],
       "exercise": "用自己的話說明為何 localhost:8000 在筆電能開，在手機不一定能開。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "Port 是服務入口的編號",
@@ -525,7 +510,7 @@
         },
         {
           "title": "安全的本機練習",
-          "text": "為了避免誤將檔案暴露給其他設備，本機 Python 範例可用 `python -m http.server 8000 --bind 127.0.0.1`，再用瀏覽器開啟 localhost:8000。請在專門的測試資料夾執行，切勿在放有 .env、私人文件或機密檔案的資料夾公開檔案服務。"
+          "text": "為了避免誤將檔案暴露給其他設備，本機 Python 範例可用 【Windows（PowerShell，已安裝提供 py 啟動器的 Python 3）】 `py -3 -m http.server 8000 --bind 127.0.0.1`；【Mac（Terminal＋zsh，已安裝 Python 3）】 `python3 -m http.server 8000 --bind 127.0.0.1`，再用瀏覽器開啟 localhost:8000。請在專門的測試資料夾執行，切勿在放有 .env、私人文件或機密檔案的資料夾公開檔案服務。"
         }
       ],
       "walkthrough": {
@@ -562,7 +547,7 @@
         "tip": "localhost 是目前設備的回環位址。"
       },
       "diagram": {
-        "type": "grid",
+        "type": "flow",
         "nodes": [
           [
             "▣",
@@ -590,17 +575,18 @@
         [
           "Docker · Port publishing (監聽位址補充)",
           "https://docs.docker.com/engine/network/port-publishing/"
+        ],
+        [
+          "Python · 平台啟動器：[Windows](https://docs.python.org/3/using/windows.html)／[macOS](https://docs.python.org/3/using/mac.html)",
+          "https://docs.python.org/3/using/windows.html"
         ]
       ],
-      "review": {
-        "date": "2026-11-24",
-        "note": "將同機多 Port 的關係圖改成並列，避免誤以為 8000 必須轉接 3000；重申 Port 屬 TCP/UDP 不同空間。"
-      }
+      "minutes": 11
     },
     {
       "id": "06",
       "slug": "lesson-06",
-      "title": "HTTP、HTTPS 與瀏覽器網路請求",
+      "title": "HTTP、HTTPS 與瀏覽器請求",
       "takeaway": "HTTPS 使用 TLS 保護傳輸；HTTP 狀態碼可協助排錯。",
       "analogy": "寄明信片像未加密的傳輸；把信放入受保護的信封比較接近 HTTPS。",
       "paragraphs": [
@@ -615,10 +601,13 @@
         "HTTPS 保護傳輸，但不能代替存取控制。",
         "狀態碼幫你縮小排查範圍。"
       ],
-      "exercise": "開啟 F12 → Network，觀察載入網頁時有哪些請求與狀態碼。",
+      "exercise": "範例的 Network 面板顯示首頁回應 200、商品圖片回應 404。這兩筆紀錄分別能支持什麼結論？",
       "level": "入門",
-      "minutes": 11,
       "extra": [
+        {
+          "title": "Windows 與 Mac 看的是同一筆請求",
+          "text": "以 Chrome 為例，兩個系統都能從「更多工具 → 開發人員工具」找到 Network。Mac 使用 Safari 時，可從設定的進階選項啟用開發功能，再從「開發」選單開啟網頁檢閱器。讀範例時看請求網址、狀態和回應即可。"
+        },
         {
           "title": "HTTP 的訊息由什麼組成？",
           "text": "Request 通常包含方法（如 GET、POST）、URL、Headers 和視情況附帶的 Body。Response 則包含狀態碼、Headers 及回應內容。瀏覽器 Network 面板能看到這些資訊，讓你知道到底是發出錯誤的請求、伺服器拒絕、還是回應資料格式不對。"
@@ -700,14 +689,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "07",
       "slug": "lesson-07",
-      "title": "API、Endpoint、JSON、GET 與 POST",
+      "title": "API 怎麼交換資料？",
       "takeaway": "API 是系統溝通規則；JSON 是常用資料格式。",
       "analogy": "API 像點餐規則，Endpoint 像不同窗口，JSON 像格式固定的訂單。",
       "paragraphs": [
@@ -724,7 +711,6 @@
       ],
       "exercise": "設計「搜尋書籍」與「建立借閱預約」的路徑、方法、輸入與回應。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "API 是一份可被遵守的契約",
@@ -807,14 +793,12 @@
           "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     },
     {
       "id": "08",
       "slug": "lesson-08",
-      "title": "Webhook 與 CORS",
+      "title": "Webhook 與 CORS 各在處理什麼？",
       "takeaway": "Webhook 是事件通知；CORS 是瀏覽器跨來源讀取規則。",
       "analogy": "API 查詢像主動打電話問；Webhook 像對方有消息就按你家的門鈴。",
       "paragraphs": [
@@ -831,7 +815,6 @@
       ],
       "exercise": "比較「每 5 分鐘查一次付款狀態」與「付款完成收到 Webhook」兩種設計。",
       "level": "入門",
-      "minutes": 11,
       "extra": [
         {
           "title": "主動查詢與事件通知",
@@ -884,7 +867,7 @@
         "tip": "第三方服務可能重送事件。"
       },
       "diagram": {
-        "type": "grid",
+        "type": "flow",
         "nodes": [
           [
             "↗",
@@ -914,9 +897,7 @@
           "https://docs.stripe.com/webhooks"
         ]
       ],
-      "review": {
-        "date": "2026-11-24"
-      }
+      "minutes": 11
     }
   ],
   "terms": [
@@ -1171,13 +1152,6 @@
       "use": "HTTPS 使用 TLS 保護資料傳送"
     },
     {
-      "name": "Status Code",
-      "zh": "HTTP 狀態碼",
-      "desc": "描述請求處理結果的數字",
-      "lesson": "14",
-      "use": "404 表示找不到資源"
-    },
-    {
       "name": "GET",
       "zh": "HTTP GET 方法",
       "desc": "通常用於讀取資源且不應造成資料狀態改變",
@@ -1218,6 +1192,37 @@
       "desc": "瀏覽器安全模型中協定、主機和埠的組合",
       "lesson": "08",
       "use": "https://a.example.org 和 https://b.example.org 是不同來源"
+    },
+    {
+      "name": "Hosting",
+      "desc": "提供網站運作環境",
+      "zh": "主機託管",
+      "lesson": "03",
+      "use": "讓作品網站在雲端長期提供",
+      "mini": [
+        "程式內容",
+        "託管環境",
+        "對外服務"
+      ]
+    },
+    {
+      "name": "Deployment",
+      "desc": "發布程式到執行環境",
+      "zh": "部署",
+      "lesson": "03",
+      "use": "將新版本發布到託管環境",
+      "mini": [
+        "原始碼",
+        "建置／部署",
+        "線上服務"
+      ]
+    },
+    {
+      "name": "Serverless",
+      "desc": "平台管理底層運算環境",
+      "zh": "無伺服器運算",
+      "lesson": "03",
+      "use": "平台代管執行基礎設施"
     }
   ]
 }
