@@ -191,7 +191,7 @@
         "一行指令可拆成工具、選項、操作對象。",
         "刪除、提升權限、下載後直接執行的指令，執行前先確認來源與位置。"
       ],
-      "exercise": "小林目前在 Downloads，專案位於其下的 my-site。哪一個位置才可能找到這個專案的套件清單？",
+      "exercise": "小林執行 `pwd`，看到自己在 Downloads。他接著該用哪個指令確認底下有沒有 `my-site`？",
       "level": "入門",
       "extra": [
         {
@@ -217,11 +217,11 @@
         "steps": [
           {
             "label": "確認起點",
-            "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 先用 `pwd` 看自己在哪裡，確認 `my-site` 資料夾就在目前位置底下。"
+            "text": "先用 `pwd` 查看目前位置，再用 `ls` 列出這一層的項目，找出 `my-site` 子資料夾。"
           },
           {
             "label": "",
-            "text": "【Windows（PowerShell）／Mac（Terminal＋zsh）】 **進入專案**：執行 `cd my-site`，再用 `pwd` 確認已經進入。"
+            "text": "看到 `my-site` 後執行 `cd my-site`。用 `pwd` 核對位置，再用 `ls` 確認能看到這個專案的 `package.json`。"
           },
           {
             "label": "",
