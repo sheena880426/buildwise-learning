@@ -317,7 +317,7 @@ body[data-theme="sand"] :is(.viz-flow,.viz-relations,.term-visual,.diagram-mini)
 .summit-banner{position:absolute;left:calc(50% - 2px);bottom:calc(88% + 14px);width:min(47%,clamp(136px,18.5vw,180px));aspect-ratio:230/136;pointer-events:none;z-index:1}
 .summit-banner .flagpole,.flag-cloth path{stroke:var(--navy);stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .summit-banner .flagpole{fill:none}
-.flag-cloth{transform-origin:2px 22px}
+.flag-cloth{transform-box:view-box;transform-origin:2px 28px;transform:scale(.4,.6)}
 .flag-cloth path{fill:var(--soft)}
 .conquered .flag-cloth path{fill:var(--navy)}
 .summit-banner svg{overflow:visible}
