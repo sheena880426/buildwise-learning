@@ -314,7 +314,7 @@ body[data-theme="sand"] :is(.viz-flow,.viz-relations,.term-visual,.diagram-mini)
  .term-visual-flow b{transform:rotate(90deg)}
 }
 .journey .terrain{margin-top:clamp(24px,3vw,44px)}
-.summit-banner{position:absolute;left:50%;bottom:88%;width:clamp(110px,15vw,146px);aspect-ratio:146/76;pointer-events:none;z-index:1}
+.summit-banner{position:absolute;left:50%;bottom:88%;width:min(47%,clamp(136px,18.5vw,180px));aspect-ratio:180/76;pointer-events:none;z-index:1}
 .summit-banner .flagpole,.flag-cloth path{stroke:var(--navy);stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .summit-banner .flagpole{fill:none}
 .flag-cloth{transform-origin:2px 22px}
@@ -322,5 +322,9 @@ body[data-theme="sand"] :is(.viz-flow,.viz-relations,.term-visual,.diagram-mini)
 .flag-cloth text{fill:var(--navy);font:800 20px system-ui,sans-serif}
 .conquered .flag-cloth path{fill:var(--navy)}
 .conquered .flag-cloth text{fill:var(--card)}
-@media(prefers-reduced-motion:no-preference){.flag-cloth{animation:summit-breeze 3.6s ease-in-out infinite alternate}}
-@keyframes summit-breeze{from{transform:skewY(-1.8deg) scaleX(.98)}to{transform:skewY(1.8deg) scaleX(1)}}
+.summit-banner svg{overflow:visible}
+@keyframes summit-fabric-wave{to{d:path("M2 10 C57 20 111 -5 176 15 L168 53 C111 32 57 57 2 47 Z")}}
+@keyframes summit-type-wave{to{d:path("M2 33 C57 43 111 18 174 38")}}
+@media(prefers-reduced-motion:no-preference){.flag-fabric{animation:summit-fabric-wave 2.2s ease-in-out infinite alternate}#summit-lettering{animation:summit-type-wave 2.2s ease-in-out infinite alternate}}
+@media(prefers-reduced-motion:no-preference){.flag-cloth{animation:summit-breeze 2.2s ease-in-out infinite alternate}}
+@keyframes summit-breeze{from{transform:skewY(-3deg) scaleX(.98)}to{transform:skewY(3deg) scaleX(1)}}
