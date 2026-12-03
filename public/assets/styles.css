@@ -335,6 +335,8 @@ body[data-theme="sand"] :is(.viz-flow,.viz-relations,.term-visual,.diagram-mini)
 }
 @media(prefers-reduced-motion:no-preference){.flag-fabric{animation:summit-fabric-wave 2s linear infinite}}
 
+body[data-theme="sand"] .topbar .mobile-brand,
+body[data-theme="sand"] .topbar .mobile-brand span { color: var(--bubble-pink); }
 body[data-theme="editorial"] .topbar .mobile-brand,
 body[data-theme="editorial"] .topbar .mobile-brand span { color: #c6e2fa; }
 .bottom-nav .mobile-nav-icon { display: block; width: 21px; height: 21px; flex: none; }
