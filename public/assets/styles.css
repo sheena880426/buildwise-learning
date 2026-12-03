@@ -334,3 +334,8 @@ body[data-theme="sand"] :is(.viz-flow,.viz-relations,.term-visual,.diagram-mini)
 100%{d:path("M2 28 C11.3 28 20.7 29 30 30.2 C39.3 31.3 48.7 32.5 58 32.3 C67.3 32.1 76.7 30.4 86 27.7 C95.3 25 104.7 21.5 114 19.1 C123.3 16.7 132.7 15.8 142 17.6 C151.3 19.3 160.7 23.8 170 29.1 C179.3 34.5 188.7 40.5 198 43.9 C207.3 47.2 216.7 47.7 226 44.2 L226 124.2 C216.7 127.7 207.3 127.2 198 123.9 C188.7 120.5 179.3 114.5 170 109.1 C160.7 103.8 151.3 99.3 142 97.6 C132.7 95.8 123.3 96.7 114 99.1 C104.7 101.5 95.3 105 86 107.7 C76.7 110.4 67.3 112.1 58 112.3 C48.7 112.5 39.3 111.3 30 110.2 C20.7 109 11.3 108 2 108 Z")}
 }
 @media(prefers-reduced-motion:no-preference){.flag-fabric{animation:summit-fabric-wave 2s linear infinite}}
+
+body[data-theme="editorial"] .topbar .mobile-brand,
+body[data-theme="editorial"] .topbar .mobile-brand span { color: #c6e2fa; }
+.bottom-nav .mobile-nav-icon { display: block; width: 21px; height: 21px; flex: none; }
+.bottom-nav button { line-height: 1.4; }

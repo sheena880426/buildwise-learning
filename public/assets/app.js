@@ -67,7 +67,14 @@ const complete=id=>state.completed.includes(id);
 const saved=id=>state.saved.includes(id);
 const ratio=()=>Math.round(100*state.completed.length/DATA.lessons.length);
 function navBtn(page,label){return `<button class="nav-btn ${state.page===page?'active':''}" data-page="${page}"><span class="ni">${ICON[page]}</span>${label}</button>`}
-function nav(){const links=[['home','學習首頁'],['units','單元分類'],['search','搜尋內容'],['glossary','專有名詞'],['progress','學習進度'],['audit','內容查核']];document.getElementById('side-nav').innerHTML=links.map(([p,t])=>navBtn(p,t)).join('');const mobile=[['home','首頁'],['units','單元'],['search','搜尋'],['glossary','詞典'],['progress','進度']];document.getElementById('bottom-nav').innerHTML=mobile.map(([p,t])=>`<button class="${state.page===p||(p==='units'&&state.page==='unit')?'active':''}" data-page="${p}" aria-label="${t}"><span class="ni">${ICON[p]}</span>${t}</button>`).join('')}
+const mobileNavShapes = {
+ home: '<path d="M3 11 12 3l9 8v10H3Z"/>',
+ units: '<path d="m12 2 10 10-10 10L2 12Z"/>',
+ search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ glossary: '<path d="M3 5h18M3 12h18M3 19h18"/>',
+ progress: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>'
+};
+function nav(){const links=[['home','學習首頁'],['units','單元分類'],['search','搜尋內容'],['glossary','專有名詞'],['progress','學習進度'],['audit','內容查核']];document.getElementById('side-nav').innerHTML=links.map(([p,t])=>navBtn(p,t)).join('');const mobile=[['home','首頁'],['units','單元'],['search','搜尋'],['glossary','詞典'],['progress','進度']];document.getElementById('bottom-nav').innerHTML=mobile.map(([p,t])=>`<button class="${state.page===p||(p==='units'&&state.page==='unit')?'active':''}" data-page="${p}" aria-label="${t}"><svg class="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${mobileNavShapes[p]}</svg><span>${t}</span></button>`).join('')}
 function page(p){state.page=p;if(p==='glossary')state.termGroup='all';state.q='';render();window.scrollTo({top:0,behavior:'instant'})}
 function openLesson(id){state.chapter=id;state.page='reader';state.q='';render();window.scrollTo({top:0,behavior:'instant'})}
 function setCat(id){state.category=id;state.page=id==='all'?'library':'unit';state.q='';render();window.scrollTo({top:0,behavior:'instant'})}
