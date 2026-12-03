@@ -288,7 +288,7 @@ body[data-theme="sand"] .reader-body .quote:not(.notice):not(.task){border-color
 .map-pin.started{background:var(--soft);border-bottom:4px solid var(--mint)}.map-pin.finished{background:var(--mint);color:white}.map-pin[data-preview=true]{outline:4px solid #e6bbc9;outline-offset:2px}.map-pin:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .endpoint{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--softink)}.departure{left:8%;top:calc(77% + 24px)}.arrival{left:47%;bottom:calc(90% + 22px)}
 .station-info{border-left:2px solid var(--line);padding:12px 0 12px 24px}.station-info small{color:var(--softink);font-weight:750}.station-info h2{font-size:clamp(22px,2.4vw,34px);line-height:1.4;margin:12px 0}.station-info p{margin:12px 0}
-@media(max-width:850px){.map-layout{grid-template-columns:1fr}.terrain{min-height:310px}.station-info{padding:0 4px 20px;border-left:0;border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:850px){.map-layout{grid-template-columns:minmax(0,1fr)}.map-layout > *{min-width:0}.terrain{width:100%;aspect-ratio:auto;min-height:310px}.station-info{padding:0 4px 20px;border-left:0;border-top:1px solid var(--line);padding-top:14px}}
 
 .terrain{border-radius:0;background:none;min-height:480px;aspect-ratio:1.32}
 .contours path{fill:none;stroke:var(--mint);opacity:.21;stroke-width:.9;vector-effect:non-scaling-stroke}
@@ -304,6 +304,7 @@ body[data-theme="sand"] .reader-body .quote:not(.notice):not(.task){border-color
 #climb-road{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .road-edge{stroke:var(--mint);stroke-width:8px}.road-surface{stroke:var(--card);stroke-width:5px}.road-dashes{stroke:var(--mint);stroke-width:1px;stroke-dasharray:3 6}
 .terrain{min-height:520px}.terrain .stname{pointer-events:auto;cursor:pointer}
+@media(max-width:850px){.journey .terrain{aspect-ratio:auto}}
 @media(max-width:600px){.terrain{min-height:535px}}
 .map-layout{align-items:start}.station-lessons{list-style:none;margin:0 0 16px;padding:0}.station-lessons a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink)}.station-lessons small{white-space:nowrap}.station-lessons a:hover strong,.station-lessons a:focus-visible strong{text-decoration:underline}.terrain a.map-pin{text-decoration:none}
 body[data-theme="sand"] .term-entry[open]>summary{background:var(--soft)}
