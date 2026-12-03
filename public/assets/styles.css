@@ -313,6 +313,14 @@ body[data-theme="sand"] :is(.viz-flow,.viz-relations,.term-visual,.diagram-mini)
  .term-visual-flow{flex-direction:column}
  .term-visual-flow b{transform:rotate(90deg)}
 }
-.summit-banner{position:absolute;left:50%;bottom:88%;height:clamp(60px,11%,80px);border-left:2px solid var(--navy);pointer-events:none;z-index:1}
-.summit-banner span{display:block;white-space:nowrap;border:1.5px solid var(--navy);border-left:0;border-radius:0 7px 10px 0;background:var(--soft);color:var(--navy);font-size:clamp(15px,1.6vw,21px);font-weight:800;letter-spacing:.04em;padding:4px 12px}
-.conquered .summit-banner span{color:var(--card);background:var(--navy)}
+.journey .terrain{margin-top:clamp(24px,3vw,44px)}
+.summit-banner{position:absolute;left:50%;bottom:88%;width:clamp(110px,15vw,146px);aspect-ratio:146/76;pointer-events:none;z-index:1}
+.summit-banner .flagpole,.flag-cloth path{stroke:var(--navy);stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.summit-banner .flagpole{fill:none}
+.flag-cloth{transform-origin:2px 22px}
+.flag-cloth path{fill:var(--soft)}
+.flag-cloth text{fill:var(--navy);font:800 20px system-ui,sans-serif}
+.conquered .flag-cloth path{fill:var(--navy)}
+.conquered .flag-cloth text{fill:var(--card)}
+@media(prefers-reduced-motion:no-preference){.flag-cloth{animation:summit-breeze 3.6s ease-in-out infinite alternate}}
+@keyframes summit-breeze{from{transform:skewY(-1.8deg) scaleX(.98)}to{transform:skewY(1.8deg) scaleX(1)}}
