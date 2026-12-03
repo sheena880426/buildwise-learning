@@ -41,14 +41,15 @@ function units(){
 }
 function selectStation(event){
  const pin=event.target.closest('[data-station]');
- if(!pin||pin.getAttribute('data-preview')==='true')return;
+ if(!pin || (event.type==='pointerover' && event.pointerType==='touch') || (event.type==='focusin' && !pin.matches(':focus-visible')))return;
+ if(pin.getAttribute('data-preview')==='true')return;
  for(const item of pin.parentElement.querySelectorAll('[data-station]'))item.setAttribute('data-preview',String(item===pin));
  document.getElementById('station-info').innerHTML=unitCaption(group(pin.dataset.station));
 }
-for(const type of ['pointerover','focusin','click'])document.getElementById('view').addEventListener(type,selectStation);
+for(const type of ['pointerover','focusin'])document.getElementById('view').addEventListener(type,selectStation);
 function unitPage(){const g=group(state.category)||DATA.groups[0], ls=DATA.lessons.filter(l=>l.group===g.id), t=featuredTerms(g.id), graphic=UNIT_DIAGRAMS[g.id];return `<div class="crumb"><button data-page="units">← 返回單元地圖</button>　/　UNIT ${g.number}</div><section class="unit-hero"><div class="kicker">UNIT ${g.number} · VISUAL LEARNING</div><h1>${esc(g.title)}</h1><p>${esc(g.desc)}　先看概念總覽圖，再從本單元名詞和課程建立完整理解。</p><div class="unit-meta"><span>${ls.length} 篇深度課程</span><span>${t.all.length} 個術語</span><span>包含流程圖與概念圖</span></div></section>${showDiagram(graphic)}<div class="unit-heading" id="unit-glossary"><h2>本單元專有名詞</h2><p>點擊名詞可原地展開，不需離開單元</p></div><div class="unit-terms-top">${t.featured.map(x=>termEntry(x,'mini')).join('')}</div>${t.rest.length?`<details class="unit-more"><summary>＋ 展開另外 ${t.rest.length} 個本單元名詞（仍可逐個收合）</summary><div class="unit-more-grid">${t.rest.map(x=>termEntry(x,'mini')).join('')}</div></details>`:''}<div class="unit-bottom-cta"><span>也可以到全部名詞表搜尋、跨單元比較。</span><button class="btn btn-outline" data-unitglossary="${g.id}">查看本單元全部 ${t.all.length} 個名詞 →</button></div><div class="unit-heading" id="unit-lessons"><h2>學習章節</h2><p>建議按順序閱讀，也可以跳選</p></div><div class="cards">${ls.map(lessonCard).join('')}</div><div class="unit-bottom-cta"><span>還想了解其他領域的關係？</span><button class="btn btn-outline" data-page="units">← 查看學習單元</button></div>`}
 
-const ICON={home:'⌂',units:'◇',unit:'◇',library:'▦',search:'⌕',glossary:'≡',progress:'◉',reader:'▤',audit:'⚑'};
+const ICON={home:'⌂',units:'◇',unit:'◇',library:'▦',search:'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-.125em"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>',glossary:'≡',progress:'◉',reader:'▤',audit:'⚑'};
 
 let state={page:'home',category:'all',termGroup:'all',chapter:'05',q:'',completed:load('bw_done',[]),saved:load('bw_saved',[]),theme:load('bw_theme','sand'),fontSize:load('bw_font',16),quizAnswers:{}};
 function load(key,fallback){try{const t=localStorage.getItem(key);return t===null?fallback:JSON.parse(t)}catch{return fallback}}
